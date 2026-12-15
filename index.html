@@ -1273,6 +1273,502 @@
         flex-wrap: wrap;
       }
 
+      /* ==========================================================================
+         Stage 3: My Sessions (List & 7-Day Calendar), Ratings, Portfolio & Quiz
+         ========================================================================== */
+      .segmented-toggle {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.25rem;
+        padding: 0.25rem;
+        background-color: var(--bg-surface);
+        border: 1px solid var(--border-subtle);
+        border-radius: var(--radius-sm);
+      }
+
+      .segmented-toggle__btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.4rem;
+        height: 34px;
+        padding: 0 0.85rem;
+        border: 0;
+        border-radius: 4px;
+        background: transparent;
+        color: var(--text-secondary);
+        font-size: 0.8125rem;
+        font-weight: 600;
+        cursor: pointer;
+        white-space: nowrap;
+        flex-shrink: 0;
+        transition: background-color 140ms var(--ease-settle), color 140ms var(--ease-settle);
+      }
+
+      .segmented-toggle__btn:hover {
+        color: var(--text-primary);
+      }
+
+      .segmented-toggle__btn[aria-pressed='true'] {
+        background-color: var(--accent);
+        color: var(--accent-contrast);
+      }
+
+      .sessions-list {
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
+      }
+
+      .session-card {
+        background-color: var(--bg-surface);
+        border: 1px solid var(--border-subtle);
+        border-radius: var(--radius-md);
+        padding: 1.25rem;
+        display: flex;
+        flex-direction: column;
+        gap: 0.9rem;
+        transition: border-color 160ms var(--ease-settle);
+      }
+
+      .session-card:hover {
+        border-color: var(--border-hover);
+      }
+
+      .session-card__header {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 1rem;
+        flex-wrap: wrap;
+      }
+
+      .session-card__heading {
+        display: flex;
+        flex-direction: column;
+        gap: 0.25rem;
+        min-width: 0;
+      }
+
+      .session-card__kicker {
+        font-size: 0.78125rem;
+        color: var(--text-muted);
+        font-variant-numeric: tabular-nums;
+      }
+
+      .session-card__title {
+        font-size: 1.075rem;
+        font-weight: 700;
+        line-height: 1.3;
+      }
+
+      .session-card__meta {
+        font-size: 0.875rem;
+        color: var(--text-secondary);
+        font-variant-numeric: tabular-nums;
+      }
+
+      .status-tag {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: 0.24rem 0.6rem;
+        border-radius: 4px;
+        border: 1px solid transparent;
+        font-family: var(--font-display);
+        font-size: 0.72rem;
+        font-weight: 700;
+        letter-spacing: 0.05em;
+        text-transform: uppercase;
+        white-space: nowrap;
+      }
+
+      .status-tag--booked {
+        background-color: var(--accent-soft);
+        border-color: var(--accent);
+        color: var(--accent-text);
+      }
+
+      .status-tag--completed {
+        background-color: var(--semantic-emerald-bg);
+        border-color: var(--semantic-emerald);
+        color: var(--semantic-emerald-text);
+      }
+
+      .status-tag--cancelled {
+        background-color: var(--semantic-crimson-bg);
+        border-color: var(--semantic-crimson);
+        color: var(--semantic-crimson-text);
+      }
+
+      .role-tag {
+        display: inline-flex;
+        align-items: center;
+        padding: 0.16rem 0.48rem;
+        border-radius: 4px;
+        border: 1px solid transparent;
+        font-family: var(--font-display);
+        font-size: 0.6875rem;
+        font-weight: 700;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+        white-space: nowrap;
+      }
+
+      .role-tag--learning {
+        background-color: var(--accent-soft);
+        border-color: var(--accent);
+        color: var(--accent-text);
+      }
+
+      .role-tag--teaching {
+        background-color: var(--semantic-emerald-bg);
+        border-color: var(--semantic-emerald);
+        color: var(--semantic-emerald-text);
+      }
+
+      .refund-preview {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.75rem;
+        flex-wrap: wrap;
+        padding: 0.75rem 0.95rem;
+        border-radius: var(--radius-sm);
+        border: 1px solid var(--border-subtle);
+        font-size: 0.84375rem;
+        font-weight: 600;
+        font-variant-numeric: tabular-nums;
+      }
+
+      .refund-preview--full {
+        background-color: var(--semantic-emerald-bg);
+        border-color: var(--semantic-emerald);
+        color: var(--semantic-emerald-text);
+      }
+
+      .refund-preview--half {
+        background-color: var(--semantic-amber-bg);
+        border-color: var(--semantic-amber);
+        color: var(--semantic-amber-text);
+      }
+
+      .session-card__footer {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.85rem;
+        flex-wrap: wrap;
+        padding-top: 0.8rem;
+        border-top: 1px solid var(--border-subtle);
+      }
+
+      .session-card__actions {
+        display: flex;
+        align-items: center;
+        gap: 0.6rem;
+        flex-wrap: wrap;
+      }
+
+      /* Inline Rating & Review Form */
+      .review-inline {
+        padding: 1rem;
+        border-radius: var(--radius-sm);
+        border: 1px solid var(--border-subtle);
+        background-color: var(--bg-surface-elevated);
+        display: flex;
+        flex-direction: column;
+        gap: 0.75rem;
+      }
+
+      .review-inline__title {
+        font-family: var(--font-display);
+        font-size: 0.875rem;
+        font-weight: 700;
+        color: var(--text-primary);
+      }
+
+      .star-picker {
+        display: flex;
+        align-items: center;
+        gap: 0.35rem;
+        flex-wrap: wrap;
+      }
+
+      .star-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        height: 36px;
+        min-width: 48px;
+        padding: 0 0.6rem;
+        border-radius: var(--radius-sm);
+        border: 1px solid var(--border-subtle);
+        background-color: var(--bg-surface);
+        color: var(--text-secondary);
+        font-size: 0.84375rem;
+        font-weight: 700;
+        cursor: pointer;
+        font-variant-numeric: tabular-nums;
+        transition: border-color 140ms var(--ease-settle), background-color 140ms var(--ease-settle),
+          color 140ms var(--ease-settle);
+      }
+
+      .star-btn:hover {
+        border-color: var(--semantic-amber);
+        color: var(--semantic-amber-text);
+      }
+
+      .star-btn[aria-pressed='true'] {
+        background-color: var(--semantic-amber-bg);
+        border-color: var(--semantic-amber);
+        color: var(--semantic-amber-text);
+      }
+
+      .textarea-input {
+        width: 100%;
+        min-height: 76px;
+        padding: 0.65rem 0.75rem;
+        background-color: var(--bg-surface);
+        border: 1px solid var(--border-subtle);
+        border-radius: var(--radius-sm);
+        color: var(--text-primary);
+        font-family: var(--font-body);
+        font-size: 0.875rem;
+        resize: vertical;
+        transition: border-color 140ms var(--ease-settle);
+      }
+
+      .textarea-input:hover {
+        border-color: var(--border-hover);
+      }
+
+      .review-submitted-box {
+        padding: 0.8rem 0.95rem;
+        border-radius: var(--radius-sm);
+        border: 1px solid var(--semantic-emerald);
+        background-color: var(--semantic-emerald-bg);
+        font-size: 0.84375rem;
+        color: var(--text-primary);
+      }
+
+      /* 7-Day Upcoming Calendar Grid */
+      .calendar-grid {
+        display: grid;
+        grid-template-columns: repeat(7, minmax(0, 1fr));
+        gap: 0.75rem;
+      }
+
+      .calendar-day {
+        background-color: var(--bg-surface);
+        border: 1px solid var(--border-subtle);
+        border-radius: var(--radius-md);
+        display: flex;
+        flex-direction: column;
+        min-height: 220px;
+        overflow: hidden;
+      }
+
+      .calendar-day--today {
+        border-color: var(--accent);
+      }
+
+      .calendar-day__header {
+        padding: 0.75rem 0.8rem;
+        border-bottom: 1px solid var(--border-subtle);
+        background-color: var(--bg-surface-subtle);
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 0.35rem;
+      }
+
+      .calendar-day--today .calendar-day__header {
+        background-color: var(--accent-soft);
+      }
+
+      .calendar-day__dow {
+        font-family: var(--font-display);
+        font-size: 0.72rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        color: var(--text-muted);
+      }
+
+      .calendar-day--today .calendar-day__dow {
+        color: var(--accent-text);
+      }
+
+      .calendar-day__date {
+        font-family: var(--font-mono);
+        font-size: 0.8125rem;
+        font-weight: 600;
+        color: var(--text-primary);
+        font-variant-numeric: tabular-nums;
+      }
+
+      .calendar-day__body {
+        padding: 0.7rem;
+        display: flex;
+        flex-direction: column;
+        gap: 0.6rem;
+        flex: 1;
+      }
+
+      .calendar-day__empty {
+        font-size: 0.78125rem;
+        color: var(--text-muted);
+        padding: 0.35rem 0.1rem;
+      }
+
+      .calendar-event {
+        padding: 0.65rem 0.7rem;
+        border-radius: var(--radius-sm);
+        border: 1px solid var(--border-subtle);
+        background-color: var(--bg-surface-elevated);
+        display: flex;
+        flex-direction: column;
+        gap: 0.35rem;
+      }
+
+      .calendar-event__top {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.35rem;
+        flex-wrap: wrap;
+      }
+
+      .calendar-event__time {
+        font-family: var(--font-mono);
+        font-size: 0.72rem;
+        font-weight: 600;
+        color: var(--text-primary);
+        font-variant-numeric: tabular-nums;
+      }
+
+      .calendar-event__title {
+        font-size: 0.8125rem;
+        font-weight: 700;
+        color: var(--text-primary);
+        line-height: 1.3;
+      }
+
+      .calendar-event__meta {
+        font-size: 0.75rem;
+        color: var(--text-secondary);
+      }
+
+      .calendar-event__countdown {
+        font-family: var(--font-mono);
+        font-size: 0.72rem;
+        font-weight: 600;
+        color: var(--accent-text);
+        font-variant-numeric: tabular-nums;
+      }
+
+      /* Skill Quiz Engine Studio */
+      .quiz-selector-bar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.85rem;
+        flex-wrap: wrap;
+        padding: 1rem 1.25rem;
+        border-bottom: 1px solid var(--border-subtle);
+        background-color: var(--bg-surface);
+      }
+
+      .quiz-body {
+        padding: 1.25rem;
+        display: flex;
+        flex-direction: column;
+        gap: 1.15rem;
+      }
+
+      .quiz-question-card {
+        padding: 1rem 1.1rem;
+        border: 1px solid var(--border-subtle);
+        border-radius: var(--radius-sm);
+        background-color: var(--bg-surface-elevated);
+        display: flex;
+        flex-direction: column;
+        gap: 0.7rem;
+      }
+
+      .quiz-question__prompt {
+        font-family: var(--font-display);
+        font-size: 0.9375rem;
+        font-weight: 700;
+        color: var(--text-primary);
+      }
+
+      .quiz-options {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 0.5rem;
+      }
+
+      .quiz-option {
+        display: flex;
+        align-items: flex-start;
+        gap: 0.55rem;
+        padding: 0.65rem 0.75rem;
+        border: 1px solid var(--border-subtle);
+        border-radius: var(--radius-sm);
+        background-color: var(--bg-surface);
+        font-size: 0.84375rem;
+        color: var(--text-primary);
+        cursor: pointer;
+        transition: border-color 140ms var(--ease-settle), background-color 140ms var(--ease-settle);
+      }
+
+      .quiz-option:hover {
+        border-color: var(--border-hover);
+      }
+
+      .quiz-option--selected {
+        border-color: var(--accent);
+        background-color: var(--accent-soft);
+      }
+
+      .quiz-option input {
+        accent-color: var(--accent);
+        margin-top: 0.15rem;
+        flex-shrink: 0;
+      }
+
+      .quiz-result-banner {
+        padding: 1rem 1.15rem;
+        border-radius: var(--radius-sm);
+        border: 1px solid var(--border-subtle);
+        display: flex;
+        flex-direction: column;
+        gap: 0.35rem;
+      }
+
+      .quiz-result-banner--pass {
+        border-color: var(--semantic-emerald);
+        background-color: var(--semantic-emerald-bg);
+      }
+
+      .quiz-result-banner--fail {
+        border-color: var(--semantic-amber);
+        background-color: var(--semantic-amber-bg);
+      }
+
+      .quiz-review-item {
+        font-size: 0.8125rem;
+        color: var(--text-secondary);
+        padding-top: 0.5rem;
+        border-top: 1px solid var(--border-subtle);
+      }
+
+      .cell-nowrap {
+        white-space: nowrap;
+      }
+
       .table-wrap {
         width: 100%;
         overflow-x: auto;
@@ -1853,11 +2349,36 @@
           min-height: 44px;
         }
 
+        .segmented-toggle {
+          width: 100%;
+        }
+
+        .segmented-toggle__btn {
+          flex: 1;
+          min-height: 44px;
+        }
+
+        .quiz-options {
+          grid-template-columns: 1fr;
+        }
+
         .toast-container {
           right: 1rem;
           left: 1rem;
           bottom: 1rem;
           width: auto;
+        }
+      }
+
+      @media (max-width: 1200px) {
+        .calendar-grid {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+      }
+
+      @media (max-width: 680px) {
+        .calendar-grid {
+          grid-template-columns: 1fr;
         }
       }
 
@@ -3473,16 +3994,821 @@
           };
         }
 
+        /* ======================================================================
+           Stage 3: My Sessions Lifecycle, 7-Day Calendar, 2-Hr Refund Rule,
+           Single-Time Ratings, Developed Skills Portfolio & Category Quiz Engine
+           ====================================================================== */
+        var TWO_HOURS_MS = 2 * 60 * 60 * 1000;
+        var QUIZ_PASS_THRESHOLD = 80;
+        var QUIZ_XP_REWARD = 50;
+
+        var QUIZ_BANK = {
+          Programming: [
+            {
+              id: 'prog-1',
+              question: 'Why is event delegation on a parent container useful for dynamic lists in Vanilla JS?',
+              options: [
+                'It handles events from dynamically added child elements with a single listener',
+                'It prevents the browser from firing click events on buttons',
+                'It automatically persists DOM state into localStorage',
+                'It disables event bubbling across the entire document',
+              ],
+              correctIndex: 0,
+              explanation: 'Event delegation leverages bubbling so one listener handles existing and newly inserted items.',
+            },
+            {
+              id: 'prog-2',
+              question: 'Which graph traversal algorithm guarantees the shortest path in an unweighted graph?',
+              options: ['Depth-First Search (DFS)', 'Breadth-First Search (BFS)', 'Topological Sort', 'In-order Tree Traversal'],
+              correctIndex: 1,
+              explanation: 'BFS explores vertices level by level, guaranteeing minimum edge count in unweighted graphs.',
+            },
+            {
+              id: 'prog-3',
+              question: 'What is the time complexity of looking up a key in a well-distributed hash table on average?',
+              options: ['O(n log n)', 'O(n)', 'O(1)', 'O(log n)'],
+              correctIndex: 2,
+              explanation: 'Hash tables compute a bucket index directly for O(1) expected lookup time.',
+            },
+            {
+              id: 'prog-4',
+              question: 'Which DOM API inserts text safely without parsing HTML tags (helping prevent XSS)?',
+              options: ['innerHTML', 'outerHTML', 'textContent', 'insertAdjacentHTML'],
+              correctIndex: 2,
+              explanation: 'textContent treats input strictly as plain text rather than executable HTML markup.',
+            },
+            {
+              id: 'prog-5',
+              question: 'In Python, what does opening a file with a `with open(...) as f:` block ensure?',
+              options: [
+                'The file is automatically closed when the block exits, even if an error occurs',
+                'The file is loaded directly into a SQL database',
+                'Syntax errors inside the block are silently ignored',
+                'The file is automatically converted into JSON',
+              ],
+              correctIndex: 0,
+              explanation: 'Context managers guarantee deterministic resource cleanup on normal exit or exception.',
+            },
+          ],
+          Design: [
+            {
+              id: 'des-1',
+              question: 'What is the minimum WCAG AA contrast ratio required for normal-sized body text?',
+              options: ['2.0:1', '3.0:1', '4.5:1', '7.5:1'],
+              correctIndex: 2,
+              explanation: 'WCAG 2.1 Level AA specifies at least 4.5:1 contrast for normal body text and 3:1 for large text.',
+            },
+            {
+              id: 'des-2',
+              question: 'Why should numeric columns in financial ledgers and dashboards use `tabular-nums`?',
+              options: [
+                'It gives every digit equal horizontal width so numbers align vertically',
+                'It automatically converts currencies to local units',
+                'It forces headings into uppercase letters',
+                'It reduces font file download size by half',
+              ],
+              correctIndex: 0,
+              explanation: 'Tabular lining figures keep columns aligned and prevent layout jitter when figures update.',
+            },
+            {
+              id: 'des-3',
+              question: 'Why should critical UI states (success, warning, error) never rely on color alone?',
+              options: [
+                'CSS borders do not support hex colors',
+                'Users with color-vision deficiency need text labels or icons to distinguish states',
+                'Browsers strip background colors on mobile screens',
+                'Dark mode disables semantic CSS variables',
+              ],
+              correctIndex: 1,
+              explanation: 'Pairing color with explicit text labels or icons ensures accessible state communication.',
+            },
+            {
+              id: 'des-4',
+              question: 'What is the main advantage of low-fidelity wireframing early in a product sprint?',
+              options: [
+                'It finalizes production CSS animations before user research',
+                'It lets teams test structure and user flows quickly before investing in visual polish',
+                'It eliminates the need for usability testing',
+                'It locks typography tokens permanently',
+              ],
+              correctIndex: 1,
+              explanation: 'Low-fidelity wireframes invite honest feedback on flow and hierarchy at minimal cost.',
+            },
+            {
+              id: 'des-5',
+              question: 'In a design system, what is the primary role of semantic tokens (e.g. `--text-primary`)?',
+              options: [
+                'Decoupling component styling from raw palette values so themes like Light/Dark swap cleanly',
+                'Replacing semantic HTML tags with generic divs',
+                'Forcing every button to have identical width',
+                'Preventing keyboard focus rings from appearing',
+              ],
+              correctIndex: 0,
+              explanation: 'Semantic tokens map intent to theme-specific colors without rewriting component styles.',
+            },
+          ],
+          Music: [
+            {
+              id: 'mus-1',
+              question: 'In a 7/8 time signature, how many eighth-note beats occur in each measure?',
+              options: ['6 eighth notes', '7 eighth notes', '8 seventh notes', '4 quarter notes'],
+              correctIndex: 1,
+              explanation: 'The top number (7) indicates seven beats per measure, and the bottom (8) indicates eighth-note beats.',
+            },
+            {
+              id: 'mus-2',
+              question: 'Which notes form a standard C Major 7 (Cmaj7) chord?',
+              options: ['C – E – G – Bb', 'C – Eb – G – Bb', 'C – E – G – B', 'C – F – G – B'],
+              correctIndex: 2,
+              explanation: 'A major seventh chord stacks root, major third, perfect fifth, and major seventh (C-E-G-B).',
+            },
+            {
+              id: 'mus-3',
+              question: 'In Travis picking for fingerstyle guitar, which finger typically maintains the alternating bass?',
+              options: ['Pinky finger', 'Thumb (p)', 'Ring finger (a)', 'Middle finger (m)'],
+              correctIndex: 1,
+              explanation: 'The picking-hand thumb carries the steady alternating bass line while fingers play melody/syncopation.',
+            },
+            {
+              id: 'mus-4',
+              question: 'What is "voice leading" when moving between piano chords?',
+              options: [
+                'Playing every chord in root position with large jumps',
+                'Moving individual notes smoothly to the nearest tone in the next chord',
+                'Increasing tempo on every chorus',
+                'Singing the bass note before pressing any key',
+              ],
+              correctIndex: 1,
+              explanation: 'Smooth voice leading minimizes leaps between chord tones, creating cohesive harmonic motion.',
+            },
+            {
+              id: 'mus-5',
+              question: 'What is the South Indian vocal percussion system widely used to internalize odd rhythmic subdivisions?',
+              options: ['Solfege', 'Konnakol', 'Staccato', 'Rubato'],
+              correctIndex: 1,
+              explanation: 'Konnakol uses rhythmic syllables to vocalize and internalize complex subdivisions and poly-meters.',
+            },
+          ],
+          Languages: [
+            {
+              id: 'lan-1',
+              question: 'In Japanese, which polite sentence ending is standard when speaking to professors or new peers?',
+              options: ['Using ~desu / ~masu forms', 'Dropping all particles', 'Speaking exclusively in imperative form', 'Using only katakana'],
+              correctIndex: 0,
+              explanation: 'The desu/masu (teineigo) form expresses standard politeness in everyday campus conversations.',
+            },
+            {
+              id: 'lan-2',
+              question: 'In Spanish, when do you typically choose the verb "estar" instead of "ser"?',
+              options: [
+                'To state someone’s nationality or permanent profession',
+                'To describe temporary states, moods, or physical locations',
+                'To tell the date of an event',
+                'To define what material an object is made of',
+              ],
+              correctIndex: 1,
+              explanation: 'Estar conveys location and changeable conditions/states, whereas ser conveys inherent identity.',
+            },
+            {
+              id: 'lan-3',
+              question: 'What does Japanese "pitch accent" primarily distinguish between certain homophones?',
+              options: [
+                'Whether a word is written horizontally or vertically',
+                'The high-to-low pitch pattern across morae (e.g. hashi: chopsticks vs. bridge)',
+                'The plural form of a noun',
+                'Past versus future verb tense',
+              ],
+              correctIndex: 1,
+              explanation: 'Pitch drops across morae distinguish words like hashi (chopsticks) and hashi (bridge).',
+            },
+            {
+              id: 'lan-4',
+              question: 'In Spanish, which past tense is best for a completed one-time action ("I studied yesterday")?',
+              options: ['Preterite (estudié)', 'Imperfect (estudiaba)', 'Present subjunctive (estudie)', 'Future (estudiaré)'],
+              correctIndex: 0,
+              explanation: 'The preterite expresses bounded, completed actions in the past.',
+            },
+            {
+              id: 'lan-5',
+              question: 'Why is active shadowing (repeating immediately after native audio) effective for pronunciation clinics?',
+              options: [
+                'It trains rhythm, intonation, and connected speech in real time',
+                'It replaces the need to learn vocabulary',
+                'It focuses strictly on silent reading speed',
+                'It eliminates grammatical gender',
+              ],
+              correctIndex: 0,
+              explanation: 'Shadowing builds muscle memory for natural cadence, linking, and pitch contours.',
+            },
+          ],
+          Academics: [
+            {
+              id: 'aca-1',
+              question: 'In multivariable calculus, what direction does the gradient vector ∇f(x, y) point?',
+              options: [
+                'Along the level curve where f stays constant',
+                'In the direction of steepest ascent of f',
+                'Always toward the origin (0, 0)',
+                'Perpendicular to the steepest increase',
+              ],
+              correctIndex: 1,
+              explanation: 'The gradient points in the direction of maximum rate of increase and is orthogonal to level curves.',
+            },
+            {
+              id: 'aca-2',
+              question: 'In linear regression diagnostics, what problem does high multicollinearity among predictors cause?',
+              options: [
+                'Unstable, inflated standard errors on individual regression coefficients',
+                'Zero residuals on every observation',
+                'Automatic removal of outliers',
+                'Guaranteed causality between X and Y',
+              ],
+              correctIndex: 0,
+              explanation: 'Collinear predictors make individual coefficient estimates noisy and sensitive to small data changes.',
+            },
+            {
+              id: 'aca-3',
+              question: 'What is a p-value in classical hypothesis testing?',
+              options: [
+                'The probability that the null hypothesis is true',
+                'The probability of observing data at least as extreme as the sample, assuming the null hypothesis is true',
+                'The percentage of variance explained by the model',
+                'The probability that the experiment has no measurement bias',
+              ],
+              correctIndex: 1,
+              explanation: 'A p-value measures how surprising the observed statistic would be under the null model.',
+            },
+            {
+              id: 'aca-4',
+              question: 'What makes an academic paper abstract concise and effective?',
+              options: [
+                'Listing every citation in full bibliography format',
+                'Clearly stating the problem, method, key quantitative findings, and takeaway in active voice',
+                'Using passive voice and hedging phrases throughout',
+                'Omitting the main results until the conclusion',
+              ],
+              correctIndex: 1,
+              explanation: 'Strong abstracts summarize motivation, approach, concrete results, and significance crisply.',
+            },
+            {
+              id: 'aca-5',
+              question: 'Geometrically, what does positive divergence (∇ · F > 0) at a point in a vector field indicate?',
+              options: [
+                'Net outward flux — the point acts like a local source',
+                'Pure rotation with zero expansion',
+                'Net inward compression — a local sink',
+                'A constant zero vector field',
+              ],
+              correctIndex: 0,
+              explanation: 'Positive divergence measures net outward flow per unit volume around a point.',
+            },
+          ],
+        };
+
+        function computeCancellationPreview(booking, nowMs) {
+          var ts = typeof nowMs === 'number' ? nowMs : Date.now();
+          var cost = Number((booking && booking.credits) || 0);
+          var msUntilStart = Number((booking && booking.startTime) || 0) - ts;
+          var isFullRefund = msUntilStart >= TWO_HOURS_MS;
+          var refundAmount = isFullRefund ? cost : Math.floor(cost * 0.5);
+          var label = isFullRefund
+            ? 'Cancel Preview: 100% Full Refund (' + refundAmount + ' credits)'
+            : 'Cancel Preview: 50% Refund (' + refundAmount + ' credits — 2-Hr Rule)';
+          return {
+            msUntilStart: msUntilStart,
+            isFullRefund: isFullRefund,
+            refundPercent: isFullRefund ? 100 : 50,
+            refundAmount: refundAmount,
+            label: label,
+          };
+        }
+
+        function formatCountdown(startTime, nowMs) {
+          var ts = typeof nowMs === 'number' ? nowMs : Date.now();
+          var diffMs = startTime - ts;
+          if (diffMs <= 0) return 'Started';
+          var totalMins = Math.max(1, Math.ceil(diffMs / 60000));
+          var days = Math.floor(totalMins / (60 * 24));
+          var hours = Math.floor((totalMins % (60 * 24)) / 60);
+          var mins = totalMins % 60;
+          if (days > 0) {
+            return 'In ' + days + 'd ' + hours + 'h';
+          }
+          if (hours > 0) {
+            return 'In ' + hours + 'h ' + mins + 'm';
+          }
+          return 'In ' + mins + 'm';
+        }
+
+        function buildSevenDayCalendar(state, memberId, nowMs) {
+          var ts = typeof nowMs === 'number' ? nowMs : Date.now();
+          var today = new Date(ts);
+          var startOfToday = new Date(today.getFullYear(), today.getMonth(), today.getDate(), 0, 0, 0, 0);
+          var days = [];
+
+          for (var d = 0; d < 7; d++) {
+            var dayStart = new Date(
+              startOfToday.getFullYear(),
+              startOfToday.getMonth(),
+              startOfToday.getDate() + d,
+              0,
+              0,
+              0,
+              0
+            );
+            var dayEnd = new Date(
+              startOfToday.getFullYear(),
+              startOfToday.getMonth(),
+              startOfToday.getDate() + d + 1,
+              0,
+              0,
+              0,
+              0
+            );
+            days.push({
+              dayOffset: d,
+              isToday: d === 0,
+              dayStartMs: dayStart.getTime(),
+              dayEndMs: dayEnd.getTime(),
+              weekdayLabel:
+                d === 0
+                  ? 'Today'
+                  : dayStart.toLocaleDateString(undefined, { weekday: 'short' }),
+              dateLabel: dayStart.toLocaleDateString(undefined, { month: 'short', day: 'numeric' }),
+              sessions: [],
+            });
+          }
+
+          var bookings = state && Array.isArray(state.bookings) ? state.bookings : [];
+          for (var i = 0; i < bookings.length; i++) {
+            var b = bookings[i];
+            if (b.status !== 'Booked') continue;
+            if (b.learnerId !== memberId && b.mentorId !== memberId) continue;
+            if (b.startTime <= ts) continue;
+
+            for (var j = 0; j < days.length; j++) {
+              if (b.startTime >= days[j].dayStartMs && b.startTime < days[j].dayEndMs) {
+                var range = formatSlotRange(b.startTime, b.endTime);
+                var isLearner = b.learnerId === memberId;
+                days[j].sessions.push({
+                  booking: b,
+                  role: isLearner ? 'Learning' : 'Teaching',
+                  counterpartName: isLearner ? b.mentorName : b.learnerName,
+                  timeRangeLabel: range.startLabel + ' – ' + range.endLabel,
+                  countdownLabel: formatCountdown(b.startTime, ts),
+                });
+                break;
+              }
+            }
+          }
+
+          for (var k = 0; k < days.length; k++) {
+            days[k].sessions.sort(function (a, b) {
+              return a.booking.startTime - b.booking.startTime;
+            });
+          }
+
+          return days;
+        }
+
+        function cancelSession(state, learnerId, bookingId, nowMs, storage) {
+          var ts = typeof nowMs === 'number' ? nowMs : Date.now();
+          var booking = null;
+          for (var i = 0; i < state.bookings.length; i++) {
+            if (state.bookings[i].id === bookingId) {
+              booking = state.bookings[i];
+              break;
+            }
+          }
+
+          if (!booking) {
+            return { ok: false, code: 'NOT_FOUND', message: 'Booking record could not be found.', state: state };
+          }
+          if (booking.learnerId !== learnerId) {
+            return {
+              ok: false,
+              code: 'UNAUTHORIZED',
+              message: 'Only the learner who booked this session can cancel it.',
+              state: state,
+            };
+          }
+          if (booking.status === 'Completed') {
+            return {
+              ok: false,
+              code: 'CANNOT_CANCEL_COMPLETED',
+              message: 'Completed sessions cannot be cancelled or refunded.',
+              state: state,
+            };
+          }
+          if (booking.status !== 'Booked') {
+            return {
+              ok: false,
+              code: 'NOT_BOOKED',
+              message: 'Only active Booked sessions can be cancelled.',
+              state: state,
+            };
+          }
+
+          var preview = computeCancellationPreview(booking, ts);
+          var refundAmount = preview.refundAmount;
+
+          // Reopen time slot in marketplace
+          var nextOffers = state.offers.map(function (offer) {
+            if (offer.id !== booking.offerId) return offer;
+            return Object.assign({}, offer, {
+              timeSlots: offer.timeSlots.map(function (slot) {
+                if (slot.id !== booking.slotId) return slot;
+                return Object.assign({}, slot, { isBooked: false });
+              }),
+            });
+          });
+
+          var updatedBooking = Object.assign({}, booking, {
+            status: 'Cancelled',
+            refundedCredits: refundAmount,
+            cancelledAt: ts,
+          });
+
+          var nextBookings = state.bookings.map(function (b) {
+            return b.id === booking.id ? updatedBooking : b;
+          });
+
+          var refundLedgerEntry = {
+            id: 'LED-' + (1001 + state.ledger.length),
+            memberId: booking.learnerId,
+            type: 'Refund',
+            amount: refundAmount,
+            sessionId: booking.id,
+            description:
+              'Refunded (' +
+              (preview.isFullRefund ? '100% Full Refund' : '50% 2-Hr Rule') +
+              '): ' +
+              booking.offerTitle +
+              ' with ' +
+              booking.mentorName,
+            timestamp: ts,
+          };
+
+          var nextLedger = state.ledger.concat([refundLedgerEntry]);
+          var nextMembers = reconcileMemberBalances(state.members, nextLedger);
+
+          var nextState = Object.assign({}, state, {
+            members: nextMembers,
+            offers: nextOffers,
+            bookings: nextBookings,
+            ledger: nextLedger,
+          });
+
+          saveState(nextState, storage);
+          return {
+            ok: true,
+            state: nextState,
+            booking: updatedBooking,
+            ledgerEntry: refundLedgerEntry,
+            refundAmount: refundAmount,
+            isFullRefund: preview.isFullRefund,
+          };
+        }
+
+        function completeSessionAsMentor(state, mentorId, bookingId, nowMs, storage) {
+          var ts = typeof nowMs === 'number' ? nowMs : Date.now();
+          var booking = null;
+          for (var i = 0; i < state.bookings.length; i++) {
+            if (state.bookings[i].id === bookingId) {
+              booking = state.bookings[i];
+              break;
+            }
+          }
+
+          if (!booking) {
+            return { ok: false, code: 'NOT_FOUND', message: 'Booking not found.', state: state };
+          }
+          if (booking.mentorId !== mentorId) {
+            return {
+              ok: false,
+              code: 'UNAUTHORIZED',
+              message: 'Only the assigned mentor can mark this session completed.',
+              state: state,
+            };
+          }
+          if (booking.status !== 'Booked') {
+            return {
+              ok: false,
+              code: 'NOT_BOOKED',
+              message: 'Only active Booked sessions can be marked completed.',
+              state: state,
+            };
+          }
+          if (booking.startTime > ts) {
+            return {
+              ok: false,
+              code: 'TOO_EARLY',
+              message: 'Sessions can only be marked completed after their scheduled start time.',
+              state: state,
+            };
+          }
+
+          var updatedBooking = Object.assign({}, booking, {
+            status: 'Completed',
+            completedAt: ts,
+          });
+
+          var nextBookings = state.bookings.map(function (b) {
+            return b.id === booking.id ? updatedBooking : b;
+          });
+
+          var nextLedger = state.ledger.slice();
+          var earningEntry = null;
+          if (!booking.isBarter && Number(booking.credits || 0) > 0) {
+            earningEntry = {
+              id: 'LED-' + (1001 + nextLedger.length),
+              memberId: booking.mentorId,
+              type: 'Earning',
+              amount: Number(booking.credits),
+              sessionId: booking.id,
+              description:
+                'Earned: ' +
+                booking.offerTitle +
+                ' taught to ' +
+                booking.learnerName,
+              timestamp: ts,
+            };
+            nextLedger.push(earningEntry);
+          }
+
+          var nextMembers = reconcileMemberBalances(state.members, nextLedger);
+          var nextState = Object.assign({}, state, {
+            members: nextMembers,
+            bookings: nextBookings,
+            ledger: nextLedger,
+          });
+
+          saveState(nextState, storage);
+          return {
+            ok: true,
+            state: nextState,
+            booking: updatedBooking,
+            ledgerEntry: earningEntry,
+          };
+        }
+
+        function submitSessionReview(state, learnerId, bookingId, stars, reviewText, nowMs, storage) {
+          var ts = typeof nowMs === 'number' ? nowMs : Date.now();
+          var booking = null;
+          for (var i = 0; i < state.bookings.length; i++) {
+            if (state.bookings[i].id === bookingId) {
+              booking = state.bookings[i];
+              break;
+            }
+          }
+
+          if (!booking) {
+            return { ok: false, code: 'NOT_FOUND', message: 'Booking not found.', state: state };
+          }
+          if (booking.learnerId !== learnerId) {
+            return { ok: false, code: 'UNAUTHORIZED', message: 'Only the learner can rate this session.', state: state };
+          }
+          if (booking.status !== 'Completed') {
+            return {
+              ok: false,
+              code: 'NOT_COMPLETED',
+              message: 'You can only rate and review sessions after they are marked Completed.',
+              state: state,
+            };
+          }
+          if (booking.rated) {
+            return {
+              ok: false,
+              code: 'ALREADY_RATED',
+              message: 'You have already submitted a rating and review for this session.',
+              state: state,
+            };
+          }
+
+          var parsedStars = Number(stars);
+          if (!Number.isInteger(parsedStars) || parsedStars < 1 || parsedStars > 5) {
+            return {
+              ok: false,
+              code: 'INVALID_STARS',
+              message: 'Select a star rating between 1 and 5.',
+              state: state,
+            };
+          }
+
+          var trimmedReview = String(reviewText || '').trim();
+          if (trimmedReview.length < 3) {
+            return {
+              ok: false,
+              code: 'INVALID_REVIEW',
+              message: 'Please write a short review (at least 3 characters).',
+              state: state,
+            };
+          }
+
+          var learner = getMemberById(state, learnerId);
+          var newReviewRecord = {
+            userId: learnerId,
+            userName: learner ? learner.name : booking.learnerName,
+            stars: parsedStars,
+            review: trimmedReview,
+            date: new Date(ts).toISOString(),
+          };
+
+          var updatedBooking = Object.assign({}, booking, {
+            rated: true,
+            submittedRating: parsedStars,
+            submittedReview: trimmedReview,
+          });
+
+          var nextBookings = state.bookings.map(function (b) {
+            return b.id === booking.id ? updatedBooking : b;
+          });
+
+          var nextOffers = state.offers.map(function (offer) {
+            if (offer.id !== booking.offerId) return offer;
+            var existingRatings = Array.isArray(offer.ratings) ? offer.ratings : [];
+            return Object.assign({}, offer, {
+              ratings: [newReviewRecord].concat(existingRatings),
+            });
+          });
+
+          var nextState = Object.assign({}, state, {
+            bookings: nextBookings,
+            offers: nextOffers,
+          });
+
+          saveState(nextState, storage);
+          return {
+            ok: true,
+            state: nextState,
+            booking: updatedBooking,
+            review: newReviewRecord,
+          };
+        }
+
+        function computeDevelopedSkillsPortfolio(state, memberId) {
+          var member = getMemberById(state, memberId);
+          var badges = member && Array.isArray(member.badges) ? member.badges : [];
+          var bookings = state && Array.isArray(state.bookings) ? state.bookings : [];
+          var map = {};
+          var list = [];
+
+          for (var i = 0; i < bookings.length; i++) {
+            var b = bookings[i];
+            if (b.learnerId !== memberId || b.status !== 'Completed') continue;
+            var key = b.offerId || b.offerTitle + '::' + b.category;
+            if (!map[key]) {
+              var badgeName = 'Verified ' + b.category;
+              map[key] = {
+                offerId: b.offerId,
+                title: b.offerTitle,
+                category: b.category,
+                level: b.level,
+                totalMinutes: 0,
+                sessionCount: 0,
+                badgeName: badgeName,
+                badgeEarned: badges.indexOf(badgeName) !== -1,
+              };
+              list.push(map[key]);
+            }
+            map[key].totalMinutes += Number(b.duration || 0);
+            map[key].sessionCount += 1;
+          }
+
+          return list;
+        }
+
+        function submitSkillQuiz(state, memberId, category, answers, bookingId, storage) {
+          var member = getMemberById(state, memberId);
+          var questions = QUIZ_BANK[category];
+          if (!member || !Array.isArray(questions) || questions.length === 0) {
+            return { ok: false, code: 'INVALID_QUIZ', message: 'Invalid member or quiz category.', state: state };
+          }
+          if (!Array.isArray(answers) || answers.length !== questions.length) {
+            return {
+              ok: false,
+              code: 'INCOMPLETE_ANSWERS',
+              message: 'Please answer all ' + questions.length + ' questions before submitting.',
+              state: state,
+            };
+          }
+
+          var correctCount = 0;
+          var breakdown = [];
+          for (var i = 0; i < questions.length; i++) {
+            var q = questions[i];
+            var selected = Number(answers[i]);
+            if (!Number.isInteger(selected) || selected < 0 || selected >= q.options.length) {
+              return {
+                ok: false,
+                code: 'INCOMPLETE_ANSWERS',
+                message: 'Please select an answer for Question ' + (i + 1) + '.',
+                state: state,
+              };
+            }
+            var isCorrect = selected === q.correctIndex;
+            if (isCorrect) correctCount += 1;
+            breakdown.push({
+              questionId: q.id,
+              question: q.question,
+              selectedIndex: selected,
+              correctIndex: q.correctIndex,
+              isCorrect: isCorrect,
+              correctAnswerText: q.options[q.correctIndex],
+              explanation: q.explanation,
+            });
+          }
+
+          var totalQuestions = questions.length;
+          var percentage = Math.round((correctCount / totalQuestions) * 100);
+          var passed = percentage >= QUIZ_PASS_THRESHOLD;
+          var badgeName = 'Verified ' + category;
+          var alreadyHadBadge = Array.isArray(member.badges) && member.badges.indexOf(badgeName) !== -1;
+
+          var linkedBooking = null;
+          if (bookingId) {
+            for (var b = 0; b < state.bookings.length; b++) {
+              if (state.bookings[b].id === bookingId && state.bookings[b].learnerId === memberId) {
+                linkedBooking = state.bookings[b];
+                break;
+              }
+            }
+          }
+
+          var xpAwarded = 0;
+          var badgeNewlyAwarded = false;
+          var nextMembers = state.members;
+          var nextBookings = state.bookings;
+
+          if (passed) {
+            var shouldAwardXp =
+              !alreadyHadBadge || (linkedBooking && !linkedBooking.quizCompleted);
+            xpAwarded = shouldAwardXp ? QUIZ_XP_REWARD : 0;
+            badgeNewlyAwarded = !alreadyHadBadge;
+
+            nextMembers = state.members.map(function (m) {
+              if (m.id !== memberId) return m;
+              var nextBadges = Array.isArray(m.badges) ? m.badges.slice() : [];
+              if (nextBadges.indexOf(badgeName) === -1) {
+                nextBadges.push(badgeName);
+              }
+              // STRICTLY never modify m.credits or state.ledger
+              return Object.assign({}, m, {
+                xp: Number(m.xp || 0) + xpAwarded,
+                badges: nextBadges,
+              });
+            });
+
+            if (linkedBooking && !linkedBooking.quizCompleted) {
+              nextBookings = state.bookings.map(function (item) {
+                if (item.id !== linkedBooking.id) return item;
+                return Object.assign({}, item, { quizCompleted: true });
+              });
+            }
+          }
+
+          // Notice: ledger and credits are completely untouched!
+          var nextState = passed
+            ? Object.assign({}, state, {
+                members: nextMembers,
+                bookings: nextBookings,
+              })
+            : state;
+
+          if (passed) {
+            saveState(nextState, storage);
+          }
+
+          return {
+            ok: true,
+            state: nextState,
+            category: category,
+            correctCount: correctCount,
+            totalQuestions: totalQuestions,
+            percentage: percentage,
+            passed: passed,
+            xpAwarded: xpAwarded,
+            badgeName: badgeName,
+            badgeNewlyAwarded: badgeNewlyAwarded,
+            alreadyHadBadge: alreadyHadBadge,
+            breakdown: breakdown,
+          };
+        }
+
         globalScope.SkillSwapCore = {
           ROLL_NUMBER: ROLL_NUMBER,
           BASE_CREDITS: BASE_CREDITS,
           MAX_ACTIVE_BOOKINGS: MAX_ACTIVE_BOOKINGS,
+          TWO_HOURS_MS: TWO_HOURS_MS,
+          QUIZ_PASS_THRESHOLD: QUIZ_PASS_THRESHOLD,
+          QUIZ_XP_REWARD: QUIZ_XP_REWARD,
           STORAGE_KEY: STORAGE_KEY,
           THEME_STORAGE_KEY: THEME_STORAGE_KEY,
           CATEGORIES: CATEGORIES,
           LEVELS: LEVELS,
           TABS: TABS,
           WALLET_FILTER_TABS: WALLET_FILTER_TABS,
+          QUIZ_BANK: QUIZ_BANK,
           createInitialState: createInitialState,
           loadState: loadState,
           saveState: saveState,
@@ -3495,6 +4821,14 @@
           buildLedgerCsvFilename: buildLedgerCsvFilename,
           escapeCsvCell: escapeCsvCell,
           buildLedgerCsv: buildLedgerCsv,
+          computeCancellationPreview: computeCancellationPreview,
+          formatCountdown: formatCountdown,
+          buildSevenDayCalendar: buildSevenDayCalendar,
+          cancelSession: cancelSession,
+          completeSessionAsMentor: completeSessionAsMentor,
+          submitSessionReview: submitSessionReview,
+          computeDevelopedSkillsPortfolio: computeDevelopedSkillsPortfolio,
+          submitSkillQuiz: submitSkillQuiz,
           getActiveMember: getActiveMember,
           getMemberById: getMemberById,
           getOfferById: getOfferById,
@@ -3534,7 +4868,10 @@
             if (val === undefined || val === null || val === false) continue;
             if (key === 'className') {
               node.className = String(val);
-            } else if (key === 'value' && (tag === 'input' || tag === 'select' || tag === 'option')) {
+            } else if (
+              key === 'value' &&
+              (tag === 'input' || tag === 'select' || tag === 'option' || tag === 'textarea')
+            ) {
               node.value = String(val);
             } else if (key === 'checked' && tag === 'input') {
               node.checked = Boolean(val);
@@ -3692,6 +5029,9 @@
               }
 
               closeBtn.addEventListener('click', dismiss);
+              while (containerEl.children.length >= 2) {
+                containerEl.removeChild(containerEl.firstChild);
+              }
               containerEl.appendChild(toastNode);
 
               var duration = typeof opts.durationMs === 'number' ? opts.durationMs : 4600;
@@ -3814,6 +5154,15 @@
             sortBy: 'rating-desc',
           };
           var walletFilter = 'ALL';
+          var sessionsViewMode = 'list';
+          var reviewDrafts = {};
+          var quizState = {
+            selectedCategory: 'Programming',
+            linkedBookingId: null,
+            linkedSkillTitle: null,
+            answers: [null, null, null, null, null],
+            lastResult: null,
+          };
 
           var brandHomeLink = document.getElementById('brand-home-link');
           var tabButtons = Array.prototype.slice.call(document.querySelectorAll('.nav-tab[data-tab]'));
@@ -4730,7 +6079,7 @@
                           return el(
                             'tr',
                             { className: 'data-table__row' },
-                            el('td', { className: 'data-table__cell tabular' }, formatDateShort(entry.timestamp)),
+                            el('td', { className: 'data-table__cell tabular cell-nowrap' }, formatDateShort(entry.timestamp)),
                             el(
                               'td',
                               { className: 'data-table__cell' },
@@ -4960,51 +6309,717 @@
             );
           }
 
+          function launchQuizFor(category, bookingId, skillTitle) {
+            var targetCat = Core.QUIZ_BANK[category] ? category : Core.CATEGORIES[0];
+            quizState.selectedCategory = targetCat;
+            quizState.linkedBookingId = bookingId || null;
+            quizState.linkedSkillTitle = skillTitle || null;
+            quizState.answers = [null, null, null, null, null];
+            quizState.lastResult = null;
+            state = Core.setActiveTab(state, 'quiz');
+            renderNavTabs();
+            renderCurrentTab();
+          }
+
+          function openCancelBookingModal(booking) {
+            var preview = Core.computeCancellationPreview(booking, Date.now());
+            var range = Core.formatSlotRange(booking.startTime, booking.endTime);
+
+            modal.open({
+              title: 'Cancel Session · ' + booking.id,
+              body: el(
+                'div',
+                { className: 'modal-stack' },
+                el(
+                  'p',
+                  { className: 'modal-text' },
+                  'Are you sure you want to cancel "' +
+                    booking.offerTitle +
+                    '" with ' +
+                    booking.mentorName +
+                    '?'
+                ),
+                el('p', { className: 'modal-meta tabular' }, 'Scheduled Slot: ' + range.fullLabel),
+                el(
+                  'div',
+                  {
+                    className:
+                      'refund-preview ' +
+                      (preview.isFullRefund ? 'refund-preview--full' : 'refund-preview--half'),
+                  },
+                  el('span', {}, preview.label),
+                  el('span', { className: 'mono-inline' }, '+' + preview.refundAmount + ' cr')
+                ),
+                el(
+                  'p',
+                  { className: 'modal-meta' },
+                  'Cancelling immediately credits +' +
+                    preview.refundAmount +
+                    ' cr back to your wallet, logs a Refund entry in the ledger, and reopens this time slot in the Skill Marketplace.'
+                )
+              ),
+              actions: [
+                { label: 'Keep Session', variant: 'secondary' },
+                {
+                  id: 'confirm-cancel-session-btn',
+                  label: 'Confirm Cancellation (+' + preview.refundAmount + ' cr)',
+                  variant: 'danger',
+                  onClick: function (ctx) {
+                    var res = Core.cancelSession(
+                      state,
+                      booking.learnerId,
+                      booking.id,
+                      Date.now()
+                    );
+                    ctx.close();
+                    if (!res.ok) {
+                      toast.show({
+                        title: 'Cancellation blocked',
+                        message: res.message,
+                        tone: 'error',
+                      });
+                      return;
+                    }
+                    state = res.state;
+                    renderShell();
+                    renderCurrentTab();
+                    toast.show({
+                      title: 'Session ' + booking.id + ' cancelled',
+                      message:
+                        'Refunded +' +
+                        res.refundAmount +
+                        ' cr (' +
+                        (res.isFullRefund ? '100% full refund' : '50% 2-Hr Rule') +
+                        ') and reopened slot in Marketplace.',
+                      tone: 'success',
+                    });
+                  },
+                },
+              ],
+            });
+          }
+
+          function handleMentorCompleteBooking(booking) {
+            var res = Core.completeSessionAsMentor(state, booking.mentorId, booking.id, Date.now());
+            if (!res.ok) {
+              toast.show({
+                title: 'Completion blocked',
+                message: res.message,
+                tone: 'error',
+              });
+              return;
+            }
+            state = res.state;
+            renderShell();
+            renderCurrentTab();
+            toast.show({
+              title: 'Session ' + booking.id + ' completed',
+              message:
+                'Released +' +
+                booking.credits +
+                ' cr from escrow to ' +
+                booking.mentorName +
+                ' and unlocked learner review & quiz.',
+              tone: 'success',
+            });
+          }
+
+          function buildLearnerSessionCard(b, nowMs) {
+            var range = Core.formatSlotRange(b.startTime, b.endTime);
+            var statusClass =
+              b.status === 'Completed'
+                ? 'status-tag status-tag--completed'
+                : b.status === 'Cancelled'
+                  ? 'status-tag status-tag--cancelled'
+                  : 'status-tag status-tag--booked';
+
+            var refundBanner = null;
+            if (b.status === 'Booked') {
+              var preview = Core.computeCancellationPreview(b, nowMs);
+              refundBanner = el(
+                'div',
+                {
+                  className:
+                    'refund-preview ' +
+                    (preview.isFullRefund ? 'refund-preview--full' : 'refund-preview--half'),
+                  'data-testid': 'refund-preview-' + b.id,
+                },
+                el('span', {}, preview.label),
+                el(
+                  'span',
+                  { className: 'mono-inline' },
+                  preview.msUntilStart > 0
+                    ? Core.formatCountdown(b.startTime, nowMs)
+                    : 'Start time passed'
+                )
+              );
+            }
+
+            // Inline Single-Time Star Rating & Written Review on Completed sessions
+            var reviewSection = null;
+            if (b.status === 'Completed') {
+              if (b.rated) {
+                reviewSection = el(
+                  'div',
+                  { className: 'review-submitted-box', 'data-testid': 'review-submitted-' + b.id },
+                  el(
+                    'strong',
+                    { className: 'tabular' },
+                    'Review Submitted · ★ ' + (b.submittedRating || 5) + '/5'
+                  ),
+                  b.submittedReview
+                    ? el('p', { className: 'offer-card__review-quote' }, '“' + b.submittedReview + '”')
+                    : null
+                );
+              } else {
+                if (!reviewDrafts[b.id]) {
+                  reviewDrafts[b.id] = { stars: 5, review: '' };
+                }
+                var draft = reviewDrafts[b.id];
+                var starButtons = [1, 2, 3, 4, 5].map(function (num) {
+                  return el(
+                    'button',
+                    {
+                      type: 'button',
+                      className: 'star-btn',
+                      'aria-pressed': String(draft.stars === num),
+                      'aria-label': 'Rate ' + num + ' out of 5 stars for ' + b.id,
+                      onClick: function () {
+                        reviewDrafts[b.id].stars = num;
+                        renderCurrentTab();
+                      },
+                    },
+                    num + ' ★'
+                  );
+                });
+
+                var textarea = el('textarea', {
+                  id: 'review-text-' + b.id,
+                  className: 'textarea-input',
+                  placeholder: 'Share what you learned and how helpful ' + b.mentorName + ' was...',
+                  value: draft.review,
+                  onInput: function (e) {
+                    reviewDrafts[b.id].review = e.target.value;
+                  },
+                });
+
+                reviewSection = el(
+                  'form',
+                  {
+                    className: 'review-inline',
+                    'data-testid': 'review-form-' + b.id,
+                    onSubmit: function (e) {
+                      e.preventDefault();
+                      var currentDraft = reviewDrafts[b.id] || { stars: 5, review: '' };
+                      var res = Core.submitSessionReview(
+                        state,
+                        b.learnerId,
+                        b.id,
+                        currentDraft.stars,
+                        currentDraft.review,
+                        Date.now()
+                      );
+                      if (!res.ok) {
+                        toast.show({
+                          title: 'Review incomplete',
+                          message: res.message,
+                          tone: 'error',
+                        });
+                        return;
+                      }
+                      delete reviewDrafts[b.id];
+                      state = res.state;
+                      renderShell();
+                      renderCurrentTab();
+                      toast.show({
+                        title: 'Rating & review published',
+                        message:
+                          'Added ★ ' +
+                          res.review.stars +
+                          ' review to "' +
+                          b.offerTitle +
+                          '" in Skill Marketplace.',
+                        tone: 'success',
+                      });
+                    },
+                  },
+                  el('div', { className: 'review-inline__title' }, 'Rate & Review This Completed Session (One-Time)'),
+                  el(
+                    'div',
+                    { className: 'star-picker', role: 'group', 'aria-label': 'Star rating' },
+                    starButtons
+                  ),
+                  el('label', { for: 'review-text-' + b.id, className: 'sr-only' }, 'Written review'),
+                  textarea,
+                  el(
+                    'div',
+                    { className: 'session-card__actions' },
+                    el(
+                      'button',
+                      {
+                        type: 'submit',
+                        id: 'submit-review-btn-' + b.id,
+                        className: 'btn btn--primary btn--sm',
+                      },
+                      'Submit Rating & Review'
+                    )
+                  )
+                );
+              }
+            }
+
+            // Card footer actions
+            var footerLeft =
+              b.status === 'Cancelled'
+                ? el(
+                    'span',
+                    { className: 'panel-meta tabular' },
+                    'Cancelled · Refunded +' +
+                      (typeof b.refundedCredits === 'number' ? b.refundedCredits : 0) +
+                      ' cr to wallet'
+                  )
+                : b.status === 'Completed'
+                  ? el(
+                      'span',
+                      { className: 'panel-meta' },
+                      'Completed session — cancellation locked · ' + b.duration + ' mins logged to portfolio'
+                    )
+                  : el(
+                      'span',
+                      { className: 'panel-meta tabular' },
+                      b.credits + ' cr held in escrow until mentor marks completed'
+                    );
+
+            var actionButtons = [];
+            if (b.status === 'Booked') {
+              actionButtons.push(
+                el(
+                  'button',
+                  {
+                    type: 'button',
+                    id: 'cancel-session-btn-' + b.id,
+                    className: 'btn btn--danger btn--sm',
+                    onClick: function () {
+                      openCancelBookingModal(b);
+                    },
+                  },
+                  'Cancel Session'
+                )
+              );
+            } else if (b.status === 'Completed') {
+              actionButtons.push(
+                el(
+                  'button',
+                  {
+                    type: 'button',
+                    id: 'take-quiz-btn-' + b.id,
+                    className: 'btn btn--primary btn--sm',
+                    onClick: function () {
+                      launchQuizFor(b.category, b.id, b.offerTitle);
+                    },
+                  },
+                  b.quizCompleted ? 'Retake Learning Check Quiz' : 'Take Learning Check Quiz'
+                )
+              );
+            }
+
+            return el(
+              'article',
+              { className: 'session-card', 'data-booking-id': b.id },
+              el(
+                'div',
+                { className: 'session-card__header' },
+                el(
+                  'div',
+                  { className: 'session-card__heading' },
+                  el(
+                    'div',
+                    { className: 'session-card__kicker' },
+                    el('span', { className: 'mono-inline' }, b.id),
+                    el('span', { className: 'sep', 'aria-hidden': 'true' }, '·'),
+                    el('span', {}, b.category + ' · ' + b.level + ' · ' + b.duration + ' min')
+                  ),
+                  el('h3', { className: 'session-card__title' }, b.offerTitle),
+                  el(
+                    'p',
+                    { className: 'session-card__meta' },
+                    'Mentor: ',
+                    el('strong', {}, b.mentorName),
+                    el('span', { className: 'sep', 'aria-hidden': 'true' }, '·'),
+                    el('span', {}, range.fullLabel),
+                    el('span', { className: 'sep', 'aria-hidden': 'true' }, '·'),
+                    el('strong', {}, b.credits + ' cr')
+                  )
+                ),
+                el('span', { className: statusClass }, b.status)
+              ),
+              refundBanner,
+              reviewSection,
+              el(
+                'div',
+                { className: 'session-card__footer' },
+                footerLeft,
+                actionButtons.length > 0
+                  ? el('div', { className: 'session-card__actions' }, actionButtons)
+                  : null
+              )
+            );
+          }
+
           function renderSessionsView() {
             var nowMs = Date.now();
             var activeMember = Core.getActiveMember(state);
-            var myBookings = state.bookings.filter(function (b) {
-              return b.learnerId === activeMember.id || b.mentorId === activeMember.id;
-            });
+            var learnerBookings = state.bookings
+              .filter(function (b) {
+                return b.learnerId === activeMember.id;
+              })
+              .slice()
+              .sort(function (a, b) {
+                return b.startTime - a.startTime;
+              });
+            var mentorBookings = state.bookings
+              .filter(function (b) {
+                return b.mentorId === activeMember.id;
+              })
+              .slice()
+              .sort(function (a, b) {
+                return a.startTime - b.startTime;
+              });
+
             var learnerActive = Core.getActiveLearnerBookings(state, activeMember.id);
+            var portfolio = Core.computeDevelopedSkillsPortfolio(state, activeMember.id);
+            var totalLearnedMinutes = 0;
+            for (var p = 0; p < portfolio.length; p++) {
+              totalLearnedMinutes += portfolio[p].totalMinutes;
+            }
+            var completedCount = learnerBookings.filter(function (b) {
+              return b.status === 'Completed';
+            }).length;
 
-            var rows = myBookings.map(function (b) {
-              var roleText = b.learnerId === activeMember.id ? 'Learner' : 'Mentor';
-              var counterpart = b.learnerId === activeMember.id ? b.mentorName : b.learnerName;
-              var range = Core.formatSlotRange(b.startTime, b.endTime);
-              var msUntilStart = b.startTime - nowMs;
-              var timingNote =
-                msUntilStart <= 0
-                  ? 'Started (ready for mentor completion)'
-                  : msUntilStart < 2 * 60 * 60 * 1000
-                    ? 'Starts in <2h (late-cancel window)'
-                    : 'Upcoming (>2h window)';
-              var timingClass =
-                msUntilStart <= 0
-                  ? 'own-tag'
-                  : msUntilStart < 2 * 60 * 60 * 1000
-                    ? 'warning-amber'
-                    : 'credit-positive';
+            // Segmented List vs 7-Day Upcoming Calendar Toggle
+            var viewToggle = el(
+              'div',
+              { className: 'segmented-toggle', role: 'group', 'aria-label': 'Session view mode' },
+              el(
+                'button',
+                {
+                  type: 'button',
+                  id: 'sessions-view-list',
+                  className: 'segmented-toggle__btn',
+                  'aria-pressed': String(sessionsViewMode === 'list'),
+                  onClick: function () {
+                    if (sessionsViewMode === 'list') return;
+                    sessionsViewMode = 'list';
+                    renderCurrentTab();
+                  },
+                },
+                'List View'
+              ),
+              el(
+                'button',
+                {
+                  type: 'button',
+                  id: 'sessions-view-calendar',
+                  className: 'segmented-toggle__btn',
+                  'aria-pressed': String(sessionsViewMode === 'calendar'),
+                  onClick: function () {
+                    if (sessionsViewMode === 'calendar') return;
+                    sessionsViewMode = 'calendar';
+                    renderCurrentTab();
+                  },
+                },
+                '7-Day Calendar View'
+              )
+            );
 
-              return el(
-                'tr',
-                { className: 'data-table__row' },
+            // Primary Main View: either 7-Day Upcoming Calendar or List View
+            var primaryViewNode;
+            if (sessionsViewMode === 'calendar') {
+              var calDays = Core.buildSevenDayCalendar(state, activeMember.id, nowMs);
+              primaryViewNode = el(
+                'div',
+                { className: 'surface-panel' },
                 el(
-                  'td',
-                  { className: 'data-table__cell data-table__cell--primary' },
-                  el('div', { className: 'skill-cell__title' }, b.offerTitle),
+                  'div',
+                  { className: 'surface-panel__header' },
+                  el('h3', { className: 'panel-title' }, '7-Day Upcoming Schedule — ' + activeMember.name),
+                  el('p', { className: 'panel-meta' }, 'All upcoming Booked sessions (Learning & Teaching) starting today')
+                ),
+                el(
+                  'div',
+                  { className: 'quiz-body' },
                   el(
                     'div',
-                    { className: 'skill-cell__meta tabular' },
-                    b.id + ' · ' + roleText + ' · with ' + counterpart
+                    { className: 'calendar-grid', 'data-testid': 'sessions-calendar-grid' },
+                    calDays.map(function (day) {
+                      return el(
+                        'div',
+                        {
+                          className: 'calendar-day' + (day.isToday ? ' calendar-day--today' : ''),
+                        },
+                        el(
+                          'div',
+                          { className: 'calendar-day__header' },
+                          el('span', { className: 'calendar-day__dow' }, day.weekdayLabel),
+                          el('span', { className: 'calendar-day__date' }, day.dateLabel)
+                        ),
+                        el(
+                          'div',
+                          { className: 'calendar-day__body' },
+                          day.sessions.length === 0
+                            ? el('p', { className: 'calendar-day__empty' }, 'No sessions')
+                            : day.sessions.map(function (item) {
+                                var roleClass =
+                                  item.role === 'Teaching'
+                                    ? 'role-tag role-tag--teaching'
+                                    : 'role-tag role-tag--learning';
+                                return el(
+                                  'div',
+                                  {
+                                    className: 'calendar-event',
+                                    'data-calendar-booking': item.booking.id,
+                                  },
+                                  el(
+                                    'div',
+                                    { className: 'calendar-event__top' },
+                                    el('span', { className: roleClass }, item.role),
+                                    el('span', { className: 'calendar-event__countdown' }, item.countdownLabel)
+                                  ),
+                                  el('div', { className: 'calendar-event__time' }, item.timeRangeLabel),
+                                  el('div', { className: 'calendar-event__title' }, item.booking.offerTitle),
+                                  el(
+                                    'div',
+                                    { className: 'calendar-event__meta' },
+                                    item.booking.id + ' · with ' + item.counterpartName
+                                  )
+                                );
+                              })
+                        )
+                      );
+                    })
                   )
-                ),
-                el('td', { className: 'data-table__cell tabular' }, range.fullLabel),
-                el('td', { className: 'data-table__cell' }, el('span', { className: timingClass }, timingNote)),
-                el('td', { className: 'data-table__cell data-table__cell--num tabular' }, b.credits + ' cr'),
-                el('td', { className: 'data-table__cell data-table__cell--num' }, b.status)
+                )
               );
-            });
+            } else {
+              primaryViewNode =
+                learnerBookings.length === 0
+                  ? el(
+                      'div',
+                      { className: 'surface-panel empty-state' },
+                      el('h3', { className: 'empty-state__title' }, 'No learner sessions yet for ' + activeMember.name),
+                      el(
+                        'p',
+                        { className: 'empty-state__desc' },
+                        'Book any open time slot from the Skill Marketplace to manage refunds, rate mentors, and unlock quizzes here.'
+                      ),
+                      el(
+                        'div',
+                        { className: 'empty-state__actions' },
+                        el(
+                          'button',
+                          {
+                            type: 'button',
+                            className: 'btn btn--primary',
+                            onClick: function () {
+                              handleSwitchTab('marketplace');
+                            },
+                          },
+                          'Browse Skill Marketplace'
+                        )
+                      )
+                    )
+                  : el(
+                      'div',
+                      { className: 'sessions-list', 'data-testid': 'learner-sessions-list' },
+                      learnerBookings.map(function (b) {
+                        return buildLearnerSessionCard(b, nowMs);
+                      })
+                    );
+            }
+
+            // Developed Skills Portfolio panel
+            var portfolioPanel = el(
+              'div',
+              { className: 'surface-panel', 'data-testid': 'developed-skills-portfolio' },
+              el(
+                'div',
+                { className: 'surface-panel__header' },
+                el('h3', { className: 'panel-title' }, 'Skills You Have Developed'),
+                el(
+                  'p',
+                  { className: 'panel-meta tabular' },
+                  portfolio.length +
+                    (portfolio.length === 1 ? ' learned skill' : ' learned skills') +
+                    ' · ' +
+                    totalLearnedMinutes +
+                    ' mins completed'
+                )
+              ),
+              portfolio.length === 0
+                ? el(
+                    'div',
+                    { className: 'empty-state' },
+                    el('h4', { className: 'empty-state__title' }, 'No completed learning skills yet'),
+                    el(
+                      'p',
+                      { className: 'empty-state__desc' },
+                      'Once a booked session is marked Completed by your mentor, your learned skill, total minutes, and verification badge status will aggregate here automatically.'
+                    )
+                  )
+                : el(
+                    'div',
+                    { className: 'table-wrap' },
+                    el(
+                      'table',
+                      { className: 'data-table' },
+                      el(
+                        'thead',
+                        {},
+                        el(
+                          'tr',
+                          {},
+                          el('th', { scope: 'col' }, 'Learned Skill'),
+                          el('th', { scope: 'col' }, 'Category & Level'),
+                          el('th', { scope: 'col', className: 'th--num' }, 'Total Minutes Learned'),
+                          el('th', { scope: 'col', className: 'th--action' }, 'Verification Badge')
+                        )
+                      ),
+                      el(
+                        'tbody',
+                        {},
+                        portfolio.map(function (item) {
+                          return el(
+                            'tr',
+                            { className: 'data-table__row' },
+                            el(
+                              'td',
+                              { className: 'data-table__cell data-table__cell--primary' },
+                              el('div', { className: 'skill-cell__title' }, item.title),
+                              el(
+                                'div',
+                                { className: 'skill-cell__meta tabular' },
+                                item.sessionCount +
+                                  (item.sessionCount === 1 ? ' completed session' : ' completed sessions')
+                              )
+                            ),
+                            el('td', { className: 'data-table__cell' }, item.category + ' · ' + item.level),
+                            el(
+                              'td',
+                              { className: 'data-table__cell data-table__cell--num tabular' },
+                              item.totalMinutes + ' mins'
+                            ),
+                            el(
+                              'td',
+                              { className: 'data-table__cell data-table__cell--action' },
+                              item.badgeEarned
+                                ? el('span', { className: 'credit-positive' }, '✓ ' + item.badgeName)
+                                : el(
+                                    'button',
+                                    {
+                                      type: 'button',
+                                      className: 'btn btn--secondary btn--sm',
+                                      onClick: function () {
+                                        launchQuizFor(item.category, null, item.title);
+                                      },
+                                    },
+                                    'Earn ' + item.badgeName
+                                  )
+                            )
+                          );
+                        })
+                      )
+                    )
+                  )
+            );
+
+            // Teaching schedule panel if member is mentoring sessions
+            var mentorPanel =
+              mentorBookings.length === 0
+                ? null
+                : el(
+                    'div',
+                    { className: 'surface-panel' },
+                    el(
+                      'div',
+                      { className: 'surface-panel__header' },
+                      el('h3', { className: 'panel-title' }, 'Teaching Sessions (As Mentor)'),
+                      el('p', { className: 'panel-meta' }, 'Mark past-start sessions completed from here or Mentor Desk')
+                    ),
+                    el(
+                      'div',
+                      { className: 'table-wrap' },
+                      el(
+                        'table',
+                        { className: 'data-table' },
+                        el(
+                          'thead',
+                          {},
+                          el(
+                            'tr',
+                            {},
+                            el('th', { scope: 'col' }, 'Session & Learner'),
+                            el('th', { scope: 'col' }, 'Scheduled Window'),
+                            el('th', { scope: 'col', className: 'th--num' }, 'Credits'),
+                            el('th', { scope: 'col', className: 'th--action' }, 'Status / Action')
+                          )
+                        ),
+                        el(
+                          'tbody',
+                          {},
+                          mentorBookings.map(function (mb) {
+                            var mRange = Core.formatSlotRange(mb.startTime, mb.endTime);
+                            var canComplete = mb.status === 'Booked' && mb.startTime <= nowMs;
+                            return el(
+                              'tr',
+                              { className: 'data-table__row' },
+                              el(
+                                'td',
+                                { className: 'data-table__cell data-table__cell--primary' },
+                                el('div', { className: 'skill-cell__title' }, mb.offerTitle),
+                                el(
+                                  'div',
+                                  { className: 'skill-cell__meta tabular' },
+                                  mb.id + ' · Learner: ' + mb.learnerName
+                                )
+                              ),
+                              el('td', { className: 'data-table__cell tabular cell-nowrap' }, mRange.fullLabel),
+                              el('td', { className: 'data-table__cell data-table__cell--num tabular' }, mb.credits + ' cr'),
+                              el(
+                                'td',
+                                { className: 'data-table__cell data-table__cell--action' },
+                                canComplete
+                                  ? el(
+                                      'button',
+                                      {
+                                        type: 'button',
+                                        className: 'btn btn--primary btn--sm',
+                                        onClick: function () {
+                                          handleMentorCompleteBooking(mb);
+                                        },
+                                      },
+                                      'Mark Completed'
+                                    )
+                                  : el(
+                                      'span',
+                                      {
+                                        className:
+                                          mb.status === 'Completed'
+                                            ? 'credit-positive'
+                                            : mb.status === 'Cancelled'
+                                              ? 'credit-negative'
+                                              : 'panel-meta',
+                                      },
+                                      mb.status === 'Booked'
+                                        ? 'Booked (' + Core.formatCountdown(mb.startTime, nowMs) + ')'
+                                        : mb.status
+                                    )
+                              )
+                            );
+                          })
+                        )
+                      )
+                    )
+                  );
 
             return el(
               'section',
@@ -5019,11 +7034,10 @@
                   el(
                     'p',
                     { className: 'section-desc' },
-                    'All booked peer sessions for ' +
-                      activeMember.name +
-                      ', including pre-seeded past-start, +5h, and +1h sessions ready for Stage 2 lifecycle actions.'
+                    'Track booked sessions, 2-hour cancellation refund previews, 7-day calendar schedule, single-time mentor reviews, and developed skills.'
                   )
-                )
+                ),
+                el('div', { className: 'section-actions' }, viewToggle)
               ),
               el(
                 'div',
@@ -5034,68 +7048,13 @@
                   'Concurrent Booked sessions',
                   'calendar'
                 ),
-                createStatBlock('Total Listed', String(myBookings.length), 'As learner or mentor', 'layers'),
-                createStatBlock('Wallet Balance', activeMember.credits + ' cr', activeMember.name, 'wallet'),
-                createStatBlock('Stage 2 Actions', 'Ready', 'Cancel, complete & review next', 'clock')
+                createStatBlock('Completed Sessions', String(completedCount), 'Ready for review & quiz', 'check'),
+                createStatBlock('Minutes Learned', totalLearnedMinutes + ' mins', 'Aggregated from completed sessions', 'clock'),
+                createStatBlock('Verified Badges', String(activeMember.badges.length), activeMember.xp + ' XP earned', 'award')
               ),
-              myBookings.length === 0
-                ? el(
-                    'div',
-                    { className: 'surface-panel empty-state' },
-                    el('h3', { className: 'empty-state__title' }, 'No sessions yet for ' + activeMember.name),
-                    el(
-                      'p',
-                      { className: 'empty-state__desc' },
-                      'Book any open time slot from the Skill Marketplace to see it tracked here immediately.'
-                    ),
-                    el(
-                      'div',
-                      { className: 'empty-state__actions' },
-                      el(
-                        'button',
-                        {
-                          type: 'button',
-                          className: 'btn btn--primary',
-                          onClick: function () {
-                            handleSwitchTab('marketplace');
-                          },
-                        },
-                        'Browse Skill Marketplace'
-                      )
-                    )
-                  )
-                : el(
-                    'div',
-                    { className: 'surface-panel' },
-                    el(
-                      'div',
-                      { className: 'surface-panel__header' },
-                      el('h3', { className: 'panel-title' }, 'Sessions Involving ' + activeMember.name),
-                      el('p', { className: 'panel-meta' }, 'Live bookings synced with localStorage')
-                    ),
-                    el(
-                      'div',
-                      { className: 'table-wrap' },
-                      el(
-                        'table',
-                        { className: 'data-table' },
-                        el(
-                          'thead',
-                          {},
-                          el(
-                            'tr',
-                            {},
-                            el('th', { scope: 'col' }, 'Session & Role'),
-                            el('th', { scope: 'col' }, 'Scheduled Window'),
-                            el('th', { scope: 'col' }, 'Window Status'),
-                            el('th', { scope: 'col', className: 'th--num' }, 'Credits'),
-                            el('th', { scope: 'col', className: 'th--num' }, 'Status')
-                          )
-                        ),
-                        el('tbody', {}, rows)
-                      )
-                    )
-                  )
+              primaryViewNode,
+              portfolioPanel,
+              mentorPanel
             );
           }
 
@@ -5105,8 +7064,16 @@
             var myOffers = state.offers.filter(function (o) {
               return o.mentorId === activeMember.id;
             });
-            var myMentoredBookings = state.bookings.filter(function (b) {
-              return b.mentorId === activeMember.id && b.status === 'Booked';
+            var myMentoredAll = state.bookings
+              .filter(function (b) {
+                return b.mentorId === activeMember.id;
+              })
+              .slice()
+              .sort(function (a, b) {
+                return a.startTime - b.startTime;
+              });
+            var myMentoredActive = myMentoredAll.filter(function (b) {
+              return b.status === 'Booked';
             });
 
             var openSlotCount = 0;
@@ -5150,6 +7117,55 @@
               );
             });
 
+            var incomingRows = myMentoredAll.map(function (b) {
+              var range = Core.formatSlotRange(b.startTime, b.endTime);
+              var canComplete = b.status === 'Booked' && b.startTime <= nowMs;
+              return el(
+                'tr',
+                { className: 'data-table__row' },
+                el(
+                  'td',
+                  { className: 'data-table__cell data-table__cell--primary' },
+                  el('div', { className: 'skill-cell__title' }, b.offerTitle),
+                  el(
+                    'div',
+                    { className: 'skill-cell__meta tabular' },
+                    b.id + ' · Learner: ' + b.learnerName
+                  )
+                ),
+                el('td', { className: 'data-table__cell tabular cell-nowrap' }, range.fullLabel),
+                el('td', { className: 'data-table__cell data-table__cell--num tabular' }, '+' + b.credits + ' cr'),
+                el(
+                  'td',
+                  { className: 'data-table__cell data-table__cell--action' },
+                  b.status === 'Booked'
+                    ? el(
+                        'button',
+                        {
+                          type: 'button',
+                          id: 'mentor-complete-btn-' + b.id,
+                          className: 'btn ' + (canComplete ? 'btn--primary' : 'btn--secondary') + ' btn--sm',
+                          disabled: !canComplete,
+                          onClick: function () {
+                            handleMentorCompleteBooking(b);
+                          },
+                        },
+                        canComplete
+                          ? 'Mark Completed (+' + b.credits + ' cr)'
+                          : 'Starts ' + Core.formatCountdown(b.startTime, nowMs)
+                      )
+                    : el(
+                        'span',
+                        {
+                          className:
+                            b.status === 'Completed' ? 'credit-positive' : 'credit-negative',
+                        },
+                        b.status
+                      )
+                )
+              );
+            });
+
             return el(
               'section',
               { className: 'tab-section', 'aria-labelledby': 'heading-mentor' },
@@ -5168,7 +7184,7 @@
                       activeMember.major +
                       ', ' +
                       activeMember.year +
-                      ') — Manage your listings and incoming student bookings. Offer publishing and completion actions plug in next.'
+                      ') — Manage your listings and mark past-start booked sessions completed to release escrow credits.'
                   )
                 )
               ),
@@ -5177,8 +7193,46 @@
                 { className: 'metric-strip', 'aria-label': 'Mentor desk summary' },
                 createStatBlock('Your Listings', String(myOffers.length), 'Published offers', 'layers'),
                 createStatBlock('Open Future Slots', String(openSlotCount), 'Across your listings', 'calendar'),
-                createStatBlock('Booked Learners', String(myMentoredBookings.length), 'Active sessions to teach', 'users'),
+                createStatBlock('Booked Learners', String(myMentoredActive.length), 'Active sessions to teach', 'users'),
                 createStatBlock('Current Balance', activeMember.credits + ' cr', 'Wallet total', 'wallet')
+              ),
+              el(
+                'div',
+                { className: 'surface-panel' },
+                el(
+                  'div',
+                  { className: 'surface-panel__header' },
+                  el('h3', { className: 'panel-title' }, 'Incoming Student Sessions'),
+                  el('p', { className: 'panel-meta' }, 'Past-start Booked sessions can be marked Completed to earn credits')
+                ),
+                myMentoredAll.length === 0
+                  ? el(
+                      'div',
+                      { className: 'empty-state' },
+                      el('h4', { className: 'empty-state__title' }, 'No incoming student bookings yet'),
+                      el('p', { className: 'empty-state__desc' }, 'When peers book one of your listings, their session appears here.')
+                    )
+                  : el(
+                      'div',
+                      { className: 'table-wrap' },
+                      el(
+                        'table',
+                        { className: 'data-table' },
+                        el(
+                          'thead',
+                          {},
+                          el(
+                            'tr',
+                            {},
+                            el('th', { scope: 'col' }, 'Session & Learner'),
+                            el('th', { scope: 'col' }, 'Scheduled Window'),
+                            el('th', { scope: 'col', className: 'th--num' }, 'Mentor Payout'),
+                            el('th', { scope: 'col', className: 'th--action' }, 'Completion Action')
+                          )
+                        ),
+                        el('tbody', {}, incomingRows)
+                      )
+                    )
               ),
               el(
                 'div',
@@ -5217,11 +7271,165 @@
 
           function renderQuizLeaderboardView() {
             var activeMember = Core.getActiveMember(state);
-            var ranked = state.members.slice().sort(function (a, b) {
-              return b.xp - a.xp || b.credits - a.credits;
+            var portfolio = Core.computeDevelopedSkillsPortfolio(state, activeMember.id);
+            var selectedCat = Core.QUIZ_BANK[quizState.selectedCategory]
+              ? quizState.selectedCategory
+              : Core.CATEGORIES[0];
+            var questions = Core.QUIZ_BANK[selectedCat] || [];
+
+            var answeredCount = 0;
+            for (var a = 0; a < questions.length; a++) {
+              if (typeof quizState.answers[a] === 'number') answeredCount += 1;
+            }
+
+            var categoryButtons = Core.CATEGORIES.map(function (cat) {
+              var isSelected = selectedCat === cat;
+              var hasBadge = (activeMember.badges || []).indexOf('Verified ' + cat) !== -1;
+              return el(
+                'button',
+                {
+                  type: 'button',
+                  id: 'quiz-cat-' + cat.toLowerCase(),
+                  className: 'wallet-filter-tab',
+                  'aria-selected': String(isSelected),
+                  onClick: function () {
+                    quizState.selectedCategory = cat;
+                    quizState.linkedBookingId = null;
+                    quizState.linkedSkillTitle = null;
+                    quizState.answers = [null, null, null, null, null];
+                    quizState.lastResult = null;
+                    renderCurrentTab();
+                  },
+                },
+                el('span', {}, cat),
+                hasBadge ? el('span', { className: 'wallet-filter-tab__count' }, '✓') : null
+              );
             });
 
-            var rows = ranked.map(function (m, idx) {
+            var learnedSkillQuickSelect =
+              portfolio.length === 0
+                ? null
+                : el(
+                    'div',
+                    { className: 'interest-editor' },
+                    el('span', { className: 'interest-editor__label' }, 'Learned Skills:'),
+                    portfolio.map(function (skill) {
+                      var isMatching = quizState.linkedSkillTitle === skill.title;
+                      return el(
+                        'button',
+                        {
+                          type: 'button',
+                          className: 'interest-btn',
+                          'aria-pressed': String(isMatching),
+                          onClick: function () {
+                            launchQuizFor(skill.category, null, skill.title);
+                          },
+                        },
+                        skill.title + ' (' + skill.category + ')'
+                      );
+                    })
+                  );
+
+            var quizResultNode = null;
+            if (quizState.lastResult && quizState.lastResult.category === selectedCat) {
+              var r = quizState.lastResult;
+              quizResultNode = el(
+                'div',
+                {
+                  className:
+                    'quiz-result-banner ' +
+                    (r.passed ? 'quiz-result-banner--pass' : 'quiz-result-banner--fail'),
+                  role: 'status',
+                  'data-testid': 'quiz-result-banner',
+                },
+                el(
+                  'strong',
+                  { className: 'tabular' },
+                  (r.passed ? 'Passed! ' : 'Score below 80% — ') +
+                    r.correctCount +
+                    ' / ' +
+                    r.totalQuestions +
+                    ' (' +
+                    r.percentage +
+                    '%)'
+                ),
+                el(
+                  'p',
+                  { className: 'modal-text' },
+                  r.passed
+                    ? (r.xpAwarded > 0 ? '+' + r.xpAwarded + ' XP awarded · ' : 'Practice passed · ') +
+                      (r.badgeNewlyAwarded
+                        ? 'Unlocked "' + r.badgeName + '" badge (now shown on your Marketplace offers).'
+                        : '"' + r.badgeName + '" badge active on your profile.') +
+                      ' Credit wallet balance & ledger unchanged.'
+                    : 'Score at least 80% (4/5 or 5/5) to earn +50 XP and the "' +
+                      r.badgeName +
+                      '" badge. Review the feedback below and try again.'
+                ),
+                el(
+                  'div',
+                  { className: 'modal-stack' },
+                  r.breakdown.map(function (item, idx) {
+                    return el(
+                      'div',
+                      { className: 'quiz-review-item' },
+                      el(
+                        'strong',
+                        { className: item.isCorrect ? 'credit-positive' : 'credit-negative' },
+                        'Q' + (idx + 1) + ': ' + (item.isCorrect ? 'Correct' : 'Incorrect')
+                      ),
+                      ' — ' + item.explanation
+                    );
+                  })
+                )
+              );
+            }
+
+            var questionCards = questions.map(function (q, qIdx) {
+              var currentVal = quizState.answers[qIdx];
+              return el(
+                'fieldset',
+                {
+                  className: 'quiz-question-card',
+                  'data-question-index': String(qIdx),
+                },
+                el(
+                  'legend',
+                  { className: 'quiz-question__prompt' },
+                  'Q' + (qIdx + 1) + '. ' + q.question
+                ),
+                el(
+                  'div',
+                  { className: 'quiz-options' },
+                  q.options.map(function (optText, optIdx) {
+                    var isChecked = currentVal === optIdx;
+                    return el(
+                      'label',
+                      {
+                        className: 'quiz-option' + (isChecked ? ' quiz-option--selected' : ''),
+                      },
+                      el('input', {
+                        type: 'radio',
+                        name: 'quiz-q-' + qIdx,
+                        value: String(optIdx),
+                        checked: isChecked,
+                        onChange: function () {
+                          quizState.answers[qIdx] = optIdx;
+                          renderCurrentTab();
+                        },
+                      }),
+                      el('span', {}, optText)
+                    );
+                  })
+                )
+              );
+            });
+
+            var ranked = state.members.slice().sort(function (a, b) {
+              return b.xp - a.xp || b.badges.length - a.badges.length || b.credits - a.credits;
+            });
+
+            var leaderboardRows = ranked.map(function (m, idx) {
               var isCurrent = m.id === activeMember.id;
               return el(
                 'tr',
@@ -5237,7 +7445,16 @@
                 el(
                   'td',
                   { className: 'data-table__cell' },
-                  m.badges.length > 0 ? m.badges.join(' · ') : 'No badges earned yet'
+                  m.badges.length > 0
+                    ? m.badges.map(function (badge, bi) {
+                        return el(
+                          'span',
+                          {},
+                          bi > 0 ? el('span', { className: 'sep', 'aria-hidden': 'true' }, '·') : null,
+                          el('span', { className: 'mentor-badge' }, '✓ ' + badge)
+                        );
+                      })
+                    : 'No badges earned yet'
                 ),
                 el('td', { className: 'data-table__cell data-table__cell--num tabular' }, m.xp + ' XP'),
                 el('td', { className: 'data-table__cell data-table__cell--num tabular' }, m.credits + ' cr')
@@ -5257,7 +7474,7 @@
                   el(
                     'p',
                     { className: 'section-desc' },
-                    'XP points, verified mentor badges, and peer skill quizzes scaffolded on the shared member schema for Stage 3.'
+                    'Pass any 5-question skill check with 80%+ (4/5 or 5/5) to earn +50 XP and a Verified Category Badge on your Marketplace profile—without touching your credit balance.'
                   )
                 )
               ),
@@ -5265,18 +7482,122 @@
                 'div',
                 { className: 'metric-strip', 'aria-label': 'Quiz and XP summary' },
                 createStatBlock('Your XP', activeMember.xp + ' XP', activeMember.name, 'award'),
-                createStatBlock('Verified Badges', String(activeMember.badges.length), 'Earned through sessions & quizzes', 'check'),
-                createStatBlock('Ranked Peers', String(state.members.length), 'Campus exchange cohort', 'users'),
-                createStatBlock('Barter Requests', String(state.barterRequests.length), 'Schema ready for Stage 4', 'layers')
+                createStatBlock(
+                  'Verified Badges',
+                  String(activeMember.badges.length) + ' / ' + Core.CATEGORIES.length,
+                  activeMember.badges.length > 0 ? activeMember.badges.join(', ') : 'Pass 80%+ to unlock',
+                  'check'
+                ),
+                createStatBlock('Pass Threshold', '80% (4/5)', '+50 XP & Verified Badge', 'layers'),
+                createStatBlock('Wallet Balance', activeMember.credits + ' cr', 'Never modified by quizzes', 'wallet')
               ),
               el(
                 'div',
-                { className: 'surface-panel' },
+                { className: 'surface-panel', 'data-testid': 'skill-quiz-panel' },
+                el(
+                  'div',
+                  { className: 'surface-panel__header' },
+                  el(
+                    'h3',
+                    { className: 'panel-title' },
+                    quizState.linkedSkillTitle
+                      ? 'Learning Check Quiz: ' + quizState.linkedSkillTitle + ' (' + selectedCat + ')'
+                      : selectedCat + ' Verification Quiz (5 Questions)'
+                  ),
+                  el(
+                    'p',
+                    { className: 'panel-meta tabular' },
+                    answeredCount + ' / ' + questions.length + ' answered · Target: 4/5 (80%)'
+                  )
+                ),
+                el(
+                  'div',
+                  { className: 'quiz-selector-bar' },
+                  el(
+                    'div',
+                    { className: 'wallet-filter-tabs', role: 'tablist', 'aria-label': 'Select quiz category' },
+                    categoryButtons
+                  ),
+                  learnedSkillQuickSelect
+                ),
+                el(
+                  'form',
+                  {
+                    className: 'quiz-body',
+                    onSubmit: function (e) {
+                      e.preventDefault();
+                      var res = Core.submitSkillQuiz(
+                        state,
+                        activeMember.id,
+                        selectedCat,
+                        quizState.answers,
+                        quizState.linkedBookingId
+                      );
+                      if (!res.ok) {
+                        toast.show({
+                          title: 'Answer all questions',
+                          message: res.message,
+                          tone: 'error',
+                        });
+                        return;
+                      }
+                      state = res.state;
+                      quizState.lastResult = res;
+                      renderShell();
+                      renderCurrentTab();
+                      toast.show({
+                        title: res.passed
+                          ? 'Quiz passed (' + res.percentage + '%)'
+                          : 'Quiz scored ' + res.percentage + '%',
+                        message: res.passed
+                          ? (res.xpAwarded > 0 ? '+' + res.xpAwarded + ' XP and ' : '') +
+                            '"' +
+                            res.badgeName +
+                            '" badge active on your profile.'
+                          : 'Score 80%+ (4/5) to earn +50 XP and the ' + res.badgeName + ' badge.',
+                        tone: res.passed ? 'success' : 'info',
+                      });
+                    },
+                  },
+                  quizResultNode,
+                  questionCards,
+                  el(
+                    'div',
+                    { className: 'session-card__actions' },
+                    el(
+                      'button',
+                      {
+                        type: 'submit',
+                        id: 'submit-quiz-btn',
+                        className: 'btn btn--primary',
+                      },
+                      'Submit ' + selectedCat + ' Quiz'
+                    ),
+                    el(
+                      'button',
+                      {
+                        type: 'button',
+                        id: 'reset-quiz-btn',
+                        className: 'btn btn--secondary',
+                        onClick: function () {
+                          quizState.answers = [null, null, null, null, null];
+                          quizState.lastResult = null;
+                          renderCurrentTab();
+                        },
+                      },
+                      'Clear Answers'
+                    )
+                  )
+                )
+              ),
+              el(
+                'div',
+                { className: 'surface-panel', 'data-testid': 'xp-leaderboard-panel' },
                 el(
                   'div',
                   { className: 'surface-panel__header' },
                   el('h3', { className: 'panel-title' }, 'Campus XP & Badge Standings'),
-                  el('p', { className: 'panel-meta' }, 'Updates automatically as members complete sessions & quizzes')
+                  el('p', { className: 'panel-meta' }, 'Ranked live by XP points and verified skill badges')
                 ),
                 el(
                   'div',
@@ -5297,7 +7618,7 @@
                         el('th', { scope: 'col', className: 'th--num' }, 'Credits')
                       )
                     ),
-                    el('tbody', {}, rows)
+                    el('tbody', {}, leaderboardRows)
                   )
                 )
               )
@@ -5423,6 +7744,15 @@
                     filters.level = 'ALL';
                     filters.sortBy = 'rating-desc';
                     walletFilter = 'ALL';
+                    sessionsViewMode = 'list';
+                    reviewDrafts = {};
+                    quizState = {
+                      selectedCategory: 'Programming',
+                      linkedBookingId: null,
+                      linkedSkillTitle: null,
+                      answers: [null, null, null, null, null],
+                      lastResult: null,
+                    };
                     state = Core.resetDemoState();
                     ctx.close();
                     renderShell();
