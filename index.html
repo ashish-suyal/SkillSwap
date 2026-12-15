@@ -1,0 +1,5453 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SkillSwap — Peer Skill Exchange &amp; Time-Credit Platform (Roll No: 2601030027)</title>
+    <meta
+      name="description"
+      content="SkillSwap Stage 1 peer skill exchange and time-credit platform. Pure single-file HTML5, CSS3, and Vanilla JavaScript. Student Roll Number: 2601030027."
+    />
+    <meta property="og:title" content="SkillSwap — Peer Skill Exchange &amp; Time-Credit Platform" />
+    <meta
+      property="og:description"
+      content="Peer skill exchange and time-credit platform with localStorage persistence. Roll No: 2601030027."
+    />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <script>
+      (function () {
+        try {
+          var savedTheme = window.localStorage.getItem('skillswap_theme_v1');
+          if (savedTheme === 'dark' || savedTheme === 'light') {
+            document.documentElement.dataset.theme = savedTheme;
+            document.documentElement.classList.toggle('dark', savedTheme === 'dark');
+          }
+        } catch (e) {}
+      })();
+    </script>
+    <style>
+      /* ==========================================================================
+         SkillSwap — Single-File Pure CSS3 Dual-Theme Design System
+         Light Mode: Editorial Crisp White (#FFFFFF) & Royal Violet (#7C3AED)
+         Dark Mode:  High-Contrast Obsidian (#0A0A0A) & Fiery Orange (#F36100)
+         Shared Semantics: Emerald (#10B981) · Amber (#F59E0B) · Crimson (#EF4444)
+         ========================================================================== */
+
+      :root,
+      html[data-theme='light'] {
+        --font-display: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+        --font-body: 'DM Sans', system-ui, -apple-system, sans-serif;
+        --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+        --bg-canvas: #ffffff;
+        --bg-surface: #f8f9fa;
+        --bg-surface-elevated: #ffffff;
+        --bg-surface-subtle: #f3f4f6;
+        --bg-row-hover: #f3f4f6;
+        --bg-row-highlight: #f5f3ff;
+
+        --border-subtle: #e5e7eb;
+        --border-strong: #d1d5db;
+        --border-hover: #7c3aed;
+
+        --text-primary: #111827;
+        --text-secondary: #4b5563;
+        --text-muted: #6b7280;
+
+        --accent: #7c3aed;
+        --accent-hover: #6d28d9;
+        --accent-text: #7c3aed;
+        --accent-contrast: #ffffff;
+        --accent-soft: #f5f3ff;
+
+        --icon-circle-bg: #f3f4f6;
+        --icon-circle-stroke: #7c3aed;
+
+        --semantic-emerald: #10b981;
+        --semantic-emerald-text: #047857;
+        --semantic-emerald-bg: rgba(16, 185, 129, 0.08);
+        --semantic-amber: #f59e0b;
+        --semantic-amber-text: #b45309;
+        --semantic-amber-bg: rgba(245, 158, 11, 0.1);
+        --semantic-crimson: #ef4444;
+        --semantic-crimson-hover: #dc2626;
+        --semantic-crimson-text: #dc2626;
+        --semantic-crimson-bg: rgba(239, 68, 68, 0.08);
+        --semantic-crimson-contrast: #ffffff;
+
+        --focus-ring: rgba(124, 58, 237, 0.28);
+        --backdrop-scrim: rgba(17, 24, 39, 0.52);
+        --shadow-overlay: 0 20px 44px -14px rgba(17, 24, 39, 0.22);
+
+        --radius-sm: 6px;
+        --radius-md: 10px;
+        --radius-lg: 14px;
+        --ease-settle: cubic-bezier(0.16, 1, 0.3, 1);
+        --container-max: 1280px;
+      }
+
+      html[data-theme='dark'],
+      html.dark {
+        --bg-canvas: #0a0a0a;
+        --bg-surface: #151515;
+        --bg-surface-elevated: #151515;
+        --bg-surface-subtle: #1c1c1c;
+        --bg-row-hover: #1c1c1c;
+        --bg-row-highlight: rgba(243, 97, 0, 0.12);
+
+        --border-subtle: #262626;
+        --border-strong: #363636;
+        --border-hover: #f36100;
+
+        --text-primary: #ffffff;
+        --text-secondary: #d4d4d8;
+        --text-muted: #a1a1aa;
+
+        --accent: #f36100;
+        --accent-hover: #ea580c;
+        --accent-text: #f36100;
+        --accent-contrast: #0a0a0a;
+        --accent-soft: rgba(243, 97, 0, 0.14);
+
+        --icon-circle-bg: #1c1c1c;
+        --icon-circle-stroke: #f36100;
+
+        --semantic-emerald: #10b981;
+        --semantic-emerald-text: #10b981;
+        --semantic-emerald-bg: rgba(16, 185, 129, 0.12);
+        --semantic-amber: #f59e0b;
+        --semantic-amber-text: #f59e0b;
+        --semantic-amber-bg: rgba(245, 158, 11, 0.14);
+        --semantic-crimson: #ef4444;
+        --semantic-crimson-hover: #dc2626;
+        --semantic-crimson-text: #ef4444;
+        --semantic-crimson-bg: rgba(239, 68, 68, 0.14);
+        --semantic-crimson-contrast: #ffffff;
+
+        --focus-ring: rgba(243, 97, 0, 0.38);
+        --backdrop-scrim: rgba(0, 0, 0, 0.78);
+        --shadow-overlay: 0 24px 52px -12px rgba(0, 0, 0, 0.72);
+      }
+
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+
+      html {
+        font-size: 16px;
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+      }
+
+      body {
+        margin: 0;
+        font-family: var(--font-body);
+        font-size: 0.9375rem;
+        line-height: 1.55;
+        color: var(--text-primary);
+        background-color: var(--bg-canvas);
+        overflow-x: clip;
+        transition: background-color 180ms var(--ease-settle), color 180ms var(--ease-settle);
+      }
+
+      html[data-theme='dark'] body {
+        letter-spacing: 0.01em;
+      }
+
+      body.modal-open {
+        overflow: hidden;
+      }
+
+      h1,
+      h2,
+      h3,
+      h4 {
+        margin: 0;
+        font-family: var(--font-display);
+        color: var(--text-primary);
+        text-wrap: balance;
+      }
+
+      html[data-theme='dark'] h1,
+      html[data-theme='dark'] h2,
+      html[data-theme='dark'] h3,
+      html[data-theme='dark'] .section-title,
+      html[data-theme='dark'] .panel-title {
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+      }
+
+      p {
+        margin: 0;
+      }
+
+      button,
+      select,
+      input {
+        font: inherit;
+        color: inherit;
+      }
+
+      :focus-visible {
+        outline: 2px solid var(--accent);
+        outline-offset: 2px;
+        box-shadow: 0 0 0 4px var(--focus-ring);
+      }
+
+      .sr-only {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        padding: 0;
+        margin: -1px;
+        overflow: hidden;
+        clip: rect(0, 0, 0, 0);
+        white-space: nowrap;
+        border: 0;
+      }
+
+      [hidden],
+      .is-hidden {
+        display: none !important;
+      }
+
+      .tabular {
+        font-variant-numeric: tabular-nums;
+      }
+
+      .mono-inline {
+        font-family: var(--font-mono);
+        font-size: 0.875em;
+        font-variant-numeric: tabular-nums;
+      }
+
+      .sep {
+        margin: 0 0.42rem;
+        color: var(--text-muted);
+      }
+
+      /* Circular Themed Icon Containers */
+      .icon-circle {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 32px;
+        height: 32px;
+        border-radius: 9999px;
+        background-color: var(--icon-circle-bg);
+        color: var(--icon-circle-stroke);
+        border: 1px solid var(--border-subtle);
+        flex-shrink: 0;
+        transition: background-color 160ms var(--ease-settle), border-color 160ms var(--ease-settle),
+          color 160ms var(--ease-settle);
+      }
+
+      .icon-circle--sm {
+        width: 24px;
+        height: 24px;
+      }
+
+      /* Shell & Containers */
+      .app-shell {
+        min-height: 100dvh;
+        display: flex;
+        flex-direction: column;
+      }
+
+      .container {
+        width: min(var(--container-max), calc(100% - 2rem));
+        margin-inline: auto;
+      }
+
+      /* ==========================================================================
+         Persistent Top Navigation (2-Tier Clean Utility + 5-Tab Rail)
+         ========================================================================== */
+      .top-nav {
+        background-color: var(--bg-canvas);
+        border-bottom: 1px solid var(--border-subtle);
+        z-index: 30;
+        transition: background-color 180ms var(--ease-settle), border-color 180ms var(--ease-settle);
+      }
+
+      @media (min-width: 960px) {
+        .top-nav {
+          position: sticky;
+          top: 0;
+        }
+      }
+
+      .top-nav__bar {
+        width: min(var(--container-max), calc(100% - 2rem));
+        margin-inline: auto;
+        min-height: 60px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+        padding: 0.5rem 0;
+      }
+
+      .brand-group {
+        display: flex;
+        align-items: center;
+        gap: 0.7rem;
+        flex-shrink: 0;
+      }
+
+      .brand-mark {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.6rem;
+        text-decoration: none;
+        color: var(--text-primary);
+        white-space: nowrap;
+        flex-shrink: 0;
+        border-radius: var(--radius-sm);
+      }
+
+      .brand-mark__bg {
+        color: var(--accent);
+      }
+
+      .brand-mark__stroke {
+        color: var(--accent-contrast);
+      }
+
+      .brand-mark__name {
+        font-family: var(--font-display);
+        font-weight: 800;
+        font-size: 1.125rem;
+        letter-spacing: -0.02em;
+      }
+
+      html[data-theme='dark'] .brand-mark__name {
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+      }
+
+      .brand-divider {
+        width: 1px;
+        height: 18px;
+        background-color: var(--border-strong);
+        flex-shrink: 0;
+      }
+
+      .roll-number {
+        font-family: var(--font-mono);
+        font-size: 0.8125rem;
+        font-weight: 600;
+        color: var(--text-secondary);
+        white-space: nowrap;
+        flex-shrink: 0;
+        font-variant-numeric: tabular-nums;
+      }
+
+      .nav-utilities {
+        display: flex;
+        align-items: center;
+        gap: 0.55rem;
+        flex-shrink: 0;
+      }
+
+      .member-switcher {
+        position: relative;
+      }
+
+      .member-select {
+        appearance: none;
+        background-color: var(--bg-surface);
+        border: 1px solid var(--border-subtle);
+        border-radius: var(--radius-sm);
+        color: var(--text-primary);
+        font-size: 0.8125rem;
+        font-weight: 600;
+        font-variant-numeric: tabular-nums;
+        height: 40px;
+        padding: 0 2.1rem 0 0.8rem;
+        cursor: pointer;
+        white-space: nowrap;
+        min-width: 280px;
+        max-width: 340px;
+        text-overflow: ellipsis;
+        background-image: linear-gradient(45deg, transparent 50%, var(--text-muted) 50%),
+          linear-gradient(135deg, var(--text-muted) 50%, transparent 50%);
+        background-position: calc(100% - 14px) 17px, calc(100% - 9px) 17px;
+        background-size: 5px 5px, 5px 5px;
+        background-repeat: no-repeat;
+        transition: border-color 150ms var(--ease-settle), background-color 150ms var(--ease-settle);
+      }
+
+      .member-select:hover {
+        border-color: var(--border-hover);
+      }
+
+      .member-select option {
+        background-color: var(--bg-surface);
+        color: var(--text-primary);
+      }
+
+      /* 5-Tab Navigation Rail */
+      .top-nav__tabs-rail {
+        border-top: 1px solid var(--border-subtle);
+        background-color: var(--bg-canvas);
+      }
+
+      .nav-tabs {
+        width: min(var(--container-max), calc(100% - 2rem));
+        margin-inline: auto;
+        display: flex;
+        align-items: stretch;
+        gap: 0.4rem;
+        height: 46px;
+        overflow-x: auto;
+        scrollbar-width: none;
+      }
+
+      .nav-tabs::-webkit-scrollbar {
+        display: none;
+      }
+
+      .nav-tab {
+        position: relative;
+        display: inline-flex;
+        align-items: center;
+        padding: 0 0.9rem;
+        background: transparent;
+        border: 0;
+        cursor: pointer;
+        font-family: var(--font-display);
+        font-size: 0.72rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.12em;
+        color: var(--text-secondary);
+        white-space: nowrap;
+        flex-shrink: 0;
+        transition: color 150ms var(--ease-settle);
+      }
+
+      .nav-tab:first-child {
+        padding-left: 0;
+      }
+
+      .nav-tab::after {
+        content: '';
+        position: absolute;
+        left: 0.9rem;
+        right: 0.9rem;
+        bottom: 0;
+        height: 2px;
+        background-color: transparent;
+        transform: scaleX(0);
+        transition: transform 160ms var(--ease-settle), background-color 160ms var(--ease-settle);
+      }
+
+      .nav-tab:first-child::after {
+        left: 0;
+      }
+
+      .nav-tab:hover {
+        color: var(--text-primary);
+      }
+
+      .nav-tab:hover::after {
+        background-color: var(--border-hover);
+        transform: scaleX(1);
+      }
+
+      .nav-tab--active,
+      .nav-tab[aria-selected='true'] {
+        color: var(--accent-text);
+      }
+
+      .nav-tab--active::after,
+      .nav-tab[aria-selected='true']::after {
+        background-color: var(--accent);
+        transform: scaleX(1);
+      }
+
+      /* Buttons */
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.45rem;
+        height: 40px;
+        padding: 0 0.95rem;
+        border-radius: var(--radius-sm);
+        border: 1px solid transparent;
+        font-size: 0.8125rem;
+        font-weight: 600;
+        line-height: 1;
+        white-space: nowrap;
+        flex-shrink: 0;
+        cursor: pointer;
+        transition: background-color 150ms var(--ease-settle), border-color 150ms var(--ease-settle),
+          color 150ms var(--ease-settle), transform 120ms var(--ease-settle);
+      }
+
+      .btn:active:not(:disabled) {
+        transform: translateY(1px);
+      }
+
+      .btn:disabled {
+        opacity: 0.52;
+        cursor: not-allowed;
+      }
+
+      .btn--sm {
+        height: 36px;
+        padding: 0 0.8rem;
+        font-size: 0.8125rem;
+      }
+
+      .btn--primary {
+        background-color: var(--accent);
+        color: var(--accent-contrast);
+        font-weight: 700;
+      }
+
+      .btn--primary:hover:not(:disabled) {
+        background-color: var(--accent-hover);
+      }
+
+      .btn--secondary {
+        background-color: var(--bg-surface-elevated);
+        border-color: var(--border-subtle);
+        color: var(--text-primary);
+      }
+
+      .btn--secondary:hover:not(:disabled) {
+        border-color: var(--border-hover);
+        color: var(--accent-text);
+      }
+
+      .btn--ghost {
+        background-color: transparent;
+        border-color: var(--border-subtle);
+        color: var(--text-secondary);
+      }
+
+      .btn--ghost:hover:not(:disabled) {
+        background-color: var(--bg-surface);
+        border-color: var(--border-hover);
+        color: var(--text-primary);
+      }
+
+      .btn--danger {
+        background-color: var(--semantic-crimson);
+        color: var(--semantic-crimson-contrast);
+        font-weight: 700;
+      }
+
+      .btn--danger:hover:not(:disabled) {
+        background-color: var(--semantic-crimson-hover);
+      }
+
+      .btn--icon {
+        background-color: var(--bg-surface);
+        border-color: var(--border-subtle);
+        color: var(--text-primary);
+        padding: 0 0.7rem 0 0.45rem;
+      }
+
+      .btn--icon:hover {
+        border-color: var(--border-hover);
+      }
+
+      .theme-toggle-text {
+        font-family: var(--font-display);
+        font-size: 0.72rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+      }
+
+      /* ==========================================================================
+         Landing Hero Banner
+         ========================================================================== */
+      .page-banner {
+        background-color: var(--bg-surface);
+        border-bottom: 1px solid var(--border-subtle);
+        padding: 1.6rem 0;
+        transition: background-color 180ms var(--ease-settle), border-color 180ms var(--ease-settle);
+      }
+
+      .page-banner__inner {
+        display: flex;
+        align-items: flex-end;
+        justify-content: space-between;
+        gap: 1.5rem;
+        flex-wrap: wrap;
+      }
+
+      .page-banner__title {
+        font-size: clamp(2rem, 3.2vw, 2.75rem);
+        font-weight: 800;
+        letter-spacing: -0.035em;
+        line-height: 1.08;
+      }
+
+      html[data-theme='dark'] .page-banner__title {
+        letter-spacing: 0.05em;
+      }
+
+      .hero-accent {
+        color: var(--accent-text);
+      }
+
+      .page-banner__subtitle {
+        margin-top: 0.45rem;
+        font-size: 0.9375rem;
+        color: var(--text-secondary);
+      }
+
+      .page-banner__subtitle strong {
+        color: var(--text-primary);
+      }
+
+      .member-summary {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-end;
+        gap: 0.2rem;
+      }
+
+      .member-summary__line {
+        display: flex;
+        align-items: baseline;
+        gap: 0.5rem;
+      }
+
+      .member-summary__label {
+        font-size: 0.72rem;
+        color: var(--text-muted);
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+      }
+
+      .member-summary__name {
+        font-family: var(--font-display);
+        font-size: 1.05rem;
+        font-weight: 700;
+        color: var(--text-primary);
+      }
+
+      .member-summary__meta {
+        font-size: 0.8125rem;
+        color: var(--text-secondary);
+        font-variant-numeric: tabular-nums;
+      }
+
+      /* ==========================================================================
+         Main Workspace & Sections
+         ========================================================================== */
+      .main-content {
+        flex: 1;
+        padding: 2rem 0 3.75rem;
+      }
+
+      .main-content:focus {
+        outline: none;
+      }
+
+      .tab-section {
+        display: flex;
+        flex-direction: column;
+        gap: 1.75rem;
+      }
+
+      .section-header {
+        display: flex;
+        align-items: flex-end;
+        justify-content: space-between;
+        gap: 1rem;
+        flex-wrap: wrap;
+      }
+
+      .section-title {
+        font-size: 1.4rem;
+        font-weight: 800;
+        letter-spacing: -0.025em;
+      }
+
+      .section-desc {
+        margin-top: 0.3rem;
+        max-width: 74ch;
+        color: var(--text-secondary);
+        font-size: 0.9375rem;
+      }
+
+      /* 4-Column Summary Metric Strip */
+      .metric-strip {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 1rem;
+      }
+
+      .metric-cell {
+        display: flex;
+        flex-direction: column;
+        gap: 0.35rem;
+        padding: 1.15rem 1.25rem;
+        background-color: var(--bg-surface);
+        border: 1px solid var(--border-subtle);
+        border-radius: var(--radius-md);
+        transition: border-color 160ms var(--ease-settle), background-color 160ms var(--ease-settle);
+      }
+
+      .metric-cell:hover {
+        border-color: var(--border-hover);
+      }
+
+      .metric-cell__top {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.5rem;
+      }
+
+      .metric-cell__label {
+        font-size: 0.78125rem;
+        color: var(--text-secondary);
+        font-weight: 600;
+      }
+
+      .metric-cell__value {
+        font-family: var(--font-display);
+        font-size: 1.625rem;
+        font-weight: 800;
+        letter-spacing: -0.02em;
+        word-spacing: 0.08em;
+        color: var(--text-primary);
+        line-height: 1.15;
+        margin-top: 0.1rem;
+      }
+
+      .metric-cell__sub {
+        font-size: 0.8125rem;
+        color: var(--text-muted);
+      }
+
+      /* ==========================================================================
+         Recommended For You Strip & Editable Interest Controls
+         ========================================================================== */
+      .rec-strip {
+        background-color: var(--bg-surface);
+        border: 1px solid var(--border-subtle);
+        border-radius: var(--radius-md);
+        padding: 1.25rem;
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
+        transition: border-color 160ms var(--ease-settle);
+      }
+
+      .rec-strip__header {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 1rem;
+        flex-wrap: wrap;
+      }
+
+      .rec-strip__title-group {
+        display: flex;
+        flex-direction: column;
+        gap: 0.2rem;
+      }
+
+      .interest-editor {
+        display: flex;
+        align-items: center;
+        gap: 0.4rem;
+        flex-wrap: wrap;
+      }
+
+      .interest-editor__label {
+        font-size: 0.75rem;
+        font-weight: 600;
+        color: var(--text-muted);
+        margin-right: 0.25rem;
+      }
+
+      .interest-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.3rem;
+        height: 32px;
+        padding: 0 0.7rem;
+        border-radius: var(--radius-sm);
+        border: 1px solid var(--border-subtle);
+        background-color: var(--bg-surface-elevated);
+        color: var(--text-secondary);
+        font-size: 0.78125rem;
+        font-weight: 600;
+        cursor: pointer;
+        white-space: nowrap;
+        transition: background-color 140ms var(--ease-settle), border-color 140ms var(--ease-settle),
+          color 140ms var(--ease-settle);
+      }
+
+      .interest-btn:hover {
+        border-color: var(--border-hover);
+        color: var(--text-primary);
+      }
+
+      .interest-btn[aria-pressed='true'] {
+        background-color: var(--accent);
+        border-color: var(--accent);
+        color: var(--accent-contrast);
+      }
+
+      .rec-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 1rem;
+      }
+
+      .rec-card {
+        background-color: var(--bg-surface-elevated);
+        border: 1px solid var(--border-subtle);
+        border-radius: var(--radius-md);
+        padding: 1rem 1.1rem;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        gap: 0.75rem;
+        transition: border-color 150ms var(--ease-settle);
+      }
+
+      .rec-card:hover {
+        border-color: var(--border-hover);
+      }
+
+      .rec-card__reason {
+        font-size: 0.75rem;
+        font-weight: 700;
+        color: var(--accent-text);
+      }
+
+      .rec-card__title {
+        font-family: var(--font-display);
+        font-size: 0.975rem;
+        font-weight: 700;
+        color: var(--text-primary);
+        margin-top: 0.2rem;
+      }
+
+      .rec-card__meta {
+        margin-top: 0.25rem;
+        font-size: 0.8125rem;
+        color: var(--text-secondary);
+      }
+
+      .rec-card__footer {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.75rem;
+        padding-top: 0.7rem;
+        border-top: 1px solid var(--border-subtle);
+        font-size: 0.8125rem;
+      }
+
+      .rec-empty {
+        padding: 1.25rem;
+        border: 1px dashed var(--border-strong);
+        border-radius: var(--radius-sm);
+        color: var(--text-secondary);
+        font-size: 0.875rem;
+      }
+
+      /* ==========================================================================
+         Marketplace Controls Toolbar (Search + Dual Filters + Sort)
+         ========================================================================== */
+      .controls-bar {
+        display: grid;
+        grid-template-columns: 1.6fr 1fr 1fr 1.1fr auto;
+        gap: 0.75rem;
+        align-items: end;
+        background-color: var(--bg-surface);
+        border: 1px solid var(--border-subtle);
+        border-radius: var(--radius-md);
+        padding: 1rem 1.15rem;
+      }
+
+      .field-group {
+        display: flex;
+        flex-direction: column;
+        gap: 0.3rem;
+        min-width: 0;
+      }
+
+      .field-label {
+        font-size: 0.72rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        color: var(--text-muted);
+      }
+
+      .text-input,
+      .select-input {
+        width: 100%;
+        height: 40px;
+        padding: 0 0.75rem;
+        background-color: var(--bg-surface-elevated);
+        border: 1px solid var(--border-subtle);
+        border-radius: var(--radius-sm);
+        color: var(--text-primary);
+        font-size: 0.875rem;
+        transition: border-color 140ms var(--ease-settle);
+      }
+
+      .text-input::placeholder {
+        color: var(--text-muted);
+      }
+
+      .text-input:hover,
+      .select-input:hover {
+        border-color: var(--border-hover);
+      }
+
+      .select-input option {
+        background-color: var(--bg-surface);
+        color: var(--text-primary);
+      }
+
+      .results-bar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+        flex-wrap: wrap;
+        font-size: 0.875rem;
+        color: var(--text-secondary);
+      }
+
+      /* ==========================================================================
+         Skill Offer Cards Grid (14 Offers)
+         ========================================================================== */
+      .offers-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 1.15rem;
+      }
+
+      .offer-card {
+        background-color: var(--bg-surface);
+        border: 1px solid var(--border-subtle);
+        border-radius: var(--radius-md);
+        padding: 1.25rem;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        gap: 1rem;
+        transition: border-color 160ms var(--ease-settle), background-color 160ms var(--ease-settle);
+      }
+
+      .offer-card:hover {
+        border-color: var(--border-hover);
+      }
+
+      .offer-card--full {
+        opacity: 0.86;
+      }
+
+      .offer-card__top {
+        display: flex;
+        flex-direction: column;
+        gap: 0.45rem;
+      }
+
+      .offer-card__kicker {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.75rem;
+        font-size: 0.78125rem;
+        color: var(--text-muted);
+        flex-wrap: wrap;
+      }
+
+      .offer-card__title {
+        font-size: 1.075rem;
+        font-weight: 700;
+        line-height: 1.3;
+      }
+
+      .offer-card__mentor {
+        font-size: 0.875rem;
+        color: var(--text-secondary);
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 0.3rem;
+      }
+
+      .mentor-name {
+        font-weight: 600;
+        color: var(--text-primary);
+      }
+
+      .mentor-badge {
+        font-size: 0.75rem;
+        font-weight: 700;
+        color: var(--accent-text);
+      }
+
+      .offer-card__desc {
+        font-size: 0.875rem;
+        color: var(--text-secondary);
+      }
+
+      .offer-card__review {
+        padding-top: 0.7rem;
+        border-top: 1px solid var(--border-subtle);
+        font-size: 0.8125rem;
+        color: var(--text-secondary);
+      }
+
+      .offer-card__review-quote {
+        font-style: italic;
+        color: var(--text-secondary);
+      }
+
+      .offer-card__review-by {
+        margin-top: 0.2rem;
+        font-size: 0.75rem;
+        color: var(--text-muted);
+      }
+
+      .offer-card__footer {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+        padding-top: 0.85rem;
+        border-top: 1px solid var(--border-subtle);
+        flex-wrap: wrap;
+      }
+
+      .offer-card__stats {
+        display: flex;
+        align-items: baseline;
+        gap: 0.35rem;
+        flex-wrap: wrap;
+        font-size: 0.84375rem;
+      }
+
+      .cost-strong {
+        font-family: var(--font-display);
+        font-size: 1rem;
+        font-weight: 800;
+        color: var(--text-primary);
+        font-variant-numeric: tabular-nums;
+      }
+
+      .slot-count-open {
+        color: var(--semantic-emerald-text);
+        font-weight: 700;
+      }
+
+      .slot-count-full {
+        color: var(--semantic-crimson-text);
+        font-weight: 700;
+      }
+
+      /* ==========================================================================
+         Data Panels, Tables & Reconciliation Bar
+         ========================================================================== */
+      .surface-panel {
+        background-color: var(--bg-surface);
+        border: 1px solid var(--border-subtle);
+        border-radius: var(--radius-md);
+        overflow: hidden;
+        transition: border-color 160ms var(--ease-settle);
+      }
+
+      html[data-theme='dark'] .surface-panel:hover {
+        border-color: var(--border-hover);
+      }
+
+      .surface-panel__header {
+        padding: 1.15rem 1.25rem;
+        border-bottom: 1px solid var(--border-subtle);
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 1rem;
+        flex-wrap: wrap;
+      }
+
+      .panel-title {
+        font-size: 1rem;
+        font-weight: 700;
+      }
+
+      .panel-meta {
+        font-size: 0.8125rem;
+        color: var(--text-muted);
+      }
+
+      .reconcile-bar,
+      .audit-banner {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.9rem 1.25rem;
+        flex-wrap: wrap;
+        padding: 0.95rem 1.25rem;
+        background-color: var(--bg-surface);
+        border: 1px solid var(--border-subtle);
+        border-radius: var(--radius-md);
+        font-size: 0.875rem;
+        transition: border-color 160ms var(--ease-settle), background-color 160ms var(--ease-settle);
+      }
+
+      .audit-banner--verified {
+        border-color: var(--semantic-emerald);
+        background-color: var(--semantic-emerald-bg);
+      }
+
+      .audit-banner--mismatch {
+        border-color: var(--semantic-crimson);
+        background-color: var(--semantic-crimson-bg);
+      }
+
+      .audit-banner__main {
+        display: flex;
+        align-items: center;
+        gap: 0.7rem;
+        min-width: 0;
+        flex: 1 1 auto;
+      }
+
+      .audit-banner__icon {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 28px;
+        height: 28px;
+        border-radius: 9999px;
+        flex-shrink: 0;
+        background-color: var(--bg-surface-elevated);
+        border: 1px solid var(--border-subtle);
+      }
+
+      .audit-banner--verified .audit-banner__icon {
+        color: var(--semantic-emerald-text);
+        border-color: var(--semantic-emerald);
+      }
+
+      .audit-banner--mismatch .audit-banner__icon {
+        color: var(--semantic-crimson-text);
+        border-color: var(--semantic-crimson);
+      }
+
+      .reconcile-formula,
+      .audit-banner__formula {
+        font-family: var(--font-mono);
+        font-size: 0.84375rem;
+        font-weight: 600;
+        color: var(--text-primary);
+        font-variant-numeric: tabular-nums;
+      }
+
+      .audit-banner__status {
+        font-family: var(--font-display);
+        font-size: 0.72rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        white-space: nowrap;
+        flex-shrink: 0;
+      }
+
+      /* Wallet Ledger Toolbar & Filter Tabs */
+      .wallet-toolbar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.85rem;
+        flex-wrap: wrap;
+        padding: 0.9rem 1.25rem;
+        border-bottom: 1px solid var(--border-subtle);
+        background-color: var(--bg-surface);
+      }
+
+      .wallet-filter-tabs {
+        display: flex;
+        align-items: center;
+        gap: 0.35rem;
+        flex-wrap: wrap;
+      }
+
+      .wallet-filter-tab {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.4rem;
+        height: 36px;
+        padding: 0 0.8rem;
+        border-radius: var(--radius-sm);
+        border: 1px solid var(--border-subtle);
+        background-color: var(--bg-surface-elevated);
+        color: var(--text-secondary);
+        font-size: 0.8125rem;
+        font-weight: 600;
+        cursor: pointer;
+        white-space: nowrap;
+        flex-shrink: 0;
+        transition: background-color 140ms var(--ease-settle), border-color 140ms var(--ease-settle),
+          color 140ms var(--ease-settle);
+      }
+
+      .wallet-filter-tab:hover {
+        border-color: var(--border-hover);
+        color: var(--text-primary);
+      }
+
+      .wallet-filter-tab[aria-selected='true'] {
+        background-color: var(--accent);
+        border-color: var(--accent);
+        color: var(--accent-contrast);
+      }
+
+      .wallet-filter-tab__count {
+        font-family: var(--font-mono);
+        font-size: 0.75rem;
+        opacity: 0.85;
+        font-variant-numeric: tabular-nums;
+      }
+
+      /* Semantic Ledger Type Badges (Booking / Refund / Earning) */
+      .tx-badge {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: 0.22rem 0.55rem;
+        border-radius: 4px;
+        border: 1px solid transparent;
+        font-family: var(--font-display);
+        font-size: 0.72rem;
+        font-weight: 700;
+        letter-spacing: 0.04em;
+        white-space: nowrap;
+        line-height: 1.2;
+      }
+
+      .tx-badge--booking {
+        background-color: var(--semantic-crimson-bg);
+        border-color: var(--semantic-crimson);
+        color: var(--semantic-crimson-text);
+      }
+
+      .tx-badge--earning {
+        background-color: var(--semantic-emerald-bg);
+        border-color: var(--semantic-emerald);
+        color: var(--semantic-emerald-text);
+      }
+
+      .tx-badge--refund {
+        background-color: var(--semantic-emerald-bg);
+        border-color: var(--semantic-emerald);
+        border-style: dashed;
+        color: var(--semantic-emerald-text);
+      }
+
+      .section-actions {
+        display: flex;
+        align-items: center;
+        gap: 0.65rem;
+        flex-wrap: wrap;
+      }
+
+      .table-wrap {
+        width: 100%;
+        overflow-x: auto;
+      }
+
+      .data-table {
+        width: 100%;
+        border-collapse: collapse;
+        text-align: left;
+        font-size: 0.875rem;
+      }
+
+      .data-table th {
+        padding: 0.8rem 1.25rem;
+        font-family: var(--font-display);
+        font-size: 0.7rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.09em;
+        color: var(--text-muted);
+        background-color: var(--bg-surface-subtle);
+        border-bottom: 1px solid var(--border-subtle);
+        white-space: nowrap;
+      }
+
+      .data-table th.th--num,
+      .data-table td.data-table__cell--num {
+        text-align: right;
+        white-space: nowrap;
+      }
+
+      .data-table th.th--action,
+      .data-table td.data-table__cell--action {
+        text-align: right;
+        white-space: nowrap;
+      }
+
+      .data-table__row {
+        border-bottom: 1px solid var(--border-subtle);
+        transition: background-color 120ms var(--ease-settle);
+      }
+
+      .data-table__row:last-child {
+        border-bottom: 0;
+      }
+
+      .data-table__row:hover {
+        background-color: var(--bg-row-hover);
+      }
+
+      .data-table__row--highlight {
+        background-color: var(--bg-row-highlight);
+      }
+
+      .data-table__cell {
+        padding: 0.9rem 1.25rem;
+        vertical-align: middle;
+        color: var(--text-secondary);
+      }
+
+      .data-table__cell--primary {
+        color: var(--text-primary);
+      }
+
+      .skill-cell__title {
+        font-weight: 600;
+        color: var(--text-primary);
+      }
+
+      .skill-cell__meta {
+        margin-top: 0.15rem;
+        font-size: 0.8125rem;
+        color: var(--text-muted);
+      }
+
+      .own-tag {
+        color: var(--accent-text);
+        font-weight: 700;
+      }
+
+      .credit-positive {
+        color: var(--semantic-emerald-text);
+        font-weight: 700;
+      }
+
+      .credit-negative {
+        color: var(--semantic-crimson-text);
+        font-weight: 700;
+      }
+
+      .warning-amber {
+        color: var(--semantic-amber-text);
+        font-weight: 700;
+      }
+
+      .rating-value {
+        color: var(--semantic-amber-text);
+        font-weight: 700;
+        font-variant-numeric: tabular-nums;
+      }
+
+      .rating-count {
+        color: var(--text-muted);
+        font-weight: 500;
+      }
+
+      .two-col-stack {
+        display: grid;
+        grid-template-columns: 1.35fr 1fr;
+        gap: 1.5rem;
+        align-items: start;
+      }
+
+      .empty-state {
+        padding: 2.75rem 1.5rem;
+        text-align: center;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 0.65rem;
+      }
+
+      .empty-state__title {
+        font-size: 1.1rem;
+        font-weight: 700;
+      }
+
+      .empty-state__desc {
+        max-width: 54ch;
+        color: var(--text-secondary);
+        font-size: 0.9375rem;
+      }
+
+      .empty-state__actions {
+        margin-top: 0.65rem;
+      }
+
+      /* Footer */
+      .site-footer {
+        border-top: 1px solid var(--border-subtle);
+        background-color: var(--bg-surface);
+        padding: 1rem 0;
+      }
+
+      .site-footer__inner {
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 0.25rem;
+        font-size: 0.8125rem;
+        color: var(--text-muted);
+      }
+
+      /* ==========================================================================
+         Modal Container & Slot Picker
+         ========================================================================== */
+      .modal-backdrop {
+        position: fixed;
+        inset: 0;
+        z-index: 60;
+        background-color: var(--backdrop-scrim);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 1rem;
+      }
+
+      .modal-backdrop[hidden] {
+        display: none;
+      }
+
+      .modal-dialog {
+        width: min(580px, 100%);
+        max-height: calc(100dvh - 2rem);
+        display: flex;
+        flex-direction: column;
+        background-color: var(--bg-surface-elevated);
+        border: 1px solid var(--border-subtle);
+        border-radius: var(--radius-lg);
+        box-shadow: var(--shadow-overlay);
+        overflow: hidden;
+      }
+
+      .modal-dialog:focus {
+        outline: none;
+      }
+
+      .modal-dialog__header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+        padding: 1.15rem 1.35rem;
+        border-bottom: 1px solid var(--border-subtle);
+      }
+
+      .modal-dialog__title {
+        font-size: 1.1rem;
+        font-weight: 700;
+      }
+
+      .modal-close-btn {
+        width: 36px;
+        height: 36px;
+        padding: 0;
+      }
+
+      .modal-dialog__body {
+        padding: 1.35rem;
+        overflow-y: auto;
+      }
+
+      .modal-dialog__footer {
+        display: flex;
+        align-items: center;
+        justify-content: flex-end;
+        gap: 0.65rem;
+        padding: 1rem 1.35rem;
+        border-top: 1px solid var(--border-subtle);
+        background-color: var(--bg-surface);
+      }
+
+      .modal-stack {
+        display: flex;
+        flex-direction: column;
+        gap: 0.95rem;
+      }
+
+      .modal-meta {
+        font-size: 0.8125rem;
+        color: var(--text-muted);
+        font-variant-numeric: tabular-nums;
+      }
+
+      .modal-text {
+        color: var(--text-secondary);
+        font-size: 0.9375rem;
+      }
+
+      .modal-alert {
+        padding: 0.85rem 1rem;
+        border-radius: var(--radius-sm);
+        border: 1px solid var(--semantic-crimson);
+        background-color: var(--semantic-crimson-bg);
+        color: var(--semantic-crimson-text);
+        font-size: 0.875rem;
+        font-weight: 600;
+      }
+
+      .modal-alert--success {
+        border-color: var(--semantic-emerald);
+        background-color: var(--semantic-emerald-bg);
+        color: var(--semantic-emerald-text);
+      }
+
+      .modal-summary-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 0.65rem;
+        padding: 0.85rem;
+        background-color: var(--bg-surface);
+        border: 1px solid var(--border-subtle);
+        border-radius: var(--radius-sm);
+      }
+
+      .modal-summary-item {
+        display: flex;
+        flex-direction: column;
+        gap: 0.15rem;
+      }
+
+      .modal-summary-item__label {
+        font-size: 0.7rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+        color: var(--text-muted);
+      }
+
+      .modal-summary-item__val {
+        font-size: 0.9rem;
+        font-weight: 700;
+        color: var(--text-primary);
+        font-variant-numeric: tabular-nums;
+      }
+
+      .slot-picker-list {
+        display: flex;
+        flex-direction: column;
+        gap: 0.5rem;
+      }
+
+      .slot-option {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.75rem;
+        padding: 0.75rem 0.95rem;
+        border: 1px solid var(--border-subtle);
+        border-radius: var(--radius-sm);
+        background-color: var(--bg-surface);
+        cursor: pointer;
+        transition: border-color 140ms var(--ease-settle), background-color 140ms var(--ease-settle);
+      }
+
+      .slot-option:hover {
+        border-color: var(--border-hover);
+      }
+
+      .slot-option--selected {
+        border-color: var(--accent);
+        background-color: var(--accent-soft);
+      }
+
+      .slot-option--unavailable {
+        opacity: 0.68;
+      }
+
+      .slot-option__left {
+        display: flex;
+        align-items: center;
+        gap: 0.65rem;
+        font-size: 0.875rem;
+      }
+
+      .slot-option__radio {
+        accent-color: var(--accent);
+        width: 16px;
+        height: 16px;
+        margin: 0;
+        cursor: pointer;
+      }
+
+      .slot-status {
+        font-size: 0.78125rem;
+        font-weight: 700;
+        white-space: nowrap;
+      }
+
+      .slot-status--open {
+        color: var(--semantic-emerald-text);
+      }
+
+      .slot-status--warn {
+        color: var(--semantic-amber-text);
+      }
+
+      .slot-status--blocked {
+        color: var(--semantic-crimson-text);
+      }
+
+      /* ==========================================================================
+         Toast Notification Container
+         ========================================================================== */
+      .toast-container {
+        position: fixed;
+        right: 1.25rem;
+        bottom: 1.25rem;
+        z-index: 70;
+        display: flex;
+        flex-direction: column;
+        gap: 0.6rem;
+        width: min(380px, calc(100vw - 2rem));
+        pointer-events: none;
+      }
+
+      .toast {
+        pointer-events: auto;
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 0.75rem;
+        padding: 0.9rem 1rem;
+        background-color: var(--bg-surface-elevated);
+        border: 1px solid var(--border-strong);
+        border-radius: var(--radius-md);
+        box-shadow: var(--shadow-overlay);
+        opacity: 1;
+        transform: translateY(0);
+        transition: opacity 160ms var(--ease-settle), transform 160ms var(--ease-settle);
+      }
+
+      .toast--error {
+        border-color: var(--semantic-crimson);
+      }
+
+      .toast--success {
+        border-color: var(--semantic-emerald);
+      }
+
+      .toast--leaving {
+        opacity: 0;
+        transform: translateY(6px);
+      }
+
+      .toast__content {
+        display: flex;
+        flex-direction: column;
+        gap: 0.2rem;
+      }
+
+      .toast__header {
+        display: flex;
+        align-items: baseline;
+        flex-wrap: wrap;
+        font-size: 0.875rem;
+      }
+
+      .toast__tone {
+        font-size: 0.72rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+      }
+
+      .toast--success .toast__tone {
+        color: var(--semantic-emerald-text);
+      }
+
+      .toast--error .toast__tone {
+        color: var(--semantic-crimson-text);
+      }
+
+      .toast--info .toast__tone {
+        color: var(--accent-text);
+      }
+
+      .toast__title {
+        color: var(--text-primary);
+        font-weight: 600;
+      }
+
+      .toast__message {
+        font-size: 0.8125rem;
+        color: var(--text-secondary);
+      }
+
+      .toast__close {
+        background: transparent;
+        border: 0;
+        color: var(--text-muted);
+        cursor: pointer;
+        font-size: 1.15rem;
+        line-height: 1;
+        padding: 0.15rem 0.35rem;
+        border-radius: var(--radius-sm);
+      }
+
+      .toast__close:hover {
+        color: var(--text-primary);
+        background-color: var(--bg-surface-subtle);
+      }
+
+      /* ==========================================================================
+         Responsive Breakpoints
+         ========================================================================== */
+      @media (max-width: 1100px) {
+        .controls-bar {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+
+        .rec-grid {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+
+        .two-col-stack {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      @media (max-width: 900px) {
+        .top-nav__bar {
+          flex-wrap: wrap;
+        }
+
+        .offers-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      @media (max-width: 768px) {
+        .metric-strip {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+
+        .rec-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .member-summary {
+          align-items: flex-start;
+        }
+      }
+
+      @media (max-width: 600px) {
+        .nav-utilities {
+          width: 100%;
+          flex-wrap: wrap;
+        }
+
+        .member-switcher {
+          flex: 1 1 100%;
+        }
+
+        .member-select {
+          width: 100%;
+          min-width: 0;
+          max-width: none;
+          height: 44px;
+        }
+
+        .nav-utilities .btn {
+          height: 44px;
+          flex: 1;
+        }
+
+        .nav-tabs {
+          height: auto;
+          flex-wrap: wrap;
+          gap: 0;
+          padding: 0;
+        }
+
+        .nav-tab {
+          flex: 1 1 50%;
+          justify-content: center;
+          padding: 0.7rem 0.4rem;
+          min-height: 44px;
+          font-size: 0.675rem;
+          letter-spacing: 0.08em;
+          border-bottom: 1px solid var(--border-subtle);
+        }
+
+        .nav-tab:first-child {
+          padding-left: 0.4rem;
+        }
+
+        .nav-tab:last-child {
+          flex: 1 1 100%;
+          border-bottom: 0;
+        }
+
+        .nav-tab::after,
+        .nav-tab:first-child::after {
+          left: 0;
+          right: 0;
+        }
+
+        .controls-bar {
+          grid-template-columns: 1fr;
+        }
+
+        .page-banner__subtitle .sep {
+          display: none;
+        }
+
+        .page-banner__subtitle .mono-inline {
+          display: block;
+          margin-top: 0.25rem;
+        }
+
+        .modal-summary-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .wallet-filter-tab {
+          min-height: 44px;
+          flex: 1 1 calc(50% - 0.35rem);
+          justify-content: center;
+        }
+
+        .section-actions {
+          width: 100%;
+        }
+
+        .section-actions .btn {
+          width: 100%;
+          min-height: 44px;
+        }
+
+        .toast-container {
+          right: 1rem;
+          left: 1rem;
+          bottom: 1rem;
+          width: auto;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+          animation-duration: 0.01ms !important;
+          transition-duration: 0.01ms !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div id="app" class="app-shell">
+      <!-- Persistent Top Navigation -->
+      <header class="top-nav" role="banner">
+        <div class="top-nav__bar">
+          <!-- Brand + Roll Number -->
+          <div class="brand-group">
+            <a href="#marketplace" id="brand-home-link" class="brand-mark" aria-label="SkillSwap Home">
+              <svg
+                class="brand-mark__icon"
+                width="28"
+                height="28"
+                viewBox="0 0 28 28"
+                fill="none"
+                aria-hidden="true"
+              >
+                <rect width="28" height="28" rx="6" fill="currentColor" class="brand-mark__bg" />
+                <path
+                  d="M8.5 11.25H18.25M18.25 11.25L15 8M18.25 11.25L15 14.5"
+                  stroke="currentColor"
+                  class="brand-mark__stroke"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+                <path
+                  d="M19.5 16.75H9.75M9.75 16.75L13 13.5M9.75 16.75L13 20"
+                  stroke="currentColor"
+                  class="brand-mark__stroke"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+              <span class="brand-mark__name">SkillSwap</span>
+            </a>
+            <span class="brand-divider" aria-hidden="true"></span>
+            <span class="roll-number" title="Student Roll Number">Roll No: 2601030027</span>
+          </div>
+
+          <!-- Global Controls: Member Switcher, Reset Demo Data, Dark/Light Mode -->
+          <div class="nav-utilities">
+            <div class="member-switcher">
+              <label for="member-select" class="sr-only">Active Demo Member</label>
+              <select
+                id="member-select"
+                class="member-select"
+                aria-label="Switch active member"
+              ></select>
+            </div>
+
+            <button
+              type="button"
+              id="reset-demo-btn"
+              class="btn btn--ghost"
+              title="Clear localStorage and restore default demo data"
+            >
+              Reset Demo Data
+            </button>
+
+            <button
+              type="button"
+              id="theme-toggle-btn"
+              class="btn btn--icon theme-toggle-btn"
+              aria-label="Switch to dark mode"
+              aria-pressed="false"
+              title="Toggle light and dark theme"
+            >
+              <span class="icon-circle icon-circle--sm" aria-hidden="true">
+                <svg
+                  id="theme-icon-moon"
+                  width="15"
+                  height="15"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
+                </svg>
+                <svg
+                  id="theme-icon-sun"
+                  width="15"
+                  height="15"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                  class="is-hidden"
+                >
+                  <circle cx="12" cy="12" r="4" />
+                  <path d="M12 2v2" />
+                  <path d="M12 20v2" />
+                  <path d="m4.93 4.93 1.41 1.41" />
+                  <path d="m17.66 17.66 1.41 1.41" />
+                  <path d="M2 12h2" />
+                  <path d="M20 12h2" />
+                  <path d="m6.34 17.66-1.41 1.41" />
+                  <path d="m19.07 4.93-1.41 1.41" />
+                </svg>
+              </span>
+              <span id="theme-toggle-label" class="theme-toggle-text">Dark</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- 5 Navigation Tabs -->
+        <div class="top-nav__tabs-rail">
+          <nav class="nav-tabs" role="tablist" aria-label="Primary sections">
+            <button
+              type="button"
+              role="tab"
+              id="tab-marketplace"
+              class="nav-tab"
+              data-tab="marketplace"
+              aria-selected="true"
+              aria-controls="panel-main"
+            >
+              Skill Marketplace
+            </button>
+            <button
+              type="button"
+              role="tab"
+              id="tab-wallet"
+              class="nav-tab"
+              data-tab="wallet"
+              aria-selected="false"
+              aria-controls="panel-main"
+            >
+              Credit Wallet
+            </button>
+            <button
+              type="button"
+              role="tab"
+              id="tab-sessions"
+              class="nav-tab"
+              data-tab="sessions"
+              aria-selected="false"
+              aria-controls="panel-main"
+            >
+              My Sessions
+            </button>
+            <button
+              type="button"
+              role="tab"
+              id="tab-mentor"
+              class="nav-tab"
+              data-tab="mentor"
+              aria-selected="false"
+              aria-controls="panel-main"
+            >
+              Mentor Desk
+            </button>
+            <button
+              type="button"
+              role="tab"
+              id="tab-quiz"
+              class="nav-tab"
+              data-tab="quiz"
+              aria-selected="false"
+              aria-controls="panel-main"
+            >
+              Skill Quiz &amp; Leaderboard
+            </button>
+          </nav>
+        </div>
+      </header>
+
+      <!-- Landing Page Header -->
+      <section class="page-banner" aria-label="Platform overview">
+        <div class="container page-banner__inner">
+          <div class="page-banner__identity">
+            <h1 class="page-banner__title">Skill<span class="hero-accent">Swap</span></h1>
+            <p class="page-banner__subtitle">
+              Peer Skill Exchange &amp; Time-Credit Platform
+              <span class="sep" aria-hidden="true">&middot;</span>
+              <span class="mono-inline">Roll No: <strong>2601030027</strong></span>
+            </p>
+          </div>
+          <div id="active-member-strip" class="member-summary" aria-live="polite"></div>
+        </div>
+      </section>
+
+      <!-- Main Workspace -->
+      <main id="panel-main" class="main-content" role="tabpanel" tabindex="-1">
+        <div class="container" id="tab-view-root"></div>
+      </main>
+
+      <footer class="site-footer">
+        <div class="container site-footer__inner">
+          <span>SkillSwap Peer Exchange</span>
+          <span class="sep" aria-hidden="true">&middot;</span>
+          <span class="mono-inline">Roll No: 2601030027</span>
+          <span class="sep" aria-hidden="true">&middot;</span>
+          <span>Local Browser Storage Enabled</span>
+        </div>
+      </footer>
+    </div>
+
+    <!-- Reusable Modal Container -->
+    <div id="modal-backdrop" class="modal-backdrop" hidden aria-hidden="true">
+      <div
+        id="modal-dialog"
+        class="modal-dialog"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="modal-title"
+        tabindex="-1"
+      >
+        <div class="modal-dialog__header">
+          <h2 id="modal-title" class="modal-dialog__title"></h2>
+          <button
+            type="button"
+            id="modal-close-btn"
+            class="btn btn--icon modal-close-btn"
+            aria-label="Close modal"
+          >
+            <svg
+              width="18"
+              height="18"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M18 6 6 18" />
+              <path d="m6 6 12 12" />
+            </svg>
+          </button>
+        </div>
+        <div id="modal-body" class="modal-dialog__body"></div>
+        <div id="modal-footer" class="modal-dialog__footer"></div>
+      </div>
+    </div>
+
+    <!-- Toast Notification Container -->
+    <div
+      id="toast-container"
+      class="toast-container"
+      role="region"
+      aria-label="Notifications"
+      aria-live="polite"
+      aria-atomic="false"
+    ></div>
+
+    <!-- Pure Core Logic Engine (Decoupled from DOM for Deterministic Unit Testing) -->
+    <script id="skillswap-core">
+      (function (globalScope) {
+        'use strict';
+
+        var ROLL_NUMBER = '2601030027';
+        var BASE_CREDITS = 10;
+        var MAX_ACTIVE_BOOKINGS = 3;
+        var STORAGE_KEY = 'skillswap_stage1_state_v1';
+        var THEME_STORAGE_KEY = 'skillswap_theme_v1';
+
+        var CATEGORIES = ['Programming', 'Design', 'Music', 'Languages', 'Academics'];
+        var LEVELS = ['Beginner', 'Intermediate', 'Advanced'];
+        var TABS = [
+          { id: 'marketplace', label: 'Skill Marketplace' },
+          { id: 'wallet', label: 'Credit Wallet' },
+          { id: 'sessions', label: 'My Sessions' },
+          { id: 'mentor', label: 'Mentor Desk' },
+          { id: 'quiz', label: 'Skill Quiz & Leaderboard' },
+        ];
+        var VALID_TAB_IDS = {};
+        for (var ti = 0; ti < TABS.length; ti++) {
+          VALID_TAB_IDS[TABS[ti].id] = true;
+        }
+
+        function getDefaultStorage() {
+          if (typeof window !== 'undefined' && window.localStorage) {
+            return window.localStorage;
+          }
+          return null;
+        }
+
+        function createBaseMembers() {
+          return [
+            {
+              id: 'mem-aarav',
+              name: 'Aarav Sharma',
+              major: 'Computer Science',
+              year: 'Year 3',
+              bio: 'Algorithms tutor, vanilla web systems builder, and weekend acoustic guitarist.',
+              credits: BASE_CREDITS,
+              xp: 0,
+              badges: [],
+              interests: ['Design', 'Music'],
+              barterWarnings: 0,
+              barterRestricted: false,
+            },
+            {
+              id: 'mem-priya',
+              name: 'Priya Verma',
+              major: 'Interaction Design',
+              year: 'Year 3',
+              bio: 'Design systems architect, editorial typography lead, and conversational Japanese mentor.',
+              credits: BASE_CREDITS,
+              xp: 0,
+              badges: [],
+              interests: ['Programming', 'Languages'],
+              barterWarnings: 0,
+              barterRestricted: false,
+            },
+            {
+              id: 'mem-rohan',
+              name: 'Rohan Nair',
+              major: 'Electrical Engineering',
+              year: 'Year 2',
+              bio: 'Python automation coach, poly-meter percussionist, and multivariable calculus tutor.',
+              credits: BASE_CREDITS,
+              xp: 0,
+              badges: [],
+              interests: ['Academics', 'Music'],
+              barterWarnings: 0,
+              barterRestricted: false,
+            },
+            {
+              id: 'mem-ananya',
+              name: 'Ananya Gupta',
+              major: 'Economics & Linguistics',
+              year: 'Year 4',
+              bio: 'Applied statistics mentor, Spanish conversation partner, and classical pianist.',
+              credits: BASE_CREDITS,
+              xp: 0,
+              badges: [],
+              interests: ['Programming', 'Design'],
+              barterWarnings: 0,
+              barterRestricted: false,
+            },
+          ];
+        }
+
+        function buildDynamicTimeSlots(offerId, durationMins, scheduleSpec, nowMs) {
+          var base = new Date(nowMs);
+          var result = [];
+
+          for (var i = 0; i < scheduleSpec.length; i++) {
+            var spec = scheduleSpec[i];
+            var startMs;
+
+            if (typeof spec.offsetMinutes === 'number') {
+              startMs = nowMs + spec.offsetMinutes * 60 * 1000;
+            } else {
+              var slotDate = new Date(
+                base.getFullYear(),
+                base.getMonth(),
+                base.getDate() + spec.dayOffset,
+                spec.hour,
+                spec.minute,
+                0,
+                0
+              );
+              if (slotDate.getTime() <= nowMs) {
+                slotDate.setDate(slotDate.getDate() + 1);
+              }
+              startMs = slotDate.getTime();
+            }
+
+            result.push({
+              id: spec.id || offerId + '-slot-' + (i + 1),
+              startTime: startMs,
+              endTime: startMs + durationMins * 60 * 1000,
+              isBooked: Boolean(spec.isBooked),
+            });
+          }
+
+          return result;
+        }
+
+        function makeReviewDate(nowMs, daysAgo) {
+          return new Date(nowMs - daysAgo * 24 * 60 * 60 * 1000).toISOString();
+        }
+
+        function createSeedOffersAndBookings(members, nowMs) {
+          var memberMap = {};
+          for (var m = 0; m < members.length; m++) {
+            memberMap[members[m].id] = members[m];
+          }
+
+          var blueprints = [
+            {
+              id: 'skill-01',
+              title: 'JavaScript DOM & Event Architecture',
+              mentorId: 'mem-aarav',
+              category: 'Programming',
+              level: 'Beginner',
+              duration: 60,
+              creditCost: 2,
+              description: 'Hands-on walkthrough of state rendering, event delegation, and modular Vanilla JS.',
+              ratings: [
+                {
+                  userId: 'mem-priya',
+                  userName: 'Priya Verma',
+                  stars: 5,
+                  review: 'Cleared up event bubbling and clean DOM state rendering in one focused hour.',
+                  date: makeReviewDate(nowMs, 4),
+                },
+                {
+                  userId: 'mem-rohan',
+                  userName: 'Rohan Nair',
+                  stars: 4.5,
+                  review: 'Practical debugging checklist and zero fluff.',
+                  date: makeReviewDate(nowMs, 11),
+                },
+              ],
+              slots: [
+                { id: 'skill-01-slot-past', offsetMinutes: -90, isBooked: true },
+                { dayOffset: 1, hour: 10, minute: 0 },
+                { dayOffset: 3, hour: 15, minute: 30 },
+                { dayOffset: 5, hour: 11, minute: 0 },
+              ],
+            },
+            {
+              id: 'skill-02',
+              title: 'Data Structures & Graph Problem Solving',
+              mentorId: 'mem-aarav',
+              category: 'Programming',
+              level: 'Advanced',
+              duration: 60,
+              creditCost: 4,
+              description: 'BFS, DFS, shortest paths, and time-complexity intuition through live problem drills.',
+              ratings: [
+                {
+                  userId: 'mem-ananya',
+                  userName: 'Ananya Gupta',
+                  stars: 5,
+                  review: 'The visual traversal dry-runs finally made Dijkstra click.',
+                  date: makeReviewDate(nowMs, 6),
+                },
+                {
+                  userId: 'mem-rohan',
+                  userName: 'Rohan Nair',
+                  stars: 4.8,
+                  review: 'Great pacing on tricky edge cases and complexity proofs.',
+                  date: makeReviewDate(nowMs, 14),
+                },
+              ],
+              slots: [
+                { dayOffset: 2, hour: 17, minute: 0 },
+                { dayOffset: 4, hour: 18, minute: 0 },
+                { dayOffset: 6, hour: 14, minute: 0 },
+              ],
+            },
+            {
+              id: 'skill-03',
+              title: 'Fingerstyle Acoustic Guitar Foundations',
+              mentorId: 'mem-aarav',
+              category: 'Music',
+              level: 'Beginner',
+              duration: 30,
+              creditCost: 1,
+              description: 'Right-hand picking independence, clean chord transitions, and alternating bass patterns.',
+              ratings: [
+                {
+                  userId: 'mem-priya',
+                  userName: 'Priya Verma',
+                  stars: 4.7,
+                  review: 'Patient tempo breakdowns—played my first clean Travis picking bar by minute 25.',
+                  date: makeReviewDate(nowMs, 8),
+                },
+              ],
+              slots: [
+                { dayOffset: 1, hour: 18, minute: 30 },
+                { dayOffset: 4, hour: 16, minute: 0 },
+                { dayOffset: 7, hour: 11, minute: 30 },
+              ],
+            },
+            {
+              id: 'skill-04',
+              title: 'Design Systems & Accessible Typography',
+              mentorId: 'mem-priya',
+              category: 'Design',
+              level: 'Intermediate',
+              duration: 60,
+              creditCost: 3,
+              description: 'Modular type scales, WCAG contrast auditing, and spacing token systems for web apps.',
+              ratings: [
+                {
+                  userId: 'mem-ananya',
+                  userName: 'Ananya Gupta',
+                  stars: 5,
+                  review: 'Actionable contrast audit that immediately elevated our capstone UI.',
+                  date: makeReviewDate(nowMs, 3),
+                },
+                {
+                  userId: 'mem-aarav',
+                  userName: 'Aarav Sharma',
+                  stars: 4.9,
+                  review: 'Structured token architecture with crisp light/dark examples.',
+                  date: makeReviewDate(nowMs, 9),
+                },
+              ],
+              slots: [
+                { id: 'skill-04-slot-5h', offsetMinutes: 300, isBooked: true },
+                { dayOffset: 1, hour: 14, minute: 0 },
+                { dayOffset: 3, hour: 11, minute: 0 },
+                { dayOffset: 6, hour: 16, minute: 30 },
+              ],
+            },
+            {
+              id: 'skill-05',
+              title: 'Rapid Wireframing & Usability Critiques',
+              mentorId: 'mem-priya',
+              category: 'Design',
+              level: 'Beginner',
+              duration: 30,
+              creditCost: 2,
+              description: 'Turn rough product ideas into testable low-fidelity flows and run crisp peer critiques.',
+              ratings: [
+                {
+                  userId: 'mem-rohan',
+                  userName: 'Rohan Nair',
+                  stars: 4.8,
+                  review: 'Helped simplify a cluttered 5-step onboarding into two clean screens.',
+                  date: makeReviewDate(nowMs, 5),
+                },
+              ],
+              slots: [
+                { dayOffset: 2, hour: 11, minute: 30 },
+                { dayOffset: 4, hour: 14, minute: 30 },
+                { dayOffset: 7, hour: 15, minute: 0 },
+              ],
+            },
+            {
+              id: 'skill-06',
+              title: 'Conversational Japanese for Everyday Campus Life',
+              mentorId: 'mem-priya',
+              category: 'Languages',
+              level: 'Beginner',
+              duration: 30,
+              creditCost: 2,
+              description: 'Polite phrasing, listening cadence, and practical roleplay dialogues for JLPT N5 learners.',
+              ratings: [
+                {
+                  userId: 'mem-ananya',
+                  userName: 'Ananya Gupta',
+                  stars: 4.9,
+                  review: 'Natural pitch accent tips and encouraging speaking drills.',
+                  date: makeReviewDate(nowMs, 7),
+                },
+              ],
+              slots: [
+                { dayOffset: 1, hour: 17, minute: 0 },
+                { dayOffset: 3, hour: 18, minute: 0 },
+                { dayOffset: 5, hour: 16, minute: 0 },
+              ],
+            },
+            {
+              id: 'skill-07',
+              title: 'Python Automation & Scientific Scripting',
+              mentorId: 'mem-rohan',
+              category: 'Programming',
+              level: 'Intermediate',
+              duration: 60,
+              creditCost: 3,
+              description: 'Clean data parsing, CLI tooling, and automated lab report plotting with Python.',
+              ratings: [
+                {
+                  userId: 'mem-aarav',
+                  userName: 'Aarav Sharma',
+                  stars: 4.9,
+                  review: 'Replaced two hours of manual CSV cleanup with a 35-line script.',
+                  date: makeReviewDate(nowMs, 2),
+                },
+                {
+                  userId: 'mem-priya',
+                  userName: 'Priya Verma',
+                  stars: 4.7,
+                  review: 'Very approachable explanations even for non-CS students.',
+                  date: makeReviewDate(nowMs, 10),
+                },
+              ],
+              slots: [
+                // Intentionally overlaps Aarav's pre-seeded +5h..+6h session for easy Overlap Block testing
+                { id: 'skill-07-slot-overlap', offsetMinutes: 330, isBooked: false },
+                { dayOffset: 1, hour: 16, minute: 0 },
+                { dayOffset: 3, hour: 10, minute: 30 },
+                { dayOffset: 5, hour: 17, minute: 30 },
+              ],
+            },
+            {
+              id: 'skill-08',
+              title: 'Multivariable Calculus & Vector Intuition',
+              mentorId: 'mem-rohan',
+              category: 'Academics',
+              level: 'Intermediate',
+              duration: 60,
+              creditCost: 3,
+              description: 'Visual intuition for gradients, divergence, curl, and multiple integrals before exams.',
+              ratings: [
+                {
+                  userId: 'mem-ananya',
+                  userName: 'Ananya Gupta',
+                  stars: 4.8,
+                  review: 'Best geometric intuition for flux integrals I have heard all semester.',
+                  date: makeReviewDate(nowMs, 6),
+                },
+              ],
+              slots: [
+                { dayOffset: 2, hour: 14, minute: 0 },
+                { dayOffset: 4, hour: 11, minute: 0 },
+                { dayOffset: 6, hour: 10, minute: 0 },
+              ],
+            },
+            {
+              id: 'skill-09',
+              title: 'Rhythm Theory & Poly-Meter Percussion Lab',
+              mentorId: 'mem-rohan',
+              category: 'Music',
+              level: 'Advanced',
+              duration: 60,
+              creditCost: 4,
+              description: 'Konnakol subdivisions, odd time signatures, and internal pulse training for musicians.',
+              ratings: [
+                {
+                  userId: 'mem-aarav',
+                  userName: 'Aarav Sharma',
+                  stars: 5,
+                  review: 'Unlocked 7/8 and 5/4 phrasing without losing the pocket.',
+                  date: makeReviewDate(nowMs, 9),
+                },
+              ],
+              slots: [
+                { dayOffset: 2, hour: 18, minute: 30 },
+                { dayOffset: 5, hour: 19, minute: 0 },
+                { dayOffset: 7, hour: 16, minute: 0 },
+              ],
+            },
+            {
+              id: 'skill-10',
+              title: 'Applied Statistics & Regression Diagnostics',
+              mentorId: 'mem-ananya',
+              category: 'Academics',
+              level: 'Advanced',
+              duration: 60,
+              creditCost: 5,
+              description: 'Hypothesis testing, confidence intervals, and residual diagnostics for research projects.',
+              ratings: [
+                {
+                  userId: 'mem-rohan',
+                  userName: 'Rohan Nair',
+                  stars: 5,
+                  review: 'Caught a multicollinearity flaw in my lab dataset within 15 minutes.',
+                  date: makeReviewDate(nowMs, 3),
+                },
+                {
+                  userId: 'mem-priya',
+                  userName: 'Priya Verma',
+                  stars: 4.9,
+                  review: 'Crystal clear breakdown of p-values and effect sizes.',
+                  date: makeReviewDate(nowMs, 12),
+                },
+              ],
+              slots: [
+                { dayOffset: 1, hour: 11, minute: 30 },
+                { dayOffset: 3, hour: 14, minute: 0 },
+                { dayOffset: 6, hour: 11, minute: 0 },
+              ],
+            },
+            {
+              id: 'skill-11',
+              title: 'Spanish Conversation & Pronunciation Clinic',
+              mentorId: 'mem-ananya',
+              category: 'Languages',
+              level: 'Intermediate',
+              duration: 30,
+              creditCost: 2,
+              description: 'Guided 30-minute dialogue practice focused on natural verb tenses and clear cadence.',
+              ratings: [
+                {
+                  userId: 'mem-priya',
+                  userName: 'Priya Verma',
+                  stars: 4.8,
+                  review: 'Fun, fast-paced speaking practice with immediate gentle corrections.',
+                  date: makeReviewDate(nowMs, 5),
+                },
+              ],
+              slots: [
+                { id: 'skill-11-slot-1h', offsetMinutes: 60, isBooked: true },
+                { dayOffset: 2, hour: 15, minute: 30 },
+                { dayOffset: 4, hour: 17, minute: 0 },
+                { dayOffset: 7, hour: 13, minute: 0 },
+              ],
+            },
+            {
+              id: 'skill-12',
+              title: 'Chord Voicings & Sight-Reading at the Piano',
+              mentorId: 'mem-ananya',
+              category: 'Music',
+              level: 'Intermediate',
+              duration: 30,
+              creditCost: 2,
+              description: 'Practical seventh-chord voicings, lead-sheet reading, and relaxed hand posture drills.',
+              ratings: [
+                {
+                  userId: 'mem-aarav',
+                  userName: 'Aarav Sharma',
+                  stars: 4.9,
+                  review: 'Learned smooth voice-leading tricks I immediately used on guitar too.',
+                  date: makeReviewDate(nowMs, 4),
+                },
+              ],
+              slots: [
+                { dayOffset: 1, hour: 15, minute: 0 },
+                { dayOffset: 4, hour: 10, minute: 30 },
+                { dayOffset: 5, hour: 14, minute: 30 },
+              ],
+            },
+            {
+              id: 'skill-13',
+              title: 'Technical Writing & Academic Paper Editing',
+              mentorId: 'mem-ananya',
+              category: 'Academics',
+              level: 'Beginner',
+              duration: 30,
+              creditCost: 1,
+              description: 'Tighten abstracts, structure literature reviews, and cut passive filler from drafts.',
+              ratings: [
+                {
+                  userId: 'mem-rohan',
+                  userName: 'Rohan Nair',
+                  stars: 4.6,
+                  review: 'Sharpened my project report abstract into half the word count.',
+                  date: makeReviewDate(nowMs, 7),
+                },
+              ],
+              slots: [
+                { dayOffset: 2, hour: 10, minute: 0 },
+                { dayOffset: 4, hour: 15, minute: 0 },
+                { dayOffset: 6, hour: 16, minute: 0 },
+              ],
+            },
+            {
+              id: 'skill-14',
+              title: 'Editorial Portfolio Case-Study Review',
+              mentorId: 'mem-priya',
+              category: 'Design',
+              level: 'Advanced',
+              duration: 60,
+              creditCost: 4,
+              description: 'Deep critique of problem framing, visual pacing, and measurable outcome storytelling.',
+              ratings: [
+                {
+                  userId: 'mem-aarav',
+                  userName: 'Aarav Sharma',
+                  stars: 5,
+                  review: 'Every slot fills fast—worth every credit before internship interviews.',
+                  date: makeReviewDate(nowMs, 2),
+                },
+              ],
+              // 0 open slots: Fully Booked offer for Stage 1 testing
+              slots: [
+                { dayOffset: 2, hour: 16, minute: 0, isBooked: true },
+                { dayOffset: 5, hour: 14, minute: 0, isBooked: true },
+              ],
+            },
+          ];
+
+          var offers = [];
+          for (var i = 0; i < blueprints.length; i++) {
+            var bp = blueprints[i];
+            var mentor = memberMap[bp.mentorId];
+            offers.push({
+              id: bp.id,
+              title: bp.title,
+              mentorId: bp.mentorId,
+              mentorName: mentor.name,
+              category: bp.category,
+              level: bp.level,
+              duration: bp.duration,
+              creditCost: bp.creditCost,
+              description: bp.description,
+              ratings: bp.ratings,
+              timeSlots: buildDynamicTimeSlots(bp.id, bp.duration, bp.slots, nowMs),
+            });
+          }
+
+          function findOffer(id) {
+            for (var k = 0; k < offers.length; k++) {
+              if (offers[k].id === id) return offers[k];
+            }
+            return null;
+          }
+
+          function findSlot(offer, slotId) {
+            for (var s = 0; s < offer.timeSlots.length; s++) {
+              if (offer.timeSlots[s].id === slotId) return offer.timeSlots[s];
+            }
+            return null;
+          }
+
+          var seedBookingSpecs = [
+            // (a) Past-start-time Booked session ready for mentor completion testing
+            {
+              id: 'BK-1001',
+              offerId: 'skill-01',
+              slotId: 'skill-01-slot-past',
+              learnerId: 'mem-priya',
+              bookedOffsetMs: -4 * 60 * 60 * 1000,
+            },
+            // (b) Booked session starting in 5 hours (> 2h window)
+            {
+              id: 'BK-1002',
+              offerId: 'skill-04',
+              slotId: 'skill-04-slot-5h',
+              learnerId: 'mem-aarav',
+              bookedOffsetMs: -2 * 60 * 60 * 1000,
+            },
+            // (c) Booked session starting in 1 hour (< 2h warning window)
+            {
+              id: 'BK-1003',
+              offerId: 'skill-11',
+              slotId: 'skill-11-slot-1h',
+              learnerId: 'mem-rohan',
+              bookedOffsetMs: -1 * 60 * 60 * 1000,
+            },
+          ];
+
+          var bookings = [];
+          var ledger = [];
+
+          for (var b = 0; b < seedBookingSpecs.length; b++) {
+            var spec = seedBookingSpecs[b];
+            var offer = findOffer(spec.offerId);
+            var slot = findSlot(offer, spec.slotId);
+            var learner = memberMap[spec.learnerId];
+
+            bookings.push({
+              id: spec.id,
+              offerId: offer.id,
+              offerTitle: offer.title,
+              category: offer.category,
+              level: offer.level,
+              duration: offer.duration,
+              learnerId: learner.id,
+              learnerName: learner.name,
+              mentorId: offer.mentorId,
+              mentorName: offer.mentorName,
+              slotId: slot.id,
+              startTime: slot.startTime,
+              endTime: slot.endTime,
+              credits: offer.creditCost,
+              status: 'Booked',
+              rated: false,
+              quizCompleted: false,
+              isBarter: false,
+            });
+
+            ledger.push({
+              id: 'LED-' + (1001 + b),
+              memberId: learner.id,
+              type: 'Booking',
+              amount: -offer.creditCost,
+              sessionId: spec.id,
+              description: 'Booked: ' + offer.title + ' with ' + offer.mentorName,
+              timestamp: nowMs + spec.bookedOffsetMs,
+            });
+          }
+
+          return { offers: offers, bookings: bookings, ledger: ledger };
+        }
+
+        function computeLedgerSum(ledger, memberId) {
+          var sum = 0;
+          for (var i = 0; i < ledger.length; i++) {
+            if (ledger[i].memberId === memberId) {
+              sum += Number(ledger[i].amount || 0);
+            }
+          }
+          return sum;
+        }
+
+        function computeMemberBalance(state, memberId) {
+          return BASE_CREDITS + computeLedgerSum(state.ledger || [], memberId);
+        }
+
+        function reconcileMemberBalances(members, ledger) {
+          return members.map(function (member) {
+            return Object.assign({}, member, {
+              credits: BASE_CREDITS + computeLedgerSum(ledger, member.id),
+            });
+          });
+        }
+
+        function createInitialState(nowMs) {
+          var ts = typeof nowMs === 'number' ? nowMs : Date.now();
+          var baseMembers = createBaseMembers();
+          var seeded = createSeedOffersAndBookings(baseMembers, ts);
+          var members = reconcileMemberBalances(baseMembers, seeded.ledger);
+
+          return {
+            version: 1,
+            rollNumber: ROLL_NUMBER,
+            initializedAt: ts,
+            activeMemberId: members[0].id,
+            activeTab: 'marketplace',
+            theme: 'light',
+            members: members,
+            offers: seeded.offers,
+            bookings: seeded.bookings,
+            ledger: seeded.ledger,
+            barterRequests: [],
+          };
+        }
+
+        function isValidState(candidate) {
+          if (!candidate || typeof candidate !== 'object') return false;
+          if (!Array.isArray(candidate.members) || candidate.members.length < 4) return false;
+          if (!Array.isArray(candidate.offers) || candidate.offers.length < 14) return false;
+          if (!Array.isArray(candidate.bookings)) return false;
+          if (!Array.isArray(candidate.ledger)) return false;
+          if (!Array.isArray(candidate.barterRequests)) return false;
+          return true;
+        }
+
+        function saveState(state, storage) {
+          var store = storage === undefined ? getDefaultStorage() : storage;
+          if (!store) return false;
+          try {
+            store.setItem(STORAGE_KEY, JSON.stringify(state));
+            store.setItem(THEME_STORAGE_KEY, state.theme === 'dark' ? 'dark' : 'light');
+            return true;
+          } catch (e) {
+            return false;
+          }
+        }
+
+        function loadState(storage, nowMs) {
+          var store = storage === undefined ? getDefaultStorage() : storage;
+          var ts = typeof nowMs === 'number' ? nowMs : Date.now();
+
+          if (store) {
+            try {
+              var raw = store.getItem(STORAGE_KEY);
+              if (raw) {
+                var parsed = JSON.parse(raw);
+                if (isValidState(parsed)) {
+                  var savedTheme = store.getItem(THEME_STORAGE_KEY);
+                  var theme =
+                    savedTheme === 'dark' || savedTheme === 'light'
+                      ? savedTheme
+                      : parsed.theme === 'dark'
+                        ? 'dark'
+                        : 'light';
+
+                  var activeExists = parsed.members.some(function (m) {
+                    return m.id === parsed.activeMemberId;
+                  });
+                  var activeMemberId = activeExists ? parsed.activeMemberId : parsed.members[0].id;
+                  var activeTab = VALID_TAB_IDS[parsed.activeTab] ? parsed.activeTab : 'marketplace';
+                  var reconciledMembers = reconcileMemberBalances(parsed.members, parsed.ledger);
+
+                  return Object.assign({}, parsed, {
+                    members: reconciledMembers,
+                    activeMemberId: activeMemberId,
+                    activeTab: activeTab,
+                    theme: theme,
+                  });
+                }
+              }
+            } catch (e) {
+              // Fall back to fresh seed state
+            }
+          }
+
+          var fresh = createInitialState(ts);
+          if (store) {
+            var existingTheme = store.getItem(THEME_STORAGE_KEY);
+            if (existingTheme === 'dark' || existingTheme === 'light') {
+              fresh.theme = existingTheme;
+            }
+          }
+          saveState(fresh, store);
+          return fresh;
+        }
+
+        function resetDemoState(storage, nowMs) {
+          var store = storage === undefined ? getDefaultStorage() : storage;
+          var ts = typeof nowMs === 'number' ? nowMs : Date.now();
+          if (store) {
+            try {
+              store.clear();
+            } catch (e) {
+              store.removeItem(STORAGE_KEY);
+              store.removeItem(THEME_STORAGE_KEY);
+            }
+          }
+          var fresh = createInitialState(ts);
+          saveState(fresh, store);
+          return fresh;
+        }
+
+        function getActiveMember(state) {
+          for (var i = 0; i < state.members.length; i++) {
+            if (state.members[i].id === state.activeMemberId) return state.members[i];
+          }
+          return state.members[0];
+        }
+
+        function getMemberById(state, memberId) {
+          for (var i = 0; i < state.members.length; i++) {
+            if (state.members[i].id === memberId) return state.members[i];
+          }
+          return null;
+        }
+
+        function getOfferById(state, offerId) {
+          for (var i = 0; i < state.offers.length; i++) {
+            if (state.offers[i].id === offerId) return state.offers[i];
+          }
+          return null;
+        }
+
+        function setActiveMember(state, memberId, storage) {
+          if (!getMemberById(state, memberId)) return state;
+          var next = Object.assign({}, state, { activeMemberId: memberId });
+          saveState(next, storage);
+          return next;
+        }
+
+        function setActiveTab(state, tabId, storage) {
+          if (!VALID_TAB_IDS[tabId]) return state;
+          var next = Object.assign({}, state, { activeTab: tabId });
+          saveState(next, storage);
+          return next;
+        }
+
+        function setTheme(state, theme, storage) {
+          var normalized = theme === 'dark' ? 'dark' : 'light';
+          var next = Object.assign({}, state, { theme: normalized });
+          saveState(next, storage);
+          return next;
+        }
+
+        function toggleMemberInterest(state, memberId, category, storage) {
+          if (CATEGORIES.indexOf(category) === -1) return state;
+          var nextMembers = state.members.map(function (member) {
+            if (member.id !== memberId) return member;
+            var current = Array.isArray(member.interests) ? member.interests.slice() : [];
+            var idx = current.indexOf(category);
+            if (idx >= 0) {
+              current.splice(idx, 1);
+            } else {
+              current.push(category);
+            }
+            return Object.assign({}, member, { interests: current });
+          });
+
+          var next = Object.assign({}, state, { members: nextMembers });
+          saveState(next, storage);
+          return next;
+        }
+
+        function getAverageRating(offer) {
+          var ratings = offer && Array.isArray(offer.ratings) ? offer.ratings : [];
+          if (ratings.length === 0) return 0;
+          var sum = 0;
+          for (var i = 0; i < ratings.length; i++) {
+            sum += Number(ratings[i].stars || 0);
+          }
+          return Number((sum / ratings.length).toFixed(1));
+        }
+
+        function getOpenFutureSlots(offer, nowMs) {
+          var ts = typeof nowMs === 'number' ? nowMs : Date.now();
+          var slots = offer && Array.isArray(offer.timeSlots) ? offer.timeSlots : [];
+          return slots.filter(function (slot) {
+            return !slot.isBooked && slot.startTime > ts;
+          });
+        }
+
+        function getActiveLearnerBookings(state, learnerId) {
+          return (state.bookings || []).filter(function (b) {
+            return b.learnerId === learnerId && b.status === 'Booked';
+          });
+        }
+
+        function getRecommendations(state, memberId, nowMs) {
+          var ts = typeof nowMs === 'number' ? nowMs : Date.now();
+          var member = getMemberById(state, memberId);
+          if (!member) return [];
+
+          var interestSet = {};
+          var interests = Array.isArray(member.interests) ? member.interests : [];
+          for (var i = 0; i < interests.length; i++) {
+            interestSet[interests[i]] = true;
+          }
+
+          var bookedCatSet = {};
+          var bookings = state.bookings || [];
+          for (var b = 0; b < bookings.length; b++) {
+            if (bookings[b].learnerId === member.id) {
+              bookedCatSet[bookings[b].category] = true;
+            }
+          }
+
+          var matches = [];
+          for (var o = 0; o < state.offers.length; o++) {
+            var offer = state.offers[o];
+            // Exclude own offers and Fully Booked offers
+            if (offer.mentorId === member.id) continue;
+            var openSlots = getOpenFutureSlots(offer, ts);
+            if (openSlots.length === 0) continue;
+
+            var byInterest = Boolean(interestSet[offer.category]);
+            var byHistory = Boolean(bookedCatSet[offer.category]);
+            if (!byInterest && !byHistory) continue;
+
+            var reason =
+              byInterest && byHistory
+                ? 'Matches your ' + offer.category + ' interest & booked history'
+                : byInterest
+                  ? 'Matches your ' + offer.category + ' interest'
+                  : 'Because you booked ' + offer.category;
+
+            var score = (byInterest ? 2 : 0) + (byHistory ? 1 : 0) + getAverageRating(offer) / 10;
+            matches.push({
+              offer: offer,
+              reason: reason,
+              score: score,
+              openSlotsCount: openSlots.length,
+            });
+          }
+
+          matches.sort(function (a, b) {
+            if (b.score !== a.score) return b.score - a.score;
+            return a.offer.creditCost - b.offer.creditCost;
+          });
+
+          return matches.slice(0, 3);
+        }
+
+        function filterAndSortOffers(offers, criteria) {
+          var query = (criteria.search || '').trim().toLowerCase();
+          var category = criteria.category || 'ALL';
+          var level = criteria.level || 'ALL';
+          var sortBy = criteria.sortBy || 'rating-desc';
+
+          var filtered = offers.filter(function (offer) {
+            if (category !== 'ALL' && offer.category !== category) return false;
+            if (level !== 'ALL' && offer.level !== level) return false;
+            if (query) {
+              var titleMatch = offer.title.toLowerCase().indexOf(query) !== -1;
+              var mentorMatch = offer.mentorName.toLowerCase().indexOf(query) !== -1;
+              if (!titleMatch && !mentorMatch) return false;
+            }
+            return true;
+          });
+
+          filtered.sort(function (a, b) {
+            var rA = getAverageRating(a);
+            var rB = getAverageRating(b);
+            switch (sortBy) {
+              case 'cost-asc':
+                return a.creditCost - b.creditCost || rB - rA;
+              case 'cost-desc':
+                return b.creditCost - a.creditCost || rB - rA;
+              case 'rating-asc':
+                return rA - rB || a.creditCost - b.creditCost;
+              case 'rating-desc':
+              default:
+                return rB - rA || a.creditCost - b.creditCost;
+            }
+          });
+
+          return filtered;
+        }
+
+        function formatSlotRange(startTime, endTime) {
+          var start = new Date(startTime);
+          var end = new Date(endTime);
+          var dateLabel = start.toLocaleDateString(undefined, {
+            weekday: 'short',
+            month: 'short',
+            day: 'numeric',
+          });
+          var startLabel = start.toLocaleTimeString(undefined, {
+            hour: 'numeric',
+            minute: '2-digit',
+          });
+          var endLabel = end.toLocaleTimeString(undefined, {
+            hour: 'numeric',
+            minute: '2-digit',
+          });
+          return {
+            dateLabel: dateLabel,
+            startLabel: startLabel,
+            endLabel: endLabel,
+            fullLabel: dateLabel + ', ' + startLabel + ' – ' + endLabel,
+          };
+        }
+
+        /**
+         * Enforces all 5 mandatory booking validation blocks.
+         */
+        function validateBooking(state, learnerId, offerId, slotId, nowMs) {
+          var ts = typeof nowMs === 'number' ? nowMs : Date.now();
+          var learner = getMemberById(state, learnerId);
+          var offer = getOfferById(state, offerId);
+
+          if (!learner || !offer) {
+            return {
+              ok: false,
+              code: 'NOT_FOUND',
+              message: 'Selected member or skill offer could not be found.',
+            };
+          }
+
+          // Block 5: Learner cannot book their own offer
+          if (offer.mentorId === learner.id) {
+            return {
+              ok: false,
+              code: 'OWN_OFFER',
+              message: 'You cannot book your own skill offer (' + offer.title + '). Switch members to test booking this listing.',
+            };
+          }
+
+          var slot = null;
+          for (var i = 0; i < offer.timeSlots.length; i++) {
+            if (offer.timeSlots[i].id === slotId) {
+              slot = offer.timeSlots[i];
+              break;
+            }
+          }
+
+          // Block 2: Slot is already booked or startTime <= Date.now()
+          if (!slot || slot.isBooked || slot.startTime <= ts) {
+            return {
+              ok: false,
+              code: 'SLOT_UNAVAILABLE',
+              message: 'This time slot is unavailable (already booked or in the past). Choose an open future slot.',
+            };
+          }
+
+          // Block 1: Insufficient credits (balance < creditCost)
+          var liveBalance = computeMemberBalance(state, learner.id);
+          if (liveBalance < offer.creditCost) {
+            return {
+              ok: false,
+              code: 'INSUFFICIENT_CREDITS',
+              message:
+                'Insufficient credits: ' +
+                learner.name +
+                ' has ' +
+                liveBalance +
+                ' cr, but "' +
+                offer.title +
+                '" costs ' +
+                offer.creditCost +
+                ' cr.',
+            };
+          }
+
+          // Block 3: Learner already holds 3 active (status === 'Booked') sessions
+          var activeBookings = getActiveLearnerBookings(state, learner.id);
+          if (activeBookings.length >= MAX_ACTIVE_BOOKINGS) {
+            return {
+              ok: false,
+              code: 'MAX_ACTIVE_SESSIONS',
+              message:
+                'Active booking limit reached: ' +
+                learner.name +
+                ' already holds ' +
+                activeBookings.length +
+                ' active booked sessions (maximum ' +
+                MAX_ACTIVE_BOOKINGS +
+                ').',
+            };
+          }
+
+          // Block 4: Overlapping [startTime, endTime] with another active Booked session
+          for (var j = 0; j < activeBookings.length; j++) {
+            var existing = activeBookings[j];
+            if (existing.startTime < slot.endTime && slot.startTime < existing.endTime) {
+              var conflictTime = formatSlotRange(existing.startTime, existing.endTime).fullLabel;
+              return {
+                ok: false,
+                code: 'TIME_OVERLAP',
+                message:
+                  'Schedule overlap detected: this slot conflicts with your booked session "' +
+                  existing.offerTitle +
+                  '" (' +
+                  conflictTime +
+                  ').',
+              };
+            }
+          }
+
+          return { ok: true, slot: slot, learner: learner, offer: offer };
+        }
+
+        function generateBookingId(bookings) {
+          var existing = {};
+          var maxNum = 1000;
+          for (var i = 0; i < bookings.length; i++) {
+            existing[bookings[i].id] = true;
+            var match = /^BK-(\d{4})$/.exec(bookings[i].id);
+            if (match) {
+              var n = parseInt(match[1], 10);
+              if (n > maxNum) maxNum = n;
+            }
+          }
+          var candidateNum = maxNum + 1;
+          while (existing['BK-' + String(candidateNum).padStart(4, '0')]) {
+            candidateNum += 1;
+          }
+          return 'BK-' + String(candidateNum).padStart(4, '0');
+        }
+
+        function bookSession(state, learnerId, offerId, slotId, nowMs, storage) {
+          var ts = typeof nowMs === 'number' ? nowMs : Date.now();
+          var check = validateBooking(state, learnerId, offerId, slotId, ts);
+          if (!check.ok) {
+            return { ok: false, code: check.code, message: check.message, state: state };
+          }
+
+          var learner = check.learner;
+          var offer = check.offer;
+          var slot = check.slot;
+          var bookingId = generateBookingId(state.bookings);
+
+          var newBooking = {
+            id: bookingId,
+            offerId: offer.id,
+            offerTitle: offer.title,
+            category: offer.category,
+            level: offer.level,
+            duration: offer.duration,
+            learnerId: learner.id,
+            learnerName: learner.name,
+            mentorId: offer.mentorId,
+            mentorName: offer.mentorName,
+            slotId: slot.id,
+            startTime: slot.startTime,
+            endTime: slot.endTime,
+            credits: offer.creditCost,
+            status: 'Booked',
+            rated: false,
+            quizCompleted: false,
+            isBarter: false,
+          };
+
+          var newLedgerEntry = {
+            id: 'LED-' + (1001 + state.ledger.length),
+            memberId: learner.id,
+            type: 'Booking',
+            amount: -offer.creditCost,
+            sessionId: bookingId,
+            description: 'Booked: ' + offer.title + ' with ' + offer.mentorName,
+            timestamp: ts,
+          };
+
+          var nextOffers = state.offers.map(function (o) {
+            if (o.id !== offer.id) return o;
+            return Object.assign({}, o, {
+              timeSlots: o.timeSlots.map(function (s) {
+                if (s.id !== slot.id) return s;
+                return Object.assign({}, s, { isBooked: true });
+              }),
+            });
+          });
+
+          var nextBookings = state.bookings.concat([newBooking]);
+          var nextLedger = state.ledger.concat([newLedgerEntry]);
+          var nextMembers = reconcileMemberBalances(state.members, nextLedger);
+
+          var nextState = Object.assign({}, state, {
+            members: nextMembers,
+            offers: nextOffers,
+            bookings: nextBookings,
+            ledger: nextLedger,
+          });
+
+          saveState(nextState, storage);
+          return {
+            ok: true,
+            state: nextState,
+            booking: newBooking,
+            ledgerEntry: newLedgerEntry,
+          };
+        }
+
+        /* ======================================================================
+           Stage 2: Credit Wallet Summary, Ledger Filtering, Audit & CSV Export
+           ====================================================================== */
+        var WALLET_FILTER_TABS = [
+          { id: 'ALL', label: 'All Transactions' },
+          { id: 'Booking', label: 'Spent (Bookings)' },
+          { id: 'Earning', label: 'Earned (Mentoring)' },
+          { id: 'Refund', label: 'Refunded' },
+        ];
+
+        function formatSignedDelta(amount) {
+          var n = Number(amount || 0);
+          if (n > 0) return '+' + n;
+          return String(n);
+        }
+
+        function resolveLedgerSessionTitle(state, entry) {
+          var bookings = state && Array.isArray(state.bookings) ? state.bookings : [];
+          if (entry && entry.sessionId) {
+            for (var i = 0; i < bookings.length; i++) {
+              if (bookings[i].id === entry.sessionId && bookings[i].offerTitle) {
+                return bookings[i].offerTitle;
+              }
+            }
+          }
+          var desc = entry && entry.description ? String(entry.description) : '';
+          var stripped = desc.replace(/^(Booked|Refunded|Earned|Completed|Refund|Earning):\s*/i, '');
+          var withIdx = stripped.indexOf(' with ');
+          if (withIdx > 0) return stripped.slice(0, withIdx).trim();
+          var forIdx = stripped.indexOf(' for ');
+          if (forIdx > 0) return stripped.slice(0, forIdx).trim();
+          return stripped || 'Peer Skill Session';
+        }
+
+        function getMemberLedgerEntries(state, memberId, filterType) {
+          var filter = filterType || 'ALL';
+          var ledger = state && Array.isArray(state.ledger) ? state.ledger : [];
+          var bookings = state && Array.isArray(state.bookings) ? state.bookings : [];
+          var bookingMap = {};
+          for (var b = 0; b < bookings.length; b++) {
+            bookingMap[bookings[b].id] = bookings[b];
+          }
+
+          var indexed = [];
+          for (var i = 0; i < ledger.length; i++) {
+            var entry = ledger[i];
+            if (entry.memberId !== memberId) continue;
+            if (filter !== 'ALL' && entry.type !== filter) continue;
+            var relatedBooking = entry.sessionId ? bookingMap[entry.sessionId] || null : null;
+            indexed.push({
+              orderIndex: i,
+              entry: Object.assign({}, entry, {
+                sessionTitle: resolveLedgerSessionTitle(state, entry),
+                bookingStatus: relatedBooking ? relatedBooking.status : null,
+                signedAmountLabel: formatSignedDelta(entry.amount),
+              }),
+            });
+          }
+
+          indexed.sort(function (a, b) {
+            var diff = Number(b.entry.timestamp || 0) - Number(a.entry.timestamp || 0);
+            if (diff !== 0) return diff;
+            return b.orderIndex - a.orderIndex;
+          });
+
+          return indexed.map(function (item) {
+            return item.entry;
+          });
+        }
+
+        function computeWalletSummary(state, memberId) {
+          var member = getMemberById(state, memberId);
+          var ledger = state && Array.isArray(state.ledger) ? state.ledger : [];
+          var bookings = state && Array.isArray(state.bookings) ? state.bookings : [];
+
+          var netLedger = 0;
+          var totalEarned = 0;
+          var earnedCount = 0;
+          var totalSpent = 0;
+          var spentCount = 0;
+          var totalRefunded = 0;
+          var refundCount = 0;
+          var totalTransactions = 0;
+
+          for (var i = 0; i < ledger.length; i++) {
+            var entry = ledger[i];
+            if (entry.memberId !== memberId) continue;
+            var amt = Number(entry.amount || 0);
+            netLedger += amt;
+            totalTransactions += 1;
+
+            if (entry.type === 'Earning' && amt > 0) {
+              totalEarned += amt;
+              earnedCount += 1;
+            } else if (entry.type === 'Booking' && amt < 0) {
+              totalSpent += Math.abs(amt);
+              spentCount += 1;
+            } else if (entry.type === 'Refund' && amt > 0) {
+              totalRefunded += amt;
+              refundCount += 1;
+            }
+          }
+
+          var lockedInEscrow = 0;
+          var escrowSessionCount = 0;
+          for (var b = 0; b < bookings.length; b++) {
+            var booking = bookings[b];
+            if (
+              booking.learnerId === memberId &&
+              booking.status === 'Booked' &&
+              !booking.isBarter
+            ) {
+              lockedInEscrow += Number(booking.credits || 0);
+              escrowSessionCount += 1;
+            }
+          }
+
+          var expectedBalance = BASE_CREDITS + netLedger;
+          var currentBalance = member ? Number(member.credits) : expectedBalance;
+          var isVerified = Boolean(member) && expectedBalance === currentBalance;
+          var signedNetStr = formatSignedDelta(netLedger);
+          var auditText =
+            'Audit Check: Starting (' +
+            BASE_CREDITS +
+            ') + Net Ledger (' +
+            signedNetStr +
+            ') = Current Balance (' +
+            currentBalance +
+            ') — ' +
+            (isVerified ? 'Verified' : 'Mismatch Detected');
+
+          return {
+            memberId: memberId,
+            memberName: member ? member.name : '',
+            baseCredits: BASE_CREDITS,
+            netLedger: netLedger,
+            signedNetLedger: signedNetStr,
+            availableBalance: currentBalance,
+            expectedBalance: expectedBalance,
+            isVerified: isVerified,
+            lockedInEscrow: lockedInEscrow,
+            escrowSessionCount: escrowSessionCount,
+            totalEarned: totalEarned,
+            earnedCount: earnedCount,
+            totalSpent: totalSpent,
+            spentCount: spentCount,
+            totalRefunded: totalRefunded,
+            refundCount: refundCount,
+            totalTransactions: totalTransactions,
+            countsByFilter: {
+              ALL: totalTransactions,
+              Booking: spentCount,
+              Earning: earnedCount,
+              Refund: refundCount,
+            },
+            auditText: auditText,
+          };
+        }
+
+        function buildLedgerCsvFilename(memberName) {
+          var safe = String(memberName || 'member')
+            .trim()
+            .replace(/\s+/g, '-')
+            .replace(/[^a-zA-Z0-9_-]/g, '');
+          return 'skillswap-ledger-' + (safe || 'member') + '.csv';
+        }
+
+        function escapeCsvCell(value) {
+          var str = value === null || value === undefined ? '' : String(value);
+          if (/[",\r\n]/.test(str)) {
+            return '"' + str.replace(/"/g, '""') + '"';
+          }
+          return str;
+        }
+
+        function buildLedgerCsv(state, memberId) {
+          var member = getMemberById(state, memberId);
+          var entries = getMemberLedgerEntries(state, memberId, 'ALL');
+          var headers = [
+            'Date & Time',
+            'Transaction Type',
+            'Session Title',
+            'Description',
+            'Related Booking ID',
+            'Signed Credit Amount',
+          ];
+
+          var lines = [headers.map(escapeCsvCell).join(',')];
+          for (var i = 0; i < entries.length; i++) {
+            var item = entries[i];
+            var isoTime = new Date(item.timestamp).toISOString();
+            var row = [
+              isoTime,
+              item.type,
+              item.sessionTitle,
+              item.description,
+              item.sessionId || '',
+              item.signedAmountLabel,
+            ];
+            lines.push(row.map(escapeCsvCell).join(','));
+          }
+
+          return {
+            filename: buildLedgerCsvFilename(member ? member.name : memberId),
+            csv: lines.join('\r\n') + '\r\n',
+            rowCount: entries.length,
+          };
+        }
+
+        globalScope.SkillSwapCore = {
+          ROLL_NUMBER: ROLL_NUMBER,
+          BASE_CREDITS: BASE_CREDITS,
+          MAX_ACTIVE_BOOKINGS: MAX_ACTIVE_BOOKINGS,
+          STORAGE_KEY: STORAGE_KEY,
+          THEME_STORAGE_KEY: THEME_STORAGE_KEY,
+          CATEGORIES: CATEGORIES,
+          LEVELS: LEVELS,
+          TABS: TABS,
+          WALLET_FILTER_TABS: WALLET_FILTER_TABS,
+          createInitialState: createInitialState,
+          loadState: loadState,
+          saveState: saveState,
+          resetDemoState: resetDemoState,
+          computeLedgerSum: computeLedgerSum,
+          computeMemberBalance: computeMemberBalance,
+          computeWalletSummary: computeWalletSummary,
+          getMemberLedgerEntries: getMemberLedgerEntries,
+          formatSignedDelta: formatSignedDelta,
+          buildLedgerCsvFilename: buildLedgerCsvFilename,
+          escapeCsvCell: escapeCsvCell,
+          buildLedgerCsv: buildLedgerCsv,
+          getActiveMember: getActiveMember,
+          getMemberById: getMemberById,
+          getOfferById: getOfferById,
+          setActiveMember: setActiveMember,
+          setActiveTab: setActiveTab,
+          setTheme: setTheme,
+          toggleMemberInterest: toggleMemberInterest,
+          getAverageRating: getAverageRating,
+          getOpenFutureSlots: getOpenFutureSlots,
+          getActiveLearnerBookings: getActiveLearnerBookings,
+          getRecommendations: getRecommendations,
+          filterAndSortOffers: filterAndSortOffers,
+          formatSlotRange: formatSlotRange,
+          validateBooking: validateBooking,
+          bookSession: bookSession,
+        };
+      })(typeof window !== 'undefined' ? window : globalThis);
+    </script>
+
+    <!-- Pure Vanilla JS UI & Interactive Application Controller -->
+    <script id="skillswap-app">
+      (function () {
+        'use strict';
+
+        var Core = window.SkillSwapCore;
+        if (!Core) return;
+
+        var SVG_NS = 'http://www.w3.org/2000/svg';
+
+        function el(tag, attrs) {
+          var node = document.createElement(tag);
+          var props = attrs || {};
+          var keys = Object.keys(props);
+          for (var i = 0; i < keys.length; i++) {
+            var key = keys[i];
+            var val = props[key];
+            if (val === undefined || val === null || val === false) continue;
+            if (key === 'className') {
+              node.className = String(val);
+            } else if (key === 'value' && (tag === 'input' || tag === 'select' || tag === 'option')) {
+              node.value = String(val);
+            } else if (key === 'checked' && tag === 'input') {
+              node.checked = Boolean(val);
+            } else if (key === 'selected' && tag === 'option') {
+              node.selected = Boolean(val);
+            } else if (key.indexOf('on') === 0 && typeof val === 'function') {
+              node.addEventListener(key.slice(2).toLowerCase(), val);
+            } else if (val === true) {
+              node.setAttribute(key, '');
+            } else {
+              node.setAttribute(key, String(val));
+            }
+          }
+
+          for (var a = 2; a < arguments.length; a++) {
+            var arg = arguments[a];
+            if (Array.isArray(arg)) {
+              for (var c = 0; c < arg.length; c++) {
+                appendChildSafe(node, arg[c]);
+              }
+            } else {
+              appendChildSafe(node, arg);
+            }
+          }
+          return node;
+        }
+
+        function appendChildSafe(parent, child) {
+          if (child === null || child === undefined || child === false) return;
+          if (child instanceof Node) {
+            parent.appendChild(child);
+          } else {
+            parent.appendChild(document.createTextNode(String(child)));
+          }
+        }
+
+        function createIconCircle(kind) {
+          var svg = document.createElementNS(SVG_NS, 'svg');
+          svg.setAttribute('width', '16');
+          svg.setAttribute('height', '16');
+          svg.setAttribute('viewBox', '0 0 24 24');
+          svg.setAttribute('fill', 'none');
+          svg.setAttribute('stroke', 'currentColor');
+          svg.setAttribute('stroke-width', '2');
+          svg.setAttribute('stroke-linecap', 'round');
+          svg.setAttribute('stroke-linejoin', 'round');
+          svg.setAttribute('aria-hidden', 'true');
+
+          var paths = {
+            layers: ['M12 2 2 7l10 5 10-5-10-5Z', 'M2 17l10 5 10-5', 'M2 12l10 5 10-5'],
+            calendar: [
+              'M8 2v4',
+              'M16 2v4',
+              'M3 10h18',
+              'M5 4h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2Z',
+            ],
+            users: [
+              'M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2',
+              'M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8Z',
+              'M22 21v-2a4 4 0 0 0-3-3.87',
+              'M16 3.13a4 4 0 0 1 0 7.75',
+            ],
+            wallet: [
+              'M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1',
+              'M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4',
+            ],
+            clock: ['M12 6v6l4 2', 'M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20Z'],
+            check: ['M20 6 9 17l-5-5'],
+            lock: [
+              'M7 11V7a5 5 0 0 1 10 0v4',
+              'M5 11h14a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2Z',
+            ],
+            trendingUp: ['M22 7 13.5 15.5 8.5 10.5 2 17', 'M16 7h6v6'],
+            arrowDownRight: ['M7 7 17 17', 'M17 7v10H7'],
+            download: ['M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4', 'M7 10l5 5 5-5', 'M12 15V3'],
+            award: [
+              'M12 15a7 7 0 1 0 0-14 7 7 0 0 0 0 14Z',
+              'M8.21 13.89 7 23l5-3 5 3-1.21-9.12',
+            ],
+          };
+
+          var list = paths[kind] || paths.layers;
+          for (var i = 0; i < list.length; i++) {
+            var p = document.createElementNS(SVG_NS, 'path');
+            p.setAttribute('d', list[i]);
+            svg.appendChild(p);
+          }
+          return el('span', { className: 'icon-circle', 'aria-hidden': 'true' }, svg);
+        }
+
+        function createStatBlock(label, value, subtext, iconKind) {
+          return el(
+            'div',
+            { className: 'metric-cell' },
+            el(
+              'div',
+              { className: 'metric-cell__top' },
+              el('span', { className: 'metric-cell__label' }, label),
+              createIconCircle(iconKind || 'layers')
+            ),
+            el('strong', { className: 'metric-cell__value tabular' }, value),
+            subtext ? el('span', { className: 'metric-cell__sub' }, subtext) : null
+          );
+        }
+
+        function createToastManager(containerEl) {
+          var seq = 0;
+          return {
+            show: function (opts) {
+              if (!containerEl) return;
+              seq += 1;
+              var tone = opts.tone === 'success' || opts.tone === 'error' ? opts.tone : 'info';
+              var toneLabel = tone === 'success' ? 'Success' : tone === 'error' ? 'Blocked' : 'Notice';
+
+              var closeBtn = el(
+                'button',
+                {
+                  type: 'button',
+                  className: 'toast__close',
+                  'aria-label': 'Dismiss ' + opts.title,
+                },
+                '×'
+              );
+
+              var toastNode = el(
+                'div',
+                {
+                  id: 'toast-' + seq,
+                  className: 'toast toast--' + tone,
+                  role: tone === 'error' ? 'alert' : 'status',
+                },
+                el(
+                  'div',
+                  { className: 'toast__content' },
+                  el(
+                    'div',
+                    { className: 'toast__header' },
+                    el('span', { className: 'toast__tone' }, toneLabel),
+                    el('span', { className: 'sep', 'aria-hidden': 'true' }, '·'),
+                    el('strong', { className: 'toast__title' }, opts.title)
+                  ),
+                  opts.message ? el('p', { className: 'toast__message' }, opts.message) : null
+                ),
+                closeBtn
+              );
+
+              var dismissed = false;
+              function dismiss() {
+                if (dismissed) return;
+                dismissed = true;
+                toastNode.classList.add('toast--leaving');
+                window.setTimeout(function () {
+                  toastNode.remove();
+                }, 180);
+              }
+
+              closeBtn.addEventListener('click', dismiss);
+              containerEl.appendChild(toastNode);
+
+              var duration = typeof opts.durationMs === 'number' ? opts.durationMs : 4600;
+              if (duration > 0) {
+                window.setTimeout(dismiss, duration);
+              }
+            },
+          };
+        }
+
+        function createModalManager(refs) {
+          var lastFocused = null;
+
+          function close() {
+            if (!refs.backdropEl || refs.backdropEl.hidden) return;
+            refs.backdropEl.hidden = true;
+            refs.backdropEl.setAttribute('aria-hidden', 'true');
+            document.body.classList.remove('modal-open');
+            refs.bodyEl.replaceChildren();
+            refs.footerEl.replaceChildren();
+            if (lastFocused && typeof lastFocused.focus === 'function') {
+              lastFocused.focus();
+            }
+            lastFocused = null;
+          }
+
+          function open(config) {
+            lastFocused = document.activeElement;
+            refs.titleEl.textContent = config.title;
+            refs.bodyEl.replaceChildren();
+            refs.footerEl.replaceChildren();
+
+            if (config.body instanceof Node) {
+              refs.bodyEl.appendChild(config.body);
+            } else if (typeof config.body === 'string') {
+              refs.bodyEl.appendChild(el('p', { className: 'modal-text' }, config.body));
+            }
+
+            var actions = config.actions || [];
+            for (var i = 0; i < actions.length; i++) {
+              (function (action) {
+                var variantClass =
+                  action.variant === 'danger'
+                    ? 'btn--danger'
+                    : action.variant === 'primary'
+                      ? 'btn--primary'
+                      : 'btn--secondary';
+                var btn = el(
+                  'button',
+                  {
+                    type: 'button',
+                    id: action.id || undefined,
+                    className: 'btn ' + variantClass,
+                    disabled: Boolean(action.disabled),
+                    onClick: function () {
+                      if (typeof action.onClick === 'function') {
+                        action.onClick({ close: close });
+                      } else {
+                        close();
+                      }
+                    },
+                  },
+                  action.label
+                );
+                refs.footerEl.appendChild(btn);
+              })(actions[i]);
+            }
+
+            refs.backdropEl.hidden = false;
+            refs.backdropEl.setAttribute('aria-hidden', 'false');
+            document.body.classList.add('modal-open');
+            refs.dialogEl.focus();
+          }
+
+          refs.closeBtnEl.addEventListener('click', close);
+          refs.backdropEl.addEventListener('click', function (event) {
+            if (event.target === refs.backdropEl) close();
+          });
+          document.addEventListener('keydown', function (event) {
+            if (event.key === 'Escape' && !refs.backdropEl.hidden) close();
+          });
+
+          return { open: open, close: close };
+        }
+
+        function formatDateShort(ts) {
+          var d = new Date(ts);
+          return (
+            d.toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: 'numeric' }) +
+            ', ' +
+            d.toLocaleTimeString(undefined, { hour: 'numeric', minute: '2-digit' })
+          );
+        }
+
+        function createInlineSvg(paths, size) {
+          var svg = document.createElementNS(SVG_NS, 'svg');
+          svg.setAttribute('width', String(size || 15));
+          svg.setAttribute('height', String(size || 15));
+          svg.setAttribute('viewBox', '0 0 24 24');
+          svg.setAttribute('fill', 'none');
+          svg.setAttribute('stroke', 'currentColor');
+          svg.setAttribute('stroke-width', '2');
+          svg.setAttribute('stroke-linecap', 'round');
+          svg.setAttribute('stroke-linejoin', 'round');
+          svg.setAttribute('aria-hidden', 'true');
+          for (var i = 0; i < paths.length; i++) {
+            var p = document.createElementNS(SVG_NS, 'path');
+            p.setAttribute('d', paths[i]);
+            svg.appendChild(p);
+          }
+          return svg;
+        }
+
+        function initApp() {
+          var state = Core.loadState();
+          var filters = {
+            search: '',
+            category: 'ALL',
+            level: 'ALL',
+            sortBy: 'rating-desc',
+          };
+          var walletFilter = 'ALL';
+
+          var brandHomeLink = document.getElementById('brand-home-link');
+          var tabButtons = Array.prototype.slice.call(document.querySelectorAll('.nav-tab[data-tab]'));
+          var memberSelect = document.getElementById('member-select');
+          var resetDemoBtn = document.getElementById('reset-demo-btn');
+          var themeToggleBtn = document.getElementById('theme-toggle-btn');
+          var themeIconMoon = document.getElementById('theme-icon-moon');
+          var themeIconSun = document.getElementById('theme-icon-sun');
+          var themeToggleLabel = document.getElementById('theme-toggle-label');
+          var activeMemberStrip = document.getElementById('active-member-strip');
+          var tabViewRoot = document.getElementById('tab-view-root');
+          var mainPanel = document.getElementById('panel-main');
+
+          var toast = createToastManager(document.getElementById('toast-container'));
+          var modal = createModalManager({
+            backdropEl: document.getElementById('modal-backdrop'),
+            dialogEl: document.getElementById('modal-dialog'),
+            titleEl: document.getElementById('modal-title'),
+            bodyEl: document.getElementById('modal-body'),
+            footerEl: document.getElementById('modal-footer'),
+            closeBtnEl: document.getElementById('modal-close-btn'),
+          });
+
+          function applyTheme(theme) {
+            var isDark = theme === 'dark';
+            document.documentElement.dataset.theme = isDark ? 'dark' : 'light';
+            document.documentElement.classList.toggle('dark', isDark);
+
+            themeToggleBtn.setAttribute('aria-pressed', String(isDark));
+            themeToggleBtn.setAttribute(
+              'aria-label',
+              isDark ? 'Switch to light mode' : 'Switch to dark mode'
+            );
+            themeIconMoon.classList.toggle('is-hidden', isDark);
+            themeIconSun.classList.toggle('is-hidden', !isDark);
+            themeToggleLabel.textContent = isDark ? 'Light' : 'Dark';
+          }
+
+          function renderMemberSwitcher() {
+            memberSelect.replaceChildren();
+            for (var i = 0; i < state.members.length; i++) {
+              var m = state.members[i];
+              var label =
+                m.name +
+                ' · ' +
+                m.credits +
+                ' cr · ' +
+                m.xp +
+                ' XP · ' +
+                m.barterWarnings +
+                ' warn';
+              memberSelect.appendChild(
+                el(
+                  'option',
+                  { value: m.id, selected: m.id === state.activeMemberId },
+                  label
+                )
+              );
+            }
+          }
+
+          function renderActiveMemberStrip() {
+            var m = Core.getActiveMember(state);
+            var activeBookingsCount = Core.getActiveLearnerBookings(state, m.id).length;
+
+            activeMemberStrip.replaceChildren(
+              el(
+                'div',
+                { className: 'member-summary__line' },
+                el('span', { className: 'member-summary__label' }, 'Active Member'),
+                el('strong', { className: 'member-summary__name' }, m.name)
+              ),
+              el(
+                'div',
+                { className: 'member-summary__meta tabular' },
+                el('span', {}, m.credits + ' credits'),
+                el('span', { className: 'sep', 'aria-hidden': 'true' }, '·'),
+                el('span', {}, m.xp + ' XP'),
+                el('span', { className: 'sep', 'aria-hidden': 'true' }, '·'),
+                el('span', {}, activeBookingsCount + '/3 active sessions'),
+                el('span', { className: 'sep', 'aria-hidden': 'true' }, '·'),
+                el('span', {}, m.barterWarnings + ' warnings')
+              )
+            );
+          }
+
+          function renderNavTabs() {
+            for (var i = 0; i < tabButtons.length; i++) {
+              var btn = tabButtons[i];
+              var isSelected = btn.dataset.tab === state.activeTab;
+              btn.setAttribute('aria-selected', String(isSelected));
+              btn.classList.toggle('nav-tab--active', isSelected);
+              if (isSelected) {
+                mainPanel.setAttribute('aria-labelledby', btn.id);
+              }
+            }
+          }
+
+          function openBookingModal(offer) {
+            var nowMs = Date.now();
+            var learner = Core.getActiveMember(state);
+            var activeBookings = Core.getActiveLearnerBookings(state, learner.id);
+            var openFutureSlots = Core.getOpenFutureSlots(offer, nowMs);
+
+            var selectedSlotId = openFutureSlots.length > 0 ? openFutureSlots[0].id : (offer.timeSlots[0] ? offer.timeSlots[0].id : '');
+            var errorBox = el('div', { className: 'modal-alert is-hidden', role: 'alert', id: 'booking-modal-error' });
+
+            // Pre-check if own offer so user sees immediate notice AND can test Confirm Booking block
+            if (offer.mentorId === learner.id) {
+              errorBox.textContent =
+                'Own-offer block: You cannot book your own listing (' + offer.title + ').';
+              errorBox.classList.remove('is-hidden');
+            }
+
+            var slotListEl = el('div', { className: 'slot-picker-list', role: 'radiogroup', 'aria-label': 'Available time slots' });
+
+            function renderSlotOptions() {
+              slotListEl.replaceChildren();
+              for (var i = 0; i < offer.timeSlots.length; i++) {
+                (function (slot) {
+                  var isPast = slot.startTime <= nowMs;
+                  var isUnavailable = slot.isBooked || isPast;
+                  var range = Core.formatSlotRange(slot.startTime, slot.endTime);
+
+                  // Check if slot overlaps an active booking for quick visual cue
+                  var overlapsExisting = activeBookings.some(function (b) {
+                    return b.startTime < slot.endTime && slot.startTime < b.endTime;
+                  });
+
+                  var statusText = slot.isBooked
+                    ? 'Already Booked'
+                    : isPast
+                      ? 'Past Start Time'
+                      : overlapsExisting
+                        ? 'Conflicts with Schedule'
+                        : 'Open';
+                  var statusClass = isUnavailable
+                    ? 'slot-status slot-status--blocked'
+                    : overlapsExisting
+                      ? 'slot-status slot-status--warn'
+                      : 'slot-status slot-status--open';
+
+                  var radio = el('input', {
+                    type: 'radio',
+                    name: 'booking-slot-choice',
+                    className: 'slot-option__radio',
+                    value: slot.id,
+                    checked: slot.id === selectedSlotId,
+                    onChange: function () {
+                      selectedSlotId = slot.id;
+                      renderSlotOptions();
+                    },
+                  });
+
+                  var row = el(
+                    'label',
+                    {
+                      className:
+                        'slot-option' +
+                        (slot.id === selectedSlotId ? ' slot-option--selected' : '') +
+                        (isUnavailable ? ' slot-option--unavailable' : ''),
+                    },
+                    el(
+                      'span',
+                      { className: 'slot-option__left tabular' },
+                      radio,
+                      el('span', {}, range.fullLabel)
+                    ),
+                    el('span', { className: statusClass }, statusText)
+                  );
+
+                  slotListEl.appendChild(row);
+                })(offer.timeSlots[i]);
+              }
+            }
+
+            renderSlotOptions();
+
+            var body = el(
+              'div',
+              { className: 'modal-stack' },
+              el(
+                'p',
+                { className: 'modal-meta' },
+                offer.mentorName +
+                  ' · ' +
+                  offer.category +
+                  ' · ' +
+                  offer.level +
+                  ' · ' +
+                  offer.duration +
+                  ' min · ' +
+                  offer.creditCost +
+                  ' cr'
+              ),
+              el(
+                'div',
+                { className: 'modal-summary-grid' },
+                el(
+                  'div',
+                  { className: 'modal-summary-item' },
+                  el('span', { className: 'modal-summary-item__label' }, 'Your Balance'),
+                  el('strong', { className: 'modal-summary-item__val' }, learner.credits + ' cr')
+                ),
+                el(
+                  'div',
+                  { className: 'modal-summary-item' },
+                  el('span', { className: 'modal-summary-item__label' }, 'Session Cost'),
+                  el('strong', { className: 'modal-summary-item__val' }, '-' + offer.creditCost + ' cr')
+                ),
+                el(
+                  'div',
+                  { className: 'modal-summary-item' },
+                  el('span', { className: 'modal-summary-item__label' }, 'Active Sessions'),
+                  el(
+                    'strong',
+                    { className: 'modal-summary-item__val' },
+                    activeBookings.length + ' / ' + Core.MAX_ACTIVE_BOOKINGS
+                  )
+                )
+              ),
+              errorBox,
+              el('p', { className: 'field-label' }, 'Select a Time Slot'),
+              slotListEl
+            );
+
+            modal.open({
+              title: 'Book Slot — ' + offer.title,
+              body: body,
+              actions: [
+                { label: 'Cancel', variant: 'secondary' },
+                {
+                  id: 'confirm-booking-btn',
+                  label: 'Confirm Booking (' + offer.creditCost + ' cr)',
+                  variant: 'primary',
+                  onClick: function () {
+                    var result = Core.bookSession(
+                      state,
+                      learner.id,
+                      offer.id,
+                      selectedSlotId,
+                      Date.now()
+                    );
+
+                    if (!result.ok) {
+                      errorBox.textContent = result.message;
+                      errorBox.classList.remove('is-hidden');
+                      toast.show({
+                        title: 'Booking blocked',
+                        message: result.message,
+                        tone: 'error',
+                      });
+                      return;
+                    }
+
+                    state = result.state;
+                    var bookedRange = Core.formatSlotRange(
+                      result.booking.startTime,
+                      result.booking.endTime
+                    );
+
+                    renderShell();
+                    renderCurrentTab();
+
+                    // Show crisp confirmation receipt in modal + success toast
+                    modal.open({
+                      title: 'Booking Confirmed · ' + result.booking.id,
+                      body: el(
+                        'div',
+                        { className: 'modal-stack' },
+                        el(
+                          'div',
+                          { className: 'modal-alert modal-alert--success' },
+                          'Session reserved and ' +
+                            result.booking.credits +
+                            ' credits deducted immediately.'
+                        ),
+                        el(
+                          'p',
+                          { className: 'modal-text' },
+                          result.booking.offerTitle + ' with ' + result.booking.mentorName
+                        ),
+                        el(
+                          'p',
+                          { className: 'modal-meta tabular' },
+                          'Booking ID: ' +
+                            result.booking.id +
+                            ' · Slot: ' +
+                            bookedRange.fullLabel +
+                            ' · Remaining Balance: ' +
+                            Core.getActiveMember(state).credits +
+                            ' cr'
+                        )
+                      ),
+                      actions: [
+                        {
+                          label: 'View My Sessions',
+                          variant: 'secondary',
+                          onClick: function (ctx) {
+                            ctx.close();
+                            handleSwitchTab('sessions');
+                          },
+                        },
+                        { label: 'Done', variant: 'primary' },
+                      ],
+                    });
+
+                    toast.show({
+                      title: 'Booked ' + result.booking.id,
+                      message:
+                        result.booking.offerTitle +
+                        ' (' +
+                        result.booking.credits +
+                        ' cr deducted).',
+                      tone: 'success',
+                    });
+                  },
+                },
+              ],
+            });
+          }
+
+          function buildOfferCard(offer, nowMs) {
+            var activeMember = Core.getActiveMember(state);
+            var mentor = Core.getMemberById(state, offer.mentorId);
+            var avg = Core.getAverageRating(offer);
+            var openSlots = Core.getOpenFutureSlots(offer, nowMs);
+            var isFull = openSlots.length === 0;
+            var isOwn = offer.mentorId === activeMember.id;
+            var latestReview =
+              offer.ratings && offer.ratings.length > 0 ? offer.ratings[0] : null;
+
+            var badgeNodes = [];
+            if (mentor && Array.isArray(mentor.badges) && mentor.badges.length > 0) {
+              for (var b = 0; b < mentor.badges.length; b++) {
+                badgeNodes.push(el('span', { className: 'sep', 'aria-hidden': 'true' }, '·'));
+                badgeNodes.push(el('span', { className: 'mentor-badge' }, '✓ ' + mentor.badges[b]));
+              }
+            }
+
+            return el(
+              'article',
+              {
+                className: 'offer-card' + (isFull ? ' offer-card--full' : ''),
+                'data-offer-id': offer.id,
+              },
+              el(
+                'div',
+                { className: 'offer-card__top' },
+                el(
+                  'div',
+                  { className: 'offer-card__kicker tabular' },
+                  el('span', {}, offer.category + ' · ' + offer.level + ' · ' + offer.duration + ' min'),
+                  el(
+                    'span',
+                    { className: 'rating-value' },
+                    '★ ' + avg.toFixed(1),
+                    el('span', { className: 'rating-count' }, ' (' + offer.ratings.length + ')')
+                  )
+                ),
+                el('h3', { className: 'offer-card__title' }, offer.title),
+                el(
+                  'div',
+                  { className: 'offer-card__mentor' },
+                  el('span', {}, 'Mentor: '),
+                  el('span', { className: 'mentor-name' }, offer.mentorName),
+                  badgeNodes,
+                  isOwn ? el('span', { className: 'sep', 'aria-hidden': 'true' }, '·') : null,
+                  isOwn ? el('span', { className: 'own-tag' }, 'Your offer') : null
+                ),
+                el('p', { className: 'offer-card__desc' }, offer.description),
+                latestReview
+                  ? el(
+                      'div',
+                      { className: 'offer-card__review' },
+                      el('p', { className: 'offer-card__review-quote' }, '“' + latestReview.review + '”'),
+                      el(
+                        'p',
+                        { className: 'offer-card__review-by tabular' },
+                        '— ' + latestReview.userName + ' · ★ ' + latestReview.stars
+                      )
+                    )
+                  : null
+              ),
+              el(
+                'div',
+                { className: 'offer-card__footer' },
+                el(
+                  'div',
+                  { className: 'offer-card__stats tabular' },
+                  el('strong', { className: 'cost-strong' }, offer.creditCost + ' cr'),
+                  el('span', { className: 'sep', 'aria-hidden': 'true' }, '·'),
+                  el(
+                    'span',
+                    { className: isFull ? 'slot-count-full' : 'slot-count-open' },
+                    isFull
+                      ? 'Fully Booked'
+                      : openSlots.length + (openSlots.length === 1 ? ' open slot' : ' open slots')
+                  )
+                ),
+                el(
+                  'button',
+                  {
+                    type: 'button',
+                    className: 'btn ' + (isFull ? 'btn--secondary' : 'btn--primary') + ' btn--sm',
+                    disabled: isFull,
+                    'aria-label': isFull
+                      ? offer.title + ' is fully booked'
+                      : 'Book slot for ' + offer.title,
+                    onClick: function () {
+                      openBookingModal(offer);
+                    },
+                  },
+                  isFull ? 'Fully Booked' : 'Book Slot'
+                )
+              )
+            );
+          }
+
+          function renderMarketplaceResults(resultsContainer, countLabelEl) {
+            var nowMs = Date.now();
+            var filtered = Core.filterAndSortOffers(state.offers, filters);
+
+            countLabelEl.textContent =
+              'Showing ' + filtered.length + ' of ' + state.offers.length + ' skill offers';
+
+            resultsContainer.replaceChildren();
+            if (filtered.length === 0) {
+              resultsContainer.appendChild(
+                el(
+                  'div',
+                  { className: 'surface-panel empty-state' },
+                  el('h3', { className: 'empty-state__title' }, 'No matching skill offers'),
+                  el(
+                    'p',
+                    { className: 'empty-state__desc' },
+                    'Try broadening your search query or resetting the category and level filters.'
+                  ),
+                  el(
+                    'div',
+                    { className: 'empty-state__actions' },
+                    el(
+                      'button',
+                      {
+                        type: 'button',
+                        className: 'btn btn--primary',
+                        onClick: function () {
+                          filters.search = '';
+                          filters.category = 'ALL';
+                          filters.level = 'ALL';
+                          filters.sortBy = 'rating-desc';
+                          renderCurrentTab();
+                        },
+                      },
+                      'Reset Filters'
+                    )
+                  )
+                )
+              );
+              return;
+            }
+
+            var grid = el('div', { className: 'offers-grid', 'data-testid': 'offers-grid' });
+            for (var i = 0; i < filtered.length; i++) {
+              grid.appendChild(buildOfferCard(filtered[i], nowMs));
+            }
+            resultsContainer.appendChild(grid);
+          }
+
+          function renderMarketplaceView() {
+            var nowMs = Date.now();
+            var activeMember = Core.getActiveMember(state);
+            var activeBookingsCount = Core.getActiveLearnerBookings(state, activeMember.id).length;
+
+            var totalOpenSlots = 0;
+            for (var o = 0; o < state.offers.length; o++) {
+              totalOpenSlots += Core.getOpenFutureSlots(state.offers[o], nowMs).length;
+            }
+
+            // Recommended for You strip + editable interest chips
+            var interestChips = Core.CATEGORIES.map(function (cat) {
+              var isSelected = (activeMember.interests || []).indexOf(cat) !== -1;
+              return el(
+                'button',
+                {
+                  type: 'button',
+                  className: 'interest-btn',
+                  'aria-pressed': String(isSelected),
+                  onClick: function () {
+                    state = Core.toggleMemberInterest(state, activeMember.id, cat);
+                    renderCurrentTab();
+                    toast.show({
+                      title: 'Interests updated',
+                      message:
+                        (isSelected ? 'Removed ' : 'Added ') +
+                        cat +
+                        ' for ' +
+                        activeMember.name +
+                        '.',
+                      tone: 'info',
+                      durationMs: 2400,
+                    });
+                  },
+                },
+                (isSelected ? '✓ ' : '+ ') + cat
+              );
+            });
+
+            var recommendations = Core.getRecommendations(state, activeMember.id, nowMs);
+            var recBody =
+              recommendations.length === 0
+                ? el(
+                    'div',
+                    { className: 'rec-empty' },
+                    'Select one or more interest categories above to see personalized open peer listings.'
+                  )
+                : el(
+                    'div',
+                    { className: 'rec-grid', 'data-testid': 'recommended-grid' },
+                    recommendations.map(function (item) {
+                      var avg = Core.getAverageRating(item.offer);
+                      return el(
+                        'article',
+                        { className: 'rec-card' },
+                        el(
+                          'div',
+                          {},
+                          el('div', { className: 'rec-card__reason' }, item.reason),
+                          el('h4', { className: 'rec-card__title' }, item.offer.title),
+                          el(
+                            'p',
+                            { className: 'rec-card__meta tabular' },
+                            item.offer.mentorName +
+                              ' · ' +
+                              item.offer.level +
+                              ' · ' +
+                              item.offer.duration +
+                              ' min · ',
+                            el('span', { className: 'rating-value' }, '★ ' + avg.toFixed(1))
+                          )
+                        ),
+                        el(
+                          'div',
+                          { className: 'rec-card__footer tabular' },
+                          el(
+                            'span',
+                            {},
+                            el('strong', {}, item.offer.creditCost + ' cr'),
+                            el('span', { className: 'sep', 'aria-hidden': 'true' }, '·'),
+                            el('span', { className: 'slot-count-open' }, item.openSlotsCount + ' open')
+                          ),
+                          el(
+                            'button',
+                            {
+                              type: 'button',
+                              className: 'btn btn--primary btn--sm',
+                              'aria-label': 'Book recommended offer ' + item.offer.title,
+                              onClick: function () {
+                                openBookingModal(item.offer);
+                              },
+                            },
+                            'Book Slot'
+                          )
+                        )
+                      );
+                    })
+                  );
+
+            var countLabelEl = el('span', { className: 'tabular', id: 'marketplace-count-label' }, '');
+            var resultsContainer = el('div', { id: 'marketplace-results-container' });
+
+            var searchInput = el('input', {
+              id: 'marketplace-search',
+              type: 'search',
+              className: 'text-input',
+              placeholder: 'Search by skill title or mentor name...',
+              value: filters.search,
+              onInput: function (e) {
+                filters.search = e.target.value;
+                renderMarketplaceResults(resultsContainer, countLabelEl);
+              },
+            });
+
+            var categorySelect = el(
+              'select',
+              {
+                id: 'marketplace-category',
+                className: 'select-input',
+                onChange: function (e) {
+                  filters.category = e.target.value;
+                  renderMarketplaceResults(resultsContainer, countLabelEl);
+                },
+              },
+              el('option', { value: 'ALL', selected: filters.category === 'ALL' }, 'All Categories'),
+              Core.CATEGORIES.map(function (c) {
+                return el('option', { value: c, selected: filters.category === c }, c);
+              })
+            );
+
+            var levelSelect = el(
+              'select',
+              {
+                id: 'marketplace-level',
+                className: 'select-input',
+                onChange: function (e) {
+                  filters.level = e.target.value;
+                  renderMarketplaceResults(resultsContainer, countLabelEl);
+                },
+              },
+              el('option', { value: 'ALL', selected: filters.level === 'ALL' }, 'All Levels'),
+              Core.LEVELS.map(function (lvl) {
+                return el('option', { value: lvl, selected: filters.level === lvl }, lvl);
+              })
+            );
+
+            var sortSelect = el(
+              'select',
+              {
+                id: 'marketplace-sort',
+                className: 'select-input',
+                onChange: function (e) {
+                  filters.sortBy = e.target.value;
+                  renderMarketplaceResults(resultsContainer, countLabelEl);
+                },
+              },
+              el('option', { value: 'rating-desc', selected: filters.sortBy === 'rating-desc' }, 'Rating: High to Low'),
+              el('option', { value: 'rating-asc', selected: filters.sortBy === 'rating-asc' }, 'Rating: Low to High'),
+              el('option', { value: 'cost-asc', selected: filters.sortBy === 'cost-asc' }, 'Credits: Low to High'),
+              el('option', { value: 'cost-desc', selected: filters.sortBy === 'cost-desc' }, 'Credits: High to Low')
+            );
+
+            var clearFiltersBtn = el(
+              'button',
+              {
+                type: 'button',
+                className: 'btn btn--ghost',
+                onClick: function () {
+                  filters.search = '';
+                  filters.category = 'ALL';
+                  filters.level = 'ALL';
+                  filters.sortBy = 'rating-desc';
+                  searchInput.value = '';
+                  categorySelect.value = 'ALL';
+                  levelSelect.value = 'ALL';
+                  sortSelect.value = 'rating-desc';
+                  renderMarketplaceResults(resultsContainer, countLabelEl);
+                },
+              },
+              'Clear'
+            );
+
+            renderMarketplaceResults(resultsContainer, countLabelEl);
+
+            return el(
+              'section',
+              { className: 'tab-section', 'aria-labelledby': 'heading-marketplace' },
+              el(
+                'div',
+                { className: 'section-header' },
+                el(
+                  'div',
+                  {},
+                  el('h2', { id: 'heading-marketplace', className: 'section-title' }, 'Skill Marketplace'),
+                  el(
+                    'p',
+                    { className: 'section-desc' },
+                    'Browse peer-led sessions, refine by interest, category, or difficulty, and book open slots using your time credits.'
+                  )
+                )
+              ),
+              el(
+                'div',
+                { className: 'metric-strip', 'aria-label': 'Marketplace summary' },
+                createStatBlock('Skill Offers', String(state.offers.length), 'Across 5 categories', 'layers'),
+                createStatBlock('Open Future Slots', String(totalOpenSlots), 'Next 7 days relative to clock', 'calendar'),
+                createStatBlock('Your Balance', activeMember.credits + ' cr', activeMember.name, 'wallet'),
+                createStatBlock(
+                  'Active Sessions',
+                  activeBookingsCount + ' / ' + Core.MAX_ACTIVE_BOOKINGS,
+                  'Concurrent booking cap',
+                  'clock'
+                )
+              ),
+              el(
+                'section',
+                { className: 'rec-strip', 'aria-labelledby': 'heading-recommended' },
+                el(
+                  'div',
+                  { className: 'rec-strip__header' },
+                  el(
+                    'div',
+                    { className: 'rec-strip__title-group' },
+                    el('h3', { id: 'heading-recommended', className: 'panel-title' }, 'Recommended for You'),
+                    el(
+                      'p',
+                      { className: 'panel-meta' },
+                      'Personalized from ' + activeMember.name + '’s interests and booked categories (excluding own & full offers)'
+                    )
+                  ),
+                  el(
+                    'div',
+                    { className: 'interest-editor', role: 'group', 'aria-label': 'Edit your interests' },
+                    el('span', { className: 'interest-editor__label' }, 'Interests:'),
+                    interestChips
+                  )
+                ),
+                recBody
+              ),
+              el(
+                'div',
+                { className: 'controls-bar', role: 'search', 'aria-label': 'Filter skill offers' },
+                el(
+                  'div',
+                  { className: 'field-group' },
+                  el('label', { for: 'marketplace-search', className: 'field-label' }, 'Search'),
+                  searchInput
+                ),
+                el(
+                  'div',
+                  { className: 'field-group' },
+                  el('label', { for: 'marketplace-category', className: 'field-label' }, 'Category'),
+                  categorySelect
+                ),
+                el(
+                  'div',
+                  { className: 'field-group' },
+                  el('label', { for: 'marketplace-level', className: 'field-label' }, 'Level'),
+                  levelSelect
+                ),
+                el(
+                  'div',
+                  { className: 'field-group' },
+                  el('label', { for: 'marketplace-sort', className: 'field-label' }, 'Sort By'),
+                  sortSelect
+                ),
+                clearFiltersBtn
+              ),
+              el('div', { className: 'results-bar' }, countLabelEl),
+              resultsContainer
+            );
+          }
+
+          function handleExportWalletCsv(memberId) {
+            var result = Core.buildLedgerCsv(state, memberId);
+            try {
+              var blob = new Blob([result.csv], { type: 'text/csv;charset=utf-8;' });
+              var url = URL.createObjectURL(blob);
+              var link = document.createElement('a');
+              link.setAttribute('href', url);
+              link.setAttribute('download', result.filename);
+              link.style.display = 'none';
+              document.body.appendChild(link);
+              link.click();
+              document.body.removeChild(link);
+              window.setTimeout(function () {
+                URL.revokeObjectURL(url);
+              }, 1000);
+              toast.show({
+                title: 'Ledger exported as CSV',
+                message:
+                  'Downloaded ' +
+                  result.filename +
+                  ' (' +
+                  result.rowCount +
+                  (result.rowCount === 1 ? ' transaction' : ' transactions') +
+                  ').',
+                tone: 'success',
+              });
+            } catch (err) {
+              toast.show({
+                title: 'CSV export failed',
+                message: 'Could not generate the CSV file in this browser.',
+                tone: 'error',
+              });
+            }
+          }
+
+          function renderWalletView() {
+            var activeMember = Core.getActiveMember(state);
+            var summary = Core.computeWalletSummary(state, activeMember.id);
+            var filteredEntries = Core.getMemberLedgerEntries(state, activeMember.id, walletFilter);
+
+            var auditIconSvg = createInlineSvg(
+              summary.isVerified
+                ? ['M20 6 9 17l-5-5']
+                : ['M12 9v4', 'M12 17h.01', 'M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0Z'],
+              15
+            );
+
+            var downloadIconSvg = createInlineSvg(
+              ['M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4', 'M7 10l5 5 5-5', 'M12 15V3'],
+              15
+            );
+
+            var filterTabButtons = Core.WALLET_FILTER_TABS.map(function (tab) {
+              var isSelected = walletFilter === tab.id;
+              var count = summary.countsByFilter[tab.id] || 0;
+              return el(
+                'button',
+                {
+                  type: 'button',
+                  role: 'tab',
+                  id: 'wallet-filter-' + tab.id.toLowerCase(),
+                  className: 'wallet-filter-tab',
+                  'aria-selected': String(isSelected),
+                  onClick: function () {
+                    if (walletFilter === tab.id) return;
+                    walletFilter = tab.id;
+                    renderCurrentTab();
+                  },
+                },
+                el('span', {}, tab.label),
+                el('span', { className: 'wallet-filter-tab__count' }, '(' + count + ')')
+              );
+            });
+
+            function buildEmptyLedgerState() {
+              var copyMap = {
+                ALL: {
+                  title: 'No ledger transactions yet for ' + activeMember.name,
+                  desc: 'Every member begins with 10 base credits. Book a peer skill session or teach a completed session to record your first ledger entry.',
+                  primaryLabel: 'Browse Skill Marketplace',
+                  primaryAction: function () {
+                    handleSwitchTab('marketplace');
+                  },
+                },
+                Booking: {
+                  title: 'No booking debits found',
+                  desc: activeMember.name + ' has not spent credits on booked sessions yet. Credits deducted when booking a slot appear here immediately.',
+                  primaryLabel: 'Browse Skill Marketplace',
+                  primaryAction: function () {
+                    handleSwitchTab('marketplace');
+                  },
+                },
+                Earning: {
+                  title: 'No mentoring earnings yet',
+                  desc: 'When ' + activeMember.name + ' completes a teaching session as a mentor, earned time credits are released from escrow and logged here.',
+                  primaryLabel: 'Show All Transactions',
+                  primaryAction: function () {
+                    walletFilter = 'ALL';
+                    renderCurrentTab();
+                  },
+                },
+                Refund: {
+                  title: 'No refunded transactions',
+                  desc: 'Credits returned to ' + activeMember.name + ' from eligible session cancellations will appear under this filter.',
+                  primaryLabel: 'Show All Transactions',
+                  primaryAction: function () {
+                    walletFilter = 'ALL';
+                    renderCurrentTab();
+                  },
+                },
+              };
+              var cfg = copyMap[walletFilter] || copyMap.ALL;
+              return el(
+                'div',
+                { className: 'empty-state', 'data-testid': 'wallet-empty-state' },
+                el('h4', { className: 'empty-state__title' }, cfg.title),
+                el('p', { className: 'empty-state__desc' }, cfg.desc),
+                el(
+                  'div',
+                  { className: 'empty-state__actions' },
+                  el(
+                    'button',
+                    {
+                      type: 'button',
+                      className: 'btn btn--primary btn--sm',
+                      onClick: cfg.primaryAction,
+                    },
+                    cfg.primaryLabel
+                  )
+                )
+              );
+            }
+
+            var ledgerContent =
+              filteredEntries.length === 0
+                ? buildEmptyLedgerState()
+                : el(
+                    'div',
+                    { className: 'table-wrap' },
+                    el(
+                      'table',
+                      { className: 'data-table', 'data-testid': 'wallet-ledger-table' },
+                      el(
+                        'thead',
+                        {},
+                        el(
+                          'tr',
+                          {},
+                          el('th', { scope: 'col' }, 'Date & Time'),
+                          el('th', { scope: 'col' }, 'Transaction Type'),
+                          el('th', { scope: 'col' }, 'Session Title & Description'),
+                          el('th', { scope: 'col' }, 'Related Booking ID'),
+                          el('th', { scope: 'col', className: 'th--num' }, 'Signed Credit Amount')
+                        )
+                      ),
+                      el(
+                        'tbody',
+                        {},
+                        filteredEntries.map(function (entry) {
+                          var isPos = entry.amount >= 0;
+                          var typeClass =
+                            entry.type === 'Earning'
+                              ? 'tx-badge tx-badge--earning'
+                              : entry.type === 'Refund'
+                                ? 'tx-badge tx-badge--refund'
+                                : 'tx-badge tx-badge--booking';
+                          var escrowHint =
+                            entry.type === 'Booking' && entry.bookingStatus === 'Booked'
+                              ? ' · Held in escrow awaiting completion'
+                              : '';
+
+                          return el(
+                            'tr',
+                            { className: 'data-table__row' },
+                            el('td', { className: 'data-table__cell tabular' }, formatDateShort(entry.timestamp)),
+                            el(
+                              'td',
+                              { className: 'data-table__cell' },
+                              el('span', { className: typeClass }, entry.type)
+                            ),
+                            el(
+                              'td',
+                              { className: 'data-table__cell data-table__cell--primary' },
+                              el('div', { className: 'skill-cell__title' }, entry.sessionTitle),
+                              el('div', { className: 'skill-cell__meta' }, entry.description + escrowHint)
+                            ),
+                            el(
+                              'td',
+                              { className: 'data-table__cell mono-inline' },
+                              entry.sessionId || '—'
+                            ),
+                            el(
+                              'td',
+                              {
+                                className:
+                                  'data-table__cell data-table__cell--num tabular ' +
+                                  (isPos ? 'credit-positive' : 'credit-negative'),
+                              },
+                              entry.signedAmountLabel + ' cr'
+                            )
+                          );
+                        })
+                      )
+                    )
+                  );
+
+            var memberRows = state.members.map(function (m) {
+              var isCurrent = m.id === activeMember.id;
+              var mSummary = Core.computeWalletSummary(state, m.id);
+              return el(
+                'tr',
+                { className: isCurrent ? 'data-table__row data-table__row--highlight' : 'data-table__row' },
+                el(
+                  'td',
+                  { className: 'data-table__cell data-table__cell--primary' },
+                  el('span', { className: 'skill-cell__title' }, m.name),
+                  isCurrent ? el('span', { className: 'sep', 'aria-hidden': 'true' }, '·') : null,
+                  isCurrent ? el('span', { className: 'own-tag' }, 'Active') : null
+                ),
+                el('td', { className: 'data-table__cell data-table__cell--num tabular' }, mSummary.lockedInEscrow + ' cr'),
+                el('td', { className: 'data-table__cell data-table__cell--num tabular' }, mSummary.totalEarned + ' cr'),
+                el('td', { className: 'data-table__cell data-table__cell--num tabular' }, mSummary.totalSpent + ' cr'),
+                el('td', { className: 'data-table__cell data-table__cell--num tabular' }, m.credits + ' cr')
+              );
+            });
+
+            var escrowSubtext =
+              summary.escrowSessionCount === 0
+                ? 'Pending completion (0 active sessions)'
+                : 'Pending completion (' +
+                  summary.escrowSessionCount +
+                  (summary.escrowSessionCount === 1 ? ' active session)' : ' active sessions)');
+
+            var earnedSubtext =
+              'From ' +
+              summary.earnedCount +
+              (summary.earnedCount === 1 ? ' completed session' : ' completed sessions');
+
+            var spentSubtext =
+              'Across ' +
+              summary.spentCount +
+              (summary.spentCount === 1 ? ' booking' : ' bookings') +
+              (summary.totalRefunded > 0 ? ' · ' + summary.totalRefunded + ' cr refunded' : '');
+
+            return el(
+              'section',
+              { className: 'tab-section', 'aria-labelledby': 'heading-wallet' },
+              el(
+                'div',
+                { className: 'section-header' },
+                el(
+                  'div',
+                  {},
+                  el('h2', { id: 'heading-wallet', className: 'section-title' }, 'Credit Wallet'),
+                  el(
+                    'p',
+                    { className: 'section-desc' },
+                    'Audited time-credit wallet for ' +
+                      activeMember.name +
+                      ', tracking available balance, credits held in escrow, mentoring earnings, and full transaction history.'
+                  )
+                ),
+                el(
+                  'div',
+                  { className: 'section-actions' },
+                  el(
+                    'button',
+                    {
+                      type: 'button',
+                      id: 'export-ledger-csv-btn',
+                      className: 'btn btn--primary',
+                      onClick: function () {
+                        handleExportWalletCsv(activeMember.id);
+                      },
+                    },
+                    downloadIconSvg,
+                    'Export Ledger as CSV'
+                  )
+                )
+              ),
+              // Live Ledger Audit Verification Banner at the top of the wallet
+              el(
+                'div',
+                {
+                  className:
+                    'audit-banner ' +
+                    (summary.isVerified ? 'audit-banner--verified' : 'audit-banner--mismatch'),
+                  role: 'status',
+                  'data-testid': 'wallet-audit-banner',
+                },
+                el(
+                  'div',
+                  { className: 'audit-banner__main' },
+                  el('span', { className: 'audit-banner__icon', 'aria-hidden': 'true' }, auditIconSvg),
+                  el('span', { className: 'audit-banner__formula' }, summary.auditText)
+                ),
+                el(
+                  'span',
+                  {
+                    className:
+                      'audit-banner__status ' +
+                      (summary.isVerified ? 'credit-positive' : 'credit-negative'),
+                  },
+                  summary.isVerified ? '✓ Reconciled' : '✕ Audit Error'
+                )
+              ),
+              // 4-Column Wallet Summary Cards
+              el(
+                'div',
+                { className: 'metric-strip', 'aria-label': 'Wallet summary' },
+                createStatBlock(
+                  'Available Balance',
+                  summary.availableBalance + ' cr',
+                  '10 base + (' + summary.signedNetLedger + ' net ledger)',
+                  'wallet'
+                ),
+                createStatBlock(
+                  'Locked in Escrow',
+                  summary.lockedInEscrow + ' cr',
+                  escrowSubtext,
+                  'lock'
+                ),
+                createStatBlock(
+                  'Total Credits Earned',
+                  summary.totalEarned + ' cr',
+                  earnedSubtext,
+                  'trendingUp'
+                ),
+                createStatBlock(
+                  'Total Credits Spent',
+                  summary.totalSpent + ' cr',
+                  spentSubtext,
+                  'arrowDownRight'
+                )
+              ),
+              // Full-Width Filterable Transaction History Ledger
+              el(
+                'div',
+                { className: 'surface-panel' },
+                el(
+                  'div',
+                  { className: 'surface-panel__header' },
+                  el('h3', { className: 'panel-title' }, activeMember.name + ' — Transaction History Ledger'),
+                  el(
+                    'p',
+                    { className: 'panel-meta tabular' },
+                    'Showing ' +
+                      filteredEntries.length +
+                      ' of ' +
+                      summary.totalTransactions +
+                      (summary.totalTransactions === 1 ? ' transaction' : ' transactions')
+                  )
+                ),
+                el(
+                  'div',
+                  { className: 'wallet-toolbar' },
+                  el(
+                    'div',
+                    {
+                      className: 'wallet-filter-tabs',
+                      role: 'tablist',
+                      'aria-label': 'Filter ledger transactions',
+                    },
+                    filterTabButtons
+                  )
+                ),
+                ledgerContent
+              ),
+              // Compact All Demo Members Overview
+              el(
+                'div',
+                { className: 'surface-panel' },
+                el(
+                  'div',
+                  { className: 'surface-panel__header' },
+                  el('h3', { className: 'panel-title' }, 'All Demo Members — Wallet Overview'),
+                  el('p', { className: 'panel-meta' }, 'Live balances and escrow synced across all 4 demo accounts')
+                ),
+                el(
+                  'div',
+                  { className: 'table-wrap' },
+                  el(
+                    'table',
+                    { className: 'data-table' },
+                    el(
+                      'thead',
+                      {},
+                      el(
+                        'tr',
+                        {},
+                        el('th', { scope: 'col' }, 'Student'),
+                        el('th', { scope: 'col', className: 'th--num' }, 'In Escrow'),
+                        el('th', { scope: 'col', className: 'th--num' }, 'Earned'),
+                        el('th', { scope: 'col', className: 'th--num' }, 'Spent'),
+                        el('th', { scope: 'col', className: 'th--num' }, 'Available Balance')
+                      )
+                    ),
+                    el('tbody', {}, memberRows)
+                  )
+                )
+              )
+            );
+          }
+
+          function renderSessionsView() {
+            var nowMs = Date.now();
+            var activeMember = Core.getActiveMember(state);
+            var myBookings = state.bookings.filter(function (b) {
+              return b.learnerId === activeMember.id || b.mentorId === activeMember.id;
+            });
+            var learnerActive = Core.getActiveLearnerBookings(state, activeMember.id);
+
+            var rows = myBookings.map(function (b) {
+              var roleText = b.learnerId === activeMember.id ? 'Learner' : 'Mentor';
+              var counterpart = b.learnerId === activeMember.id ? b.mentorName : b.learnerName;
+              var range = Core.formatSlotRange(b.startTime, b.endTime);
+              var msUntilStart = b.startTime - nowMs;
+              var timingNote =
+                msUntilStart <= 0
+                  ? 'Started (ready for mentor completion)'
+                  : msUntilStart < 2 * 60 * 60 * 1000
+                    ? 'Starts in <2h (late-cancel window)'
+                    : 'Upcoming (>2h window)';
+              var timingClass =
+                msUntilStart <= 0
+                  ? 'own-tag'
+                  : msUntilStart < 2 * 60 * 60 * 1000
+                    ? 'warning-amber'
+                    : 'credit-positive';
+
+              return el(
+                'tr',
+                { className: 'data-table__row' },
+                el(
+                  'td',
+                  { className: 'data-table__cell data-table__cell--primary' },
+                  el('div', { className: 'skill-cell__title' }, b.offerTitle),
+                  el(
+                    'div',
+                    { className: 'skill-cell__meta tabular' },
+                    b.id + ' · ' + roleText + ' · with ' + counterpart
+                  )
+                ),
+                el('td', { className: 'data-table__cell tabular' }, range.fullLabel),
+                el('td', { className: 'data-table__cell' }, el('span', { className: timingClass }, timingNote)),
+                el('td', { className: 'data-table__cell data-table__cell--num tabular' }, b.credits + ' cr'),
+                el('td', { className: 'data-table__cell data-table__cell--num' }, b.status)
+              );
+            });
+
+            return el(
+              'section',
+              { className: 'tab-section', 'aria-labelledby': 'heading-sessions' },
+              el(
+                'div',
+                { className: 'section-header' },
+                el(
+                  'div',
+                  {},
+                  el('h2', { id: 'heading-sessions', className: 'section-title' }, 'My Sessions'),
+                  el(
+                    'p',
+                    { className: 'section-desc' },
+                    'All booked peer sessions for ' +
+                      activeMember.name +
+                      ', including pre-seeded past-start, +5h, and +1h sessions ready for Stage 2 lifecycle actions.'
+                  )
+                )
+              ),
+              el(
+                'div',
+                { className: 'metric-strip', 'aria-label': 'Sessions summary' },
+                createStatBlock(
+                  'Active Learner Cap',
+                  learnerActive.length + ' / ' + Core.MAX_ACTIVE_BOOKINGS,
+                  'Concurrent Booked sessions',
+                  'calendar'
+                ),
+                createStatBlock('Total Listed', String(myBookings.length), 'As learner or mentor', 'layers'),
+                createStatBlock('Wallet Balance', activeMember.credits + ' cr', activeMember.name, 'wallet'),
+                createStatBlock('Stage 2 Actions', 'Ready', 'Cancel, complete & review next', 'clock')
+              ),
+              myBookings.length === 0
+                ? el(
+                    'div',
+                    { className: 'surface-panel empty-state' },
+                    el('h3', { className: 'empty-state__title' }, 'No sessions yet for ' + activeMember.name),
+                    el(
+                      'p',
+                      { className: 'empty-state__desc' },
+                      'Book any open time slot from the Skill Marketplace to see it tracked here immediately.'
+                    ),
+                    el(
+                      'div',
+                      { className: 'empty-state__actions' },
+                      el(
+                        'button',
+                        {
+                          type: 'button',
+                          className: 'btn btn--primary',
+                          onClick: function () {
+                            handleSwitchTab('marketplace');
+                          },
+                        },
+                        'Browse Skill Marketplace'
+                      )
+                    )
+                  )
+                : el(
+                    'div',
+                    { className: 'surface-panel' },
+                    el(
+                      'div',
+                      { className: 'surface-panel__header' },
+                      el('h3', { className: 'panel-title' }, 'Sessions Involving ' + activeMember.name),
+                      el('p', { className: 'panel-meta' }, 'Live bookings synced with localStorage')
+                    ),
+                    el(
+                      'div',
+                      { className: 'table-wrap' },
+                      el(
+                        'table',
+                        { className: 'data-table' },
+                        el(
+                          'thead',
+                          {},
+                          el(
+                            'tr',
+                            {},
+                            el('th', { scope: 'col' }, 'Session & Role'),
+                            el('th', { scope: 'col' }, 'Scheduled Window'),
+                            el('th', { scope: 'col' }, 'Window Status'),
+                            el('th', { scope: 'col', className: 'th--num' }, 'Credits'),
+                            el('th', { scope: 'col', className: 'th--num' }, 'Status')
+                          )
+                        ),
+                        el('tbody', {}, rows)
+                      )
+                    )
+                  )
+            );
+          }
+
+          function renderMentorDeskView() {
+            var nowMs = Date.now();
+            var activeMember = Core.getActiveMember(state);
+            var myOffers = state.offers.filter(function (o) {
+              return o.mentorId === activeMember.id;
+            });
+            var myMentoredBookings = state.bookings.filter(function (b) {
+              return b.mentorId === activeMember.id && b.status === 'Booked';
+            });
+
+            var openSlotCount = 0;
+            for (var i = 0; i < myOffers.length; i++) {
+              openSlotCount += Core.getOpenFutureSlots(myOffers[i], nowMs).length;
+            }
+
+            var offerRows = myOffers.map(function (offer) {
+              var open = Core.getOpenFutureSlots(offer, nowMs).length;
+              var avg = Core.getAverageRating(offer);
+              return el(
+                'tr',
+                { className: 'data-table__row' },
+                el(
+                  'td',
+                  { className: 'data-table__cell data-table__cell--primary' },
+                  el('div', { className: 'skill-cell__title' }, offer.title),
+                  el('div', { className: 'skill-cell__meta' }, offer.description)
+                ),
+                el('td', { className: 'data-table__cell' }, offer.category + ' · ' + offer.level),
+                el(
+                  'td',
+                  { className: 'data-table__cell data-table__cell--num tabular' },
+                  offer.duration + ' min · ' + offer.creditCost + ' cr'
+                ),
+                el(
+                  'td',
+                  { className: 'data-table__cell data-table__cell--num tabular' },
+                  el('span', { className: open === 0 ? 'slot-count-full' : 'slot-count-open' }, open === 0 ? 'Fully Booked' : open + ' open')
+                ),
+                el(
+                  'td',
+                  { className: 'data-table__cell data-table__cell--num tabular' },
+                  el(
+                    'span',
+                    { className: 'rating-value' },
+                    '★ ' + avg.toFixed(1),
+                    el('span', { className: 'rating-count' }, ' (' + offer.ratings.length + ')')
+                  )
+                )
+              );
+            });
+
+            return el(
+              'section',
+              { className: 'tab-section', 'aria-labelledby': 'heading-mentor' },
+              el(
+                'div',
+                { className: 'section-header' },
+                el(
+                  'div',
+                  {},
+                  el('h2', { id: 'heading-mentor', className: 'section-title' }, 'Mentor Desk'),
+                  el(
+                    'p',
+                    { className: 'section-desc' },
+                    activeMember.name +
+                      ' (' +
+                      activeMember.major +
+                      ', ' +
+                      activeMember.year +
+                      ') — Manage your listings and incoming student bookings. Offer publishing and completion actions plug in next.'
+                  )
+                )
+              ),
+              el(
+                'div',
+                { className: 'metric-strip', 'aria-label': 'Mentor desk summary' },
+                createStatBlock('Your Listings', String(myOffers.length), 'Published offers', 'layers'),
+                createStatBlock('Open Future Slots', String(openSlotCount), 'Across your listings', 'calendar'),
+                createStatBlock('Booked Learners', String(myMentoredBookings.length), 'Active sessions to teach', 'users'),
+                createStatBlock('Current Balance', activeMember.credits + ' cr', 'Wallet total', 'wallet')
+              ),
+              el(
+                'div',
+                { className: 'surface-panel' },
+                el(
+                  'div',
+                  { className: 'surface-panel__header' },
+                  el('h3', { className: 'panel-title' }, 'Offers Managed by ' + activeMember.name),
+                  el('p', { className: 'panel-meta' }, 'Switch member above to inspect another mentor’s desk')
+                ),
+                el(
+                  'div',
+                  { className: 'table-wrap' },
+                  el(
+                    'table',
+                    { className: 'data-table' },
+                    el(
+                      'thead',
+                      {},
+                      el(
+                        'tr',
+                        {},
+                        el('th', { scope: 'col' }, 'Skill Offer'),
+                        el('th', { scope: 'col' }, 'Category & Level'),
+                        el('th', { scope: 'col', className: 'th--num' }, 'Format'),
+                        el('th', { scope: 'col', className: 'th--num' }, 'Availability'),
+                        el('th', { scope: 'col', className: 'th--num' }, 'Rating')
+                      )
+                    ),
+                    el('tbody', {}, offerRows)
+                  )
+                )
+              )
+            );
+          }
+
+          function renderQuizLeaderboardView() {
+            var activeMember = Core.getActiveMember(state);
+            var ranked = state.members.slice().sort(function (a, b) {
+              return b.xp - a.xp || b.credits - a.credits;
+            });
+
+            var rows = ranked.map(function (m, idx) {
+              var isCurrent = m.id === activeMember.id;
+              return el(
+                'tr',
+                { className: isCurrent ? 'data-table__row data-table__row--highlight' : 'data-table__row' },
+                el('td', { className: 'data-table__cell tabular' }, '#' + (idx + 1)),
+                el(
+                  'td',
+                  { className: 'data-table__cell data-table__cell--primary' },
+                  el('span', { className: 'skill-cell__title' }, m.name),
+                  isCurrent ? el('span', { className: 'sep', 'aria-hidden': 'true' }, '·') : null,
+                  isCurrent ? el('span', { className: 'own-tag' }, 'You') : null
+                ),
+                el(
+                  'td',
+                  { className: 'data-table__cell' },
+                  m.badges.length > 0 ? m.badges.join(' · ') : 'No badges earned yet'
+                ),
+                el('td', { className: 'data-table__cell data-table__cell--num tabular' }, m.xp + ' XP'),
+                el('td', { className: 'data-table__cell data-table__cell--num tabular' }, m.credits + ' cr')
+              );
+            });
+
+            return el(
+              'section',
+              { className: 'tab-section', 'aria-labelledby': 'heading-quiz' },
+              el(
+                'div',
+                { className: 'section-header' },
+                el(
+                  'div',
+                  {},
+                  el('h2', { id: 'heading-quiz', className: 'section-title' }, 'Skill Quiz & Leaderboard'),
+                  el(
+                    'p',
+                    { className: 'section-desc' },
+                    'XP points, verified mentor badges, and peer skill quizzes scaffolded on the shared member schema for Stage 3.'
+                  )
+                )
+              ),
+              el(
+                'div',
+                { className: 'metric-strip', 'aria-label': 'Quiz and XP summary' },
+                createStatBlock('Your XP', activeMember.xp + ' XP', activeMember.name, 'award'),
+                createStatBlock('Verified Badges', String(activeMember.badges.length), 'Earned through sessions & quizzes', 'check'),
+                createStatBlock('Ranked Peers', String(state.members.length), 'Campus exchange cohort', 'users'),
+                createStatBlock('Barter Requests', String(state.barterRequests.length), 'Schema ready for Stage 4', 'layers')
+              ),
+              el(
+                'div',
+                { className: 'surface-panel' },
+                el(
+                  'div',
+                  { className: 'surface-panel__header' },
+                  el('h3', { className: 'panel-title' }, 'Campus XP & Badge Standings'),
+                  el('p', { className: 'panel-meta' }, 'Updates automatically as members complete sessions & quizzes')
+                ),
+                el(
+                  'div',
+                  { className: 'table-wrap' },
+                  el(
+                    'table',
+                    { className: 'data-table' },
+                    el(
+                      'thead',
+                      {},
+                      el(
+                        'tr',
+                        {},
+                        el('th', { scope: 'col' }, 'Rank'),
+                        el('th', { scope: 'col' }, 'Member'),
+                        el('th', { scope: 'col' }, 'Verified Badges'),
+                        el('th', { scope: 'col', className: 'th--num' }, 'XP'),
+                        el('th', { scope: 'col', className: 'th--num' }, 'Credits')
+                      )
+                    ),
+                    el('tbody', {}, rows)
+                  )
+                )
+              )
+            );
+          }
+
+          function renderShell() {
+            applyTheme(state.theme);
+            renderMemberSwitcher();
+            renderActiveMemberStrip();
+            renderNavTabs();
+          }
+
+          function renderCurrentTab() {
+            var viewNode;
+            switch (state.activeTab) {
+              case 'wallet':
+                viewNode = renderWalletView();
+                break;
+              case 'sessions':
+                viewNode = renderSessionsView();
+                break;
+              case 'mentor':
+                viewNode = renderMentorDeskView();
+                break;
+              case 'quiz':
+                viewNode = renderQuizLeaderboardView();
+                break;
+              case 'marketplace':
+              default:
+                viewNode = renderMarketplaceView();
+                break;
+            }
+            tabViewRoot.replaceChildren(viewNode);
+          }
+
+          function handleSwitchTab(tabId) {
+            if (state.activeTab === tabId) return;
+            state = Core.setActiveTab(state, tabId);
+            renderNavTabs();
+            renderCurrentTab();
+          }
+
+          brandHomeLink.addEventListener('click', function (e) {
+            e.preventDefault();
+            handleSwitchTab('marketplace');
+          });
+
+          for (var i = 0; i < tabButtons.length; i++) {
+            (function (btn) {
+              btn.addEventListener('click', function () {
+                handleSwitchTab(btn.dataset.tab);
+              });
+            })(tabButtons[i]);
+          }
+
+          var tabListEl = document.querySelector('.nav-tabs');
+          tabListEl.addEventListener('keydown', function (event) {
+            var currentIndex = tabButtons.indexOf(document.activeElement);
+            if (currentIndex === -1) return;
+            if (event.key === 'ArrowRight' || event.key === 'ArrowLeft') {
+              event.preventDefault();
+              var delta = event.key === 'ArrowRight' ? 1 : -1;
+              var nextIndex = (currentIndex + delta + tabButtons.length) % tabButtons.length;
+              tabButtons[nextIndex].focus();
+              handleSwitchTab(tabButtons[nextIndex].dataset.tab);
+            }
+          });
+
+          memberSelect.addEventListener('change', function (e) {
+            state = Core.setActiveMember(state, e.target.value);
+            var active = Core.getActiveMember(state);
+            renderShell();
+            renderCurrentTab();
+            toast.show({
+              title: 'Member switched',
+              message:
+                'Viewing SkillSwap as ' +
+                active.name +
+                ' (' +
+                active.credits +
+                ' cr · ' +
+                active.xp +
+                ' XP).',
+              tone: 'info',
+              durationMs: 2600,
+            });
+          });
+
+          themeToggleBtn.addEventListener('click', function () {
+            var nextTheme = state.theme === 'dark' ? 'light' : 'dark';
+            state = Core.setTheme(state, nextTheme);
+            applyTheme(state.theme);
+            toast.show({
+              title: nextTheme === 'dark' ? 'Dark mode enabled' : 'Light mode enabled',
+              message: 'Theme persisted to localStorage.',
+              tone: 'info',
+              durationMs: 2400,
+            });
+          });
+
+          resetDemoBtn.addEventListener('click', function () {
+            modal.open({
+              title: 'Reset Demo Data?',
+              body: el(
+                'div',
+                { className: 'modal-stack' },
+                el(
+                  'p',
+                  { className: 'modal-text' },
+                  'This clears localStorage and restores all 4 demo students, 14 skill offers with fresh dynamic 7-day slots, 3 pre-seeded bookings (past-start, +5h, +1h), and reconciled credit ledger.'
+                )
+              ),
+              actions: [
+                { label: 'Cancel', variant: 'secondary' },
+                {
+                  id: 'confirm-reset-btn',
+                  label: 'Reset Demo Data',
+                  variant: 'danger',
+                  onClick: function (ctx) {
+                    filters.search = '';
+                    filters.category = 'ALL';
+                    filters.level = 'ALL';
+                    filters.sortBy = 'rating-desc';
+                    walletFilter = 'ALL';
+                    state = Core.resetDemoState();
+                    ctx.close();
+                    renderShell();
+                    renderCurrentTab();
+                    toast.show({
+                      title: 'Demo data restored',
+                      message: 'localStorage cleared and default demo state initialized.',
+                      tone: 'success',
+                    });
+                  },
+                },
+              ],
+            });
+          });
+
+          renderShell();
+          renderCurrentTab();
+        }
+
+        if (document.readyState === 'loading') {
+          document.addEventListener('DOMContentLoaded', initApp);
+        } else {
+          initApp();
+        }
+      })();
+    </script>
+  </body>
+</html>

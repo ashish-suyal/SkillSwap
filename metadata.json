@@ -1,0 +1,6 @@
+{
+  "name": "SkillSwap",
+  "description": "Peer Skill Exchange & Time-Credit Platform (Roll Number: 2601030027)",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
